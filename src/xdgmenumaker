@@ -935,5 +935,8 @@ def openbox():
 
 
 if __name__ == "__main__":
-    locale.setlocale(locale.LC_COLLATE, '')
+    try:
+        locale.setlocale(locale.LC_COLLATE, '')
+    except locale.Error:
+        pass
     main(sys.argv[1:])
