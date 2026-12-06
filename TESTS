@@ -1,9 +1,23 @@
-When running:
+Run the test suite with:
 
     make test
 
-it's normal that you'll get the tests that produce menus with icons to
-report FAIL. You really shouldn't worry about those, as the only way to
-make them report PASS would be for you to use the exact same icon theme
-I'm using and have the same applications installed in your system, which
-you most probably don't. These tests are meant mostly for my own testing.
+Each case in tests/run-tests.sh generates a menu into tests/menus_test/
+and compares it with the expected output in tests/menus_correct/. The
+results don't depend on the host system:
+
+* .desktop files are read only from tests/applications/
+* icons are looked up only in the fixture icon theme in tests/icons/,
+  which also works without an X session
+* the locale is forced with LC_ALL. Cases whose locale (en_US, el_GR,
+  de_DE, fr_FR) is not installed are reported as SKIP.
+
+Run only some cases with:
+
+    sh tests/run-tests.sh fluxbox jwm_icons
+
+After an intended change in output, update the expected files with:
+
+    make -C tests regenerate
+
+and review the result with git diff before committing.

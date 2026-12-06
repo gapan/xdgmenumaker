@@ -1,8 +1,8 @@
 [submenu] (Applications)
   [submenu] (Accessories)
     [exec] (Engrampa Archive Manager) {engrampa }
-    [exec] (GTKMan Manual Page Viewer) {gtkman salix}
     [exec] (Galculator) {galculator}
+    [exec] (GTKMan Manual Page Viewer) {gtkman salix}
     [exec] (KeePassX) {keepassx }
     [exec] (Leafpad) {leafpad }
     [exec] (Search for Files...) {mate-search-tool}
@@ -30,8 +30,8 @@
   [submenu] (Graphics)
     [exec] (Dia Diagram Editor) {dia }
     [exec] (E-book Viewer) {ebook-viewer }
-    [exec] (GNU Image Manipulation Program) {gimp-2.8 }
     [exec] (Gcolor2) {gcolor2}
+    [exec] (GNU Image Manipulation Program) {gimp-2.8 }
     [exec] (LRF Viewer) {lrfviewer }
     [exec] (Simple Scan) {simple-scan}
     [exec] (Viewnior) {viewnior }
@@ -39,23 +39,24 @@
   [submenu] (Multimedia)
     [exec] (Asunder CD Ripper) {asunder}
     [exec] (Audacity) {audacity }
-    [exec] (Ex Falso) {exfalso}
     [exec] (Exaile) {exaile }
-    [exec] (GNOME MPlayer) {gnome-mplayer }
+    [exec] (Ex Falso) {exfalso}
     [exec] (Gaupol) {gaupol }
+    [exec] (GNOME MPlayer) {gnome-mplayer }
     [exec] (ISO Master) {isomaster}
     [exec] (Quod Libet) {quodlibet}
   [end] # (Multimedia)
   [submenu] (Network)
     [exec] (Claws Mail) {claws-mail }
     [exec] (Firefox) {firefox }
-    [exec] (Pidgin Internet Messenger) {pidgin}
-    [exec] (Transmission) {transmission-gtk }
     [exec] (gFTP) {gftp }
     [exec] (ownCloud desktop sync client) {/usr/bin/owncloud}
+    [exec] (Pidgin Internet Messenger) {pidgin}
+    [exec] (Transmission) {transmission-gtk }
   [end] # (Network)
   [submenu] (Office)
     [exec] (Atril Document Viewer) {atril }
+    [exec] (calibre) {calibre }
     [exec] (Dictionary) {mate-dictionary}
     [exec] (HTMLDOC) {htmldoc }
     [exec] (LibreOffice 4.4 Base) {libreoffice4.4 --base }
@@ -64,7 +65,6 @@
     [exec] (LibreOffice 4.4 Impress) {libreoffice4.4 --impress }
     [exec] (LibreOffice 4.4 Math) {libreoffice4.4 --math }
     [exec] (LibreOffice 4.4 Writer) {libreoffice4.4 --writer }
-    [exec] (calibre) {calibre }
   [end] # (Office)
   [submenu] (Settings)
     [exec] (Bluetooth Manager) {blueman-manager}
@@ -74,6 +74,7 @@
   [end] # (Settings)
   [submenu] (System)
     [exec] (ALSA sound card) {gksu gtkalsasetup}
+    [exec] (dconf Editor) {dconf-editor}
     [exec] (Disk Usage Analyzer) {mate-disk-usage-analyzer}
     [exec] (Dotnew) {gksu dotnew-gtk}
     [exec] (Grsync) {/usr/bin/grsync -i }
@@ -82,14 +83,13 @@
     [exec] (Htop) {xterm -e htop}
     [exec] (Keyboard) {gksu gtkkeyboardsetup}
     [exec] (Log File Viewer) {mate-system-log}
-    [exec] (MATE Terminal) {mate-terminal}
     [exec] (Manage Printing) {/usr/bin/xdg-open http://localhost:631/}
+    [exec] (MATE Terminal) {mate-terminal}
     [exec] (Power Statistics) {mate-power-statistics}
     [exec] (Sourcery SlackBuild Manager) {gksu sourcery}
     [exec] (System clock) {gksu gtkclocksetup}
     [exec] (System language) {gksu gtklocalesetup}
     [exec] (System services) {gksu gtkservicesetup}
     [exec] (Users and groups) {gksu gtkusersetup}
-    [exec] (dconf Editor) {dconf-editor}
   [end] # (System)
 [end] # (Applications)

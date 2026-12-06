@@ -1,0 +1,26 @@
+[Icon Theme]
+Name=Hicolor
+Comment=xdgmenumaker test fixture theme
+Directories=16x16/apps,16x16/categories,48x48/apps,48x48/categories,scalable/apps
+
+[16x16/apps]
+Size=16
+Type=Fixed
+
+[16x16/categories]
+Size=16
+Type=Fixed
+
+[48x48/apps]
+Size=48
+Type=Fixed
+
+[48x48/categories]
+Size=48
+Type=Fixed
+
+[scalable/apps]
+Size=48
+MinSize=1
+MaxSize=512
+Type=Scalable

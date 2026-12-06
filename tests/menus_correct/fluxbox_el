@@ -22,6 +22,7 @@
     [exec] (Λήψη στιγμιότυπου οθόνης) {mate-screenshot --interactive}
   [end] # (Βοηθήματα)
   [submenu] (Γραφείο)
+    [exec] (calibre) {calibre }
     [exec] (HTMLDOC) {htmldoc }
     [exec] (LibreOffice 4.4 Base) {libreoffice4.4 --base }
     [exec] (LibreOffice 4.4 Calc) {libreoffice4.4 --calc }
@@ -29,7 +30,6 @@
     [exec] (LibreOffice 4.4 Impress) {libreoffice4.4 --impress }
     [exec] (LibreOffice 4.4 Math) {libreoffice4.4 --math }
     [exec] (LibreOffice 4.4 Writer) {libreoffice4.4 --writer }
-    [exec] (calibre) {calibre }
     [exec] (Εφαρμογή προβολής εγγράφων Atril) {atril }
     [exec] (Λεξικό) {mate-dictionary}
   [end] # (Γραφείο)
@@ -45,9 +45,9 @@
   [submenu] (Δίκτυο)
     [exec] (Claws Mail) {claws-mail }
     [exec] (Firefox) {firefox }
-    [exec] (Transmission) {transmission-gtk }
     [exec] (gFTP) {gftp }
     [exec] (ownCloud desktop sync client) {/usr/bin/owncloud}
+    [exec] (Transmission) {transmission-gtk }
     [exec] (Αποστολέας μηνυμάτων διαδικτύου Pidgin) {pidgin}
   [end] # (Δίκτυο)
   [submenu] (Εκπαίδευση)
@@ -59,10 +59,10 @@
   [submenu] (Πολυμέσα)
     [exec] (Asunder CD Ripper) {asunder}
     [exec] (Audacity) {audacity }
-    [exec] (Ex Falso) {exfalso}
     [exec] (Exaile) {exaile }
-    [exec] (GNOME MPlayer) {gnome-mplayer }
+    [exec] (Ex Falso) {exfalso}
     [exec] (Gaupol) {gaupol }
+    [exec] (GNOME MPlayer) {gnome-mplayer }
     [exec] (ISO Master) {isomaster}
     [exec] (Quod Libet) {quodlibet}
   [end] # (Πολυμέσα)

@@ -285,6 +285,25 @@ def icon_max_size(icon):
     return None
 
 
+_icon_theme = None
+
+
+def get_icon_theme():
+    # When testing, use the fixture icon theme shipped in tests/icons instead
+    # of the system one, so that results don't depend on the installed icon
+    # themes. Gtk.IconTheme.new() also works without an X session, which
+    # get_default() does not.
+    global _icon_theme
+    if _icon_theme is None:
+        if os.getenv('XDGMENUMAKER_TEST') == "1":
+            _icon_theme = Gtk.IconTheme.new()
+            _icon_theme.set_search_path(['../tests/icons'])
+            _icon_theme.set_custom_theme('hicolor')
+        else:
+            _icon_theme = Gtk.IconTheme.get_default()
+    return _icon_theme
+
+
 def icon_full_path(icon):
     # If the icon path is absolute and exists, leave it alone.
     # This takes care of software that has its own icons stored
@@ -302,7 +321,7 @@ def icon_full_path(icon):
                 return icon
     # fall back to looking for the icon elsewhere in the system
     icon = icon_strip(icon)
-    icon_theme = Gtk.IconTheme.get_default()
+    icon_theme = get_icon_theme()
     try:
         # Only some WMs support svg icons
         if wm_supports_icons(xopts['desktop']) and not xopts['nosvg']:

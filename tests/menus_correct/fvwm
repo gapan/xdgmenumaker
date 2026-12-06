@@ -15,8 +15,8 @@ DestroyMenu "Accessories"
 AddToMenu "Accessories"
 + "Accessories" Title
 + "Engrampa Archive Manager" Exec engrampa 
-+ "GTKMan Manual Page Viewer" Exec gtkman salix
 + "Galculator" Exec galculator
++ "GTKMan Manual Page Viewer" Exec gtkman salix
 + "KeePassX" Exec keepassx 
 + "Leafpad" Exec leafpad 
 + "Search for Files..." Exec mate-search-tool
@@ -52,8 +52,8 @@ AddToMenu "Graphics"
 + "Graphics" Title
 + "Dia Diagram Editor" Exec dia 
 + "E-book Viewer" Exec ebook-viewer 
-+ "GNU Image Manipulation Program" Exec gimp-2.8 
 + "Gcolor2" Exec gcolor2
++ "GNU Image Manipulation Program" Exec gimp-2.8 
 + "LRF Viewer" Exec lrfviewer 
 + "Simple Scan" Exec simple-scan
 + "Viewnior" Exec viewnior 
@@ -63,10 +63,10 @@ AddToMenu "Multimedia"
 + "Multimedia" Title
 + "Asunder CD Ripper" Exec asunder
 + "Audacity" Exec audacity 
-+ "Ex Falso" Exec exfalso
 + "Exaile" Exec exaile 
-+ "GNOME MPlayer" Exec gnome-mplayer 
++ "Ex Falso" Exec exfalso
 + "Gaupol" Exec gaupol 
++ "GNOME MPlayer" Exec gnome-mplayer 
 + "ISO Master" Exec isomaster
 + "Quod Libet" Exec quodlibet
 
@@ -75,15 +75,16 @@ AddToMenu "Network"
 + "Network" Title
 + "Claws Mail" Exec claws-mail 
 + "Firefox" Exec firefox 
-+ "Pidgin Internet Messenger" Exec pidgin
-+ "Transmission" Exec transmission-gtk 
 + "gFTP" Exec gftp 
 + "ownCloud desktop sync client" Exec /usr/bin/owncloud
++ "Pidgin Internet Messenger" Exec pidgin
++ "Transmission" Exec transmission-gtk 
 
 DestroyMenu "Office"
 AddToMenu "Office"
 + "Office" Title
 + "Atril Document Viewer" Exec atril 
++ "calibre" Exec calibre 
 + "Dictionary" Exec mate-dictionary
 + "HTMLDOC" Exec htmldoc 
 + "LibreOffice 4.4 Base" Exec libreoffice4.4 --base 
@@ -92,7 +93,6 @@ AddToMenu "Office"
 + "LibreOffice 4.4 Impress" Exec libreoffice4.4 --impress 
 + "LibreOffice 4.4 Math" Exec libreoffice4.4 --math 
 + "LibreOffice 4.4 Writer" Exec libreoffice4.4 --writer 
-+ "calibre" Exec calibre 
 
 DestroyMenu "Settings"
 AddToMenu "Settings"
@@ -106,6 +106,7 @@ DestroyMenu "System"
 AddToMenu "System"
 + "System" Title
 + "ALSA sound card" Exec gksu gtkalsasetup
++ "dconf Editor" Exec dconf-editor
 + "Disk Usage Analyzer" Exec mate-disk-usage-analyzer
 + "Dotnew" Exec gksu dotnew-gtk
 + "Grsync" Exec /usr/bin/grsync -i 
@@ -114,13 +115,12 @@ AddToMenu "System"
 + "Htop" Exec xterm -e htop
 + "Keyboard" Exec gksu gtkkeyboardsetup
 + "Log File Viewer" Exec mate-system-log
-+ "MATE Terminal" Exec mate-terminal
 + "Manage Printing" Exec /usr/bin/xdg-open http://localhost:631/
++ "MATE Terminal" Exec mate-terminal
 + "Power Statistics" Exec mate-power-statistics
 + "Sourcery SlackBuild Manager" Exec gksu sourcery
 + "System clock" Exec gksu gtkclocksetup
 + "System language" Exec gksu gtklocalesetup
 + "System services" Exec gksu gtkservicesetup
 + "Users and groups" Exec gksu gtkusersetup
-+ "dconf Editor" Exec dconf-editor
 

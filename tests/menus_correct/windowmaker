@@ -1,8 +1,8 @@
 "Applications" MENU
  "Accessories" MENU
   "Engrampa Archive Manager" EXEC engrampa 
-  "GTKMan Manual Page Viewer" EXEC gtkman salix
   "Galculator" EXEC galculator
+  "GTKMan Manual Page Viewer" EXEC gtkman salix
   "KeePassX" EXEC keepassx 
   "Leafpad" EXEC leafpad 
   "Search for Files..." EXEC mate-search-tool
@@ -30,8 +30,8 @@
  "Graphics" MENU
   "Dia Diagram Editor" EXEC dia 
   "E-book Viewer" EXEC ebook-viewer 
-  "GNU Image Manipulation Program" EXEC gimp-2.8 
   "Gcolor2" EXEC gcolor2
+  "GNU Image Manipulation Program" EXEC gimp-2.8 
   "LRF Viewer" EXEC lrfviewer 
   "Simple Scan" EXEC simple-scan
   "Viewnior" EXEC viewnior 
@@ -39,23 +39,24 @@
  "Multimedia" MENU
   "Asunder CD Ripper" EXEC asunder
   "Audacity" EXEC audacity 
-  "Ex Falso" EXEC exfalso
   "Exaile" EXEC exaile 
-  "GNOME MPlayer" EXEC gnome-mplayer 
+  "Ex Falso" EXEC exfalso
   "Gaupol" EXEC gaupol 
+  "GNOME MPlayer" EXEC gnome-mplayer 
   "ISO Master" EXEC isomaster
   "Quod Libet" EXEC quodlibet
  "Multimedia" END
  "Network" MENU
   "Claws Mail" EXEC claws-mail 
   "Firefox" EXEC firefox 
-  "Pidgin Internet Messenger" EXEC pidgin
-  "Transmission" EXEC transmission-gtk 
   "gFTP" EXEC gftp 
   "ownCloud desktop sync client" EXEC /usr/bin/owncloud
+  "Pidgin Internet Messenger" EXEC pidgin
+  "Transmission" EXEC transmission-gtk 
  "Network" END
  "Office" MENU
   "Atril Document Viewer" EXEC atril 
+  "calibre" EXEC calibre 
   "Dictionary" EXEC mate-dictionary
   "HTMLDOC" EXEC htmldoc 
   "LibreOffice 4.4 Base" EXEC libreoffice4.4 --base 
@@ -64,7 +65,6 @@
   "LibreOffice 4.4 Impress" EXEC libreoffice4.4 --impress 
   "LibreOffice 4.4 Math" EXEC libreoffice4.4 --math 
   "LibreOffice 4.4 Writer" EXEC libreoffice4.4 --writer 
-  "calibre" EXEC calibre 
  "Office" END
  "Settings" MENU
   "Bluetooth Manager" EXEC blueman-manager
@@ -74,6 +74,7 @@
  "Settings" END
  "System" MENU
   "ALSA sound card" EXEC gksu gtkalsasetup
+  "dconf Editor" EXEC dconf-editor
   "Disk Usage Analyzer" EXEC mate-disk-usage-analyzer
   "Dotnew" EXEC gksu dotnew-gtk
   "Grsync" EXEC /usr/bin/grsync -i 
@@ -82,14 +83,13 @@
   "Htop" EXEC xterm -e htop
   "Keyboard" EXEC gksu gtkkeyboardsetup
   "Log File Viewer" EXEC mate-system-log
-  "MATE Terminal" EXEC mate-terminal
   "Manage Printing" EXEC /usr/bin/xdg-open http://localhost:631/
+  "MATE Terminal" EXEC mate-terminal
   "Power Statistics" EXEC mate-power-statistics
   "Sourcery SlackBuild Manager" EXEC gksu sourcery
   "System clock" EXEC gksu gtkclocksetup
   "System language" EXEC gksu gtklocalesetup
   "System services" EXEC gksu gtkservicesetup
   "Users and groups" EXEC gksu gtkusersetup
-  "dconf Editor" EXEC dconf-editor
  "System" END
 "Applications" END

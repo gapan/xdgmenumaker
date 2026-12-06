@@ -6,11 +6,6 @@
         <command>mate-screenshot --interactive</command>
       </action>
     </item>
-    <item label="GTKMan - visionneuse de pages de manuel">
-      <action name="Execute">
-        <command>gtkman salix</command>
-      </action>
-    </item>
     <item label="Galculator">
       <action name="Execute">
         <command>galculator</command>
@@ -19,6 +14,11 @@
     <item label="Gestionnaire d'archives Engrampa">
       <action name="Execute">
         <command>engrampa </command>
+      </action>
+    </item>
+    <item label="GTKMan - visionneuse de pages de manuel">
+      <action name="Execute">
+        <command>gtkman salix</command>
       </action>
     </item>
     <item label="KeePassX">
@@ -48,6 +48,11 @@
     </item>
   </menu>
   <menu id="apps-bureautique-menu" label="Bureautique">
+    <item label="calibre">
+      <action name="Execute">
+        <command>calibre </command>
+      </action>
+    </item>
     <item label="Dictionnaire">
       <action name="Execute">
         <command>mate-dictionary</command>
@@ -91,11 +96,6 @@
     <item label="Visionneuse de document Atril">
       <action name="Execute">
         <command>atril </command>
-      </action>
-    </item>
-    <item label="calibre">
-      <action name="Execute">
-        <command>calibre </command>
       </action>
     </item>
   </menu>
@@ -146,10 +146,27 @@
       </action>
     </item>
   </menu>
+  <menu id="apps-éducation-menu" label="Éducation">
+    <item label="R">
+      <action name="Execute">
+        <command>xterm -e R</command>
+      </action>
+    </item>
+  </menu>
   <menu id="apps-graphisme-menu" label="Graphisme">
     <item label="E-book Viewer">
       <action name="Execute">
         <command>ebook-viewer </command>
+      </action>
+    </item>
+    <item label="Éditeur de diagrammes Dia">
+      <action name="Execute">
+        <command>dia </command>
+      </action>
+    </item>
+    <item label="Éditeur d'image GIMP">
+      <action name="Execute">
+        <command>gimp-2.8 </command>
       </action>
     </item>
     <item label="Gcolor2">
@@ -172,16 +189,6 @@
         <command>viewnior </command>
       </action>
     </item>
-    <item label="Éditeur d'image GIMP">
-      <action name="Execute">
-        <command>gimp-2.8 </command>
-      </action>
-    </item>
-    <item label="Éditeur de diagrammes Dia">
-      <action name="Execute">
-        <command>dia </command>
-      </action>
-    </item>
   </menu>
   <menu id="apps-internet-menu" label="Internet">
     <item label="Claws Mail">
@@ -194,24 +201,24 @@
         <command>firefox </command>
       </action>
     </item>
-    <item label="Messagerie internet Pidgin">
-      <action name="Execute">
-        <command>pidgin</command>
-      </action>
-    </item>
-    <item label="Transmission">
-      <action name="Execute">
-        <command>transmission-gtk </command>
-      </action>
-    </item>
     <item label="gFTP">
       <action name="Execute">
         <command>gftp </command>
       </action>
     </item>
+    <item label="Messagerie internet Pidgin">
+      <action name="Execute">
+        <command>pidgin</command>
+      </action>
+    </item>
     <item label="ownCloud desktop sync client">
       <action name="Execute">
         <command>/usr/bin/owncloud</command>
+      </action>
+    </item>
+    <item label="Transmission">
+      <action name="Execute">
+        <command>transmission-gtk </command>
       </action>
     </item>
   </menu>
@@ -233,24 +240,24 @@
         <command>audacity </command>
       </action>
     </item>
-    <item label="Ex Falso">
-      <action name="Execute">
-        <command>exfalso</command>
-      </action>
-    </item>
     <item label="Exaile">
       <action name="Execute">
         <command>exaile </command>
       </action>
     </item>
-    <item label="GNOME MPlayer">
+    <item label="Ex Falso">
       <action name="Execute">
-        <command>gnome-mplayer </command>
+        <command>exfalso</command>
       </action>
     </item>
     <item label="Gaupol">
       <action name="Execute">
         <command>gaupol </command>
+      </action>
+    </item>
+    <item label="GNOME MPlayer">
+      <action name="Execute">
+        <command>gnome-mplayer </command>
       </action>
     </item>
     <item label="ISO Master">
@@ -265,6 +272,11 @@
     </item>
   </menu>
   <menu id="apps-paramètres-menu" label="Paramètres">
+    <item label="Économiseur d'écran">
+      <action name="Execute">
+        <command>xscreensaver-demo</command>
+      </action>
+    </item>
     <item label="Gestionnaire Bluetooth">
       <action name="Execute">
         <command>blueman-manager</command>
@@ -278,11 +290,6 @@
     <item label="Qt4 Config">
       <action name="Execute">
         <command>qtconfig</command>
-      </action>
-    </item>
-    <item label="Économiseur d'écran">
-      <action name="Execute">
-        <command>xscreensaver-demo</command>
       </action>
     </item>
   </menu>
@@ -307,19 +314,24 @@
         <command>gksu dotnew-gtk</command>
       </action>
     </item>
+    <item label="Éditeur dconf">
+      <action name="Execute">
+        <command>dconf-editor</command>
+      </action>
+    </item>
     <item label="Gestion des utilisateurs et groupes">
       <action name="Execute">
         <command>gksu gtkusersetup</command>
       </action>
     </item>
-    <item label="Gestionnaire d'impression">
-      <action name="Execute">
-        <command>/usr/bin/xdg-open http://localhost:631/</command>
-      </action>
-    </item>
     <item label="Gestionnaire de paquets Gslapt">
       <action name="Execute">
         <command>gksu /usr/sbin/gslapt</command>
+      </action>
+    </item>
+    <item label="Gestionnaire d'impression">
+      <action name="Execute">
+        <command>/usr/bin/xdg-open http://localhost:631/</command>
       </action>
     </item>
     <item label="Grsync">
@@ -370,18 +382,6 @@
     <item label="Visionneur de journaux système">
       <action name="Execute">
         <command>mate-system-log</command>
-      </action>
-    </item>
-    <item label="Éditeur dconf">
-      <action name="Execute">
-        <command>dconf-editor</command>
-      </action>
-    </item>
-  </menu>
-  <menu id="apps-éducation-menu" label="Éducation">
-    <item label="R">
-      <action name="Execute">
-        <command>xterm -e R</command>
       </action>
     </item>
   </menu>

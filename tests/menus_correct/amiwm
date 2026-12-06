@@ -1,7 +1,7 @@
 ToolItem "Accessories" {
   ToolItem "Engrampa Archive Manager" "engrampa " ""
-  ToolItem "GTKMan Manual Page Viewer" "gtkman salix" ""
   ToolItem "Galculator" "galculator" ""
+  ToolItem "GTKMan Manual Page Viewer" "gtkman salix" ""
   ToolItem "KeePassX" "keepassx " ""
   ToolItem "Leafpad" "leafpad " ""
   ToolItem "Search for Files..." "mate-search-tool" ""
@@ -29,8 +29,8 @@ ToolItem "Games" {
 ToolItem "Graphics" {
   ToolItem "Dia Diagram Editor" "dia " ""
   ToolItem "E-book Viewer" "ebook-viewer " ""
-  ToolItem "GNU Image Manipulation Program" "gimp-2.8 " ""
   ToolItem "Gcolor2" "gcolor2" ""
+  ToolItem "GNU Image Manipulation Program" "gimp-2.8 " ""
   ToolItem "LRF Viewer" "lrfviewer " ""
   ToolItem "Simple Scan" "simple-scan" ""
   ToolItem "Viewnior" "viewnior " ""
@@ -38,23 +38,24 @@ ToolItem "Graphics" {
 ToolItem "Multimedia" {
   ToolItem "Asunder CD Ripper" "asunder" ""
   ToolItem "Audacity" "audacity " ""
-  ToolItem "Ex Falso" "exfalso" ""
   ToolItem "Exaile" "exaile " ""
-  ToolItem "GNOME MPlayer" "gnome-mplayer " ""
+  ToolItem "Ex Falso" "exfalso" ""
   ToolItem "Gaupol" "gaupol " ""
+  ToolItem "GNOME MPlayer" "gnome-mplayer " ""
   ToolItem "ISO Master" "isomaster" ""
   ToolItem "Quod Libet" "quodlibet" ""
 }
 ToolItem "Network" {
   ToolItem "Claws Mail" "claws-mail " ""
   ToolItem "Firefox" "firefox " ""
-  ToolItem "Pidgin Internet Messenger" "pidgin" ""
-  ToolItem "Transmission" "transmission-gtk " ""
   ToolItem "gFTP" "gftp " ""
   ToolItem "ownCloud desktop sync client" "/usr/bin/owncloud" ""
+  ToolItem "Pidgin Internet Messenger" "pidgin" ""
+  ToolItem "Transmission" "transmission-gtk " ""
 }
 ToolItem "Office" {
   ToolItem "Atril Document Viewer" "atril " ""
+  ToolItem "calibre" "calibre " ""
   ToolItem "Dictionary" "mate-dictionary" ""
   ToolItem "HTMLDOC" "htmldoc " ""
   ToolItem "LibreOffice 4.4 Base" "libreoffice4.4 --base " ""
@@ -63,7 +64,6 @@ ToolItem "Office" {
   ToolItem "LibreOffice 4.4 Impress" "libreoffice4.4 --impress " ""
   ToolItem "LibreOffice 4.4 Math" "libreoffice4.4 --math " ""
   ToolItem "LibreOffice 4.4 Writer" "libreoffice4.4 --writer " ""
-  ToolItem "calibre" "calibre " ""
 }
 ToolItem "Settings" {
   ToolItem "Bluetooth Manager" "blueman-manager" ""
@@ -73,6 +73,7 @@ ToolItem "Settings" {
 }
 ToolItem "System" {
   ToolItem "ALSA sound card" "gksu gtkalsasetup" ""
+  ToolItem "dconf Editor" "dconf-editor" ""
   ToolItem "Disk Usage Analyzer" "mate-disk-usage-analyzer" ""
   ToolItem "Dotnew" "gksu dotnew-gtk" ""
   ToolItem "Grsync" "/usr/bin/grsync -i " ""
@@ -81,13 +82,12 @@ ToolItem "System" {
   ToolItem "Htop" "xterm -e htop" ""
   ToolItem "Keyboard" "gksu gtkkeyboardsetup" ""
   ToolItem "Log File Viewer" "mate-system-log" ""
-  ToolItem "MATE Terminal" "mate-terminal" ""
   ToolItem "Manage Printing" "/usr/bin/xdg-open http://localhost:631/" ""
+  ToolItem "MATE Terminal" "mate-terminal" ""
   ToolItem "Power Statistics" "mate-power-statistics" ""
   ToolItem "Sourcery SlackBuild Manager" "gksu sourcery" ""
   ToolItem "System clock" "gksu gtkclocksetup" ""
   ToolItem "System language" "gksu gtklocalesetup" ""
   ToolItem "System services" "gksu gtkservicesetup" ""
   ToolItem "Users and groups" "gksu gtkusersetup" ""
-  ToolItem "dconf Editor" "dconf-editor" ""
 }
