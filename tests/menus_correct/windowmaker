@@ -26,6 +26,7 @@
  "Education" END
  "Games" MENU
   "KEGS" EXEC xterm -e aoss xkegs
+  "Tom & Jerry's <Cartoon> Player" EXEC sh -c "echo tom && echo jerry"
  "Games" END
  "Graphics" MENU
   "Dia Diagram Editor" EXEC dia 

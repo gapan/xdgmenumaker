@@ -26,6 +26,7 @@ menu "Applications" _none_ {
   }
   menu "Games" _none_ {
     prog "KEGS" _none_ xterm -e aoss xkegs
+    prog "Tom & Jerry's <Cartoon> Player" _none_ sh -c "echo tom && echo jerry"
   }
   menu "Graphics" _none_ {
     prog "Dia Diagram Editor" _none_ dia 

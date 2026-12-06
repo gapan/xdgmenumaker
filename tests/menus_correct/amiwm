@@ -25,6 +25,7 @@ ToolItem "Education" {
 }
 ToolItem "Games" {
   ToolItem "KEGS" "xterm -e aoss xkegs" ""
+  ToolItem "Tom & Jerry's <Cartoon> Player" "sh -c echo tom && echo jerry" ""
 }
 ToolItem "Graphics" {
   ToolItem "Dia Diagram Editor" "dia " ""

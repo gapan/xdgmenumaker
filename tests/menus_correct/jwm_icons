@@ -28,6 +28,7 @@
   </Menu>
   <Menu icon="../tests/icons/hicolor/16x16/categories/applications-games.png" label="Games">
     <Program label="KEGS">xterm -e aoss xkegs</Program>
+    <Program icon="../tests/icons/hicolor/16x16/apps/xml-escape-test.png" label="Tom &amp; Jerry's &lt;Cartoon&gt; Player">sh -c &quot;echo tom &amp;&amp; echo jerry&quot;</Program>
   </Menu>
   <Menu icon="../tests/icons/hicolor/16x16/categories/applications-graphics.png" label="Graphics">
     <Program icon="../tests/icons/hicolor/16x16/apps/dia.png" label="Dia Diagram Editor">dia </Program>

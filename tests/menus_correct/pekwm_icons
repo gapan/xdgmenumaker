@@ -26,6 +26,7 @@ Submenu = "Applications" { Icon = "../tests/icons/hicolor/16x16/categories/appli
   }
   Submenu = "Games" { Icon = "../tests/icons/hicolor/16x16/categories/applications-games.png"
     Entry = "KEGS" { Actions = "Exec xterm -e aoss xkegs" }
+    Entry = "Tom & Jerry's <Cartoon> Player" { Icon = "../tests/icons/hicolor/16x16/apps/xml-escape-test.png"; Actions = "Exec sh -c echo tom && echo jerry" }
   }
   Submenu = "Graphics" { Icon = "../tests/icons/hicolor/16x16/categories/applications-graphics.png"
     Entry = "Dia Diagram Editor" { Icon = "../tests/icons/hicolor/16x16/apps/dia.png"; Actions = "Exec dia " }

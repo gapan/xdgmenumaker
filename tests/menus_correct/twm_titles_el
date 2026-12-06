@@ -82,6 +82,7 @@ menu "Παιχνίδια"
 {
     "Παιχνίδια" f.title
     "KEGS" f.exec "xterm -e aoss xkegs &"
+    "Tom & Jerry's <Cartoon> Player" f.exec "sh -c echo tom && echo jerry &"
 }
 menu "Πολυμέσα"
 {

@@ -26,6 +26,7 @@
   </menu>
   <menu icon="applications-games" name="Games">
     <item type="launcher"><name>KEGS</name><icon>kegs</icon><command>xterm -e aoss xkegs</command></item>
+    <item type="launcher"><name>Tom &amp; Jerry's &lt;Cartoon&gt; Player</name><icon>xml-escape-test</icon><command>sh -c &quot;echo tom &amp;&amp; echo jerry&quot;</command></item>
   </menu>
   <menu icon="applications-graphics" name="Graphics">
     <item type="launcher"><name>Dia Diagram Editor</name><icon>dia</icon><command>dia </command></item>

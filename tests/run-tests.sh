@@ -73,6 +73,22 @@ echo "$CASES" | while IFS='|' read -r name loc args; do
         echo "$name" >> menus_test/.failed
         continue
     fi
+    # XML formats must always be well-formed, even when regenerating
+    case "$name" in
+        jwm*|openbox*|compizboxmenu*)
+            # compizboxmenu output has no single root element without
+            # a submenu, so wrap it in one
+            if ! { echo '<root>'; grep -v '^<?xml' "menus_test/$name"; \
+                    echo '</root>'; } | "$PYTHON" -c \
+                    'import sys, xml.dom.minidom; xml.dom.minidom.parse(sys.stdin)' \
+                    2> "menus_test/$name.err"; then
+                echo "FAIL: $name (not well-formed XML)"
+                tail -n 1 "menus_test/$name.err" | sed 's/^/    /'
+                echo "$name" >> menus_test/.failed
+                continue
+            fi
+            ;;
+    esac
     if [ -n "$REGENERATE" ]; then
         cp "menus_test/$name" "menus_correct/$name"
         echo "REGENERATED: $name"

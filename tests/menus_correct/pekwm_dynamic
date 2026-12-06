@@ -27,6 +27,7 @@ Dynamic {
     }
     Submenu = "Games" {
       Entry = "KEGS" { Actions = "Exec xterm -e aoss xkegs" }
+      Entry = "Tom & Jerry's <Cartoon> Player" { Actions = "Exec sh -c echo tom && echo jerry" }
     }
     Submenu = "Graphics" {
       Entry = "Dia Diagram Editor" { Actions = "Exec dia " }

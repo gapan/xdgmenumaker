@@ -25,6 +25,7 @@
 [end] # (Education)
 [submenu] (Games)
   [exec] (KEGS) {xterm -e aoss xkegs}
+  [exec] (Tom & Jerry's <Cartoon> Player) {sh -c "echo tom && echo jerry"}
 [end] # (Games)
 [submenu] (Graphics)
   [exec] (Dia Diagram Editor) {dia }

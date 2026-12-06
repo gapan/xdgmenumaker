@@ -11,6 +11,7 @@ import xdg.DesktopEntry as dentry
 import xdg.Exceptions as exc
 import xdg.BaseDirectory as bd
 from operator import attrgetter
+from xml.sax.saxutils import escape
 
 import configparser as cp
 
@@ -259,6 +260,12 @@ def usage():
     print('EXAMPLES:')
     print('    xdgmenumaker -f windowmaker')
     print('    xdgmenumaker -i -f fluxbox')
+
+
+def xml_escape(text):
+    # escape text for use in XML element content and in double-quoted
+    # attribute values
+    return escape(text, {'"': '&quot;'})
 
 
 def icon_strip(icon):
@@ -785,6 +792,7 @@ def pekwmmenu():
 
 
 def jwm():
+    apps_label = xml_escape(apps_name)
     print('<?xml version="1.0"?>')
     print('<JWM>')
     if xopts['submenu']:
@@ -792,12 +800,12 @@ def jwm():
         if xopts['seticon']:
             app_icon = icon_full_path(applications_icon)
             if app_icon is None:
-                print('<Menu label="{}">'.format(apps_name))
+                print('<Menu label="{}">'.format(apps_label))
             else:
-                print('<Menu icon="{i}" label="{a}">'.format(i=app_icon,
-                                                             a=apps_name))
+                print('<Menu icon="{i}" label="{a}">'.format(
+                    i=xml_escape(app_icon), a=apps_label))
         else:
-            print('<Menu label="{}">'.format(apps_name))
+            print('<Menu label="{}">'.format(apps_label))
     else:
         spacing = ''
     for menu_category in menu():
@@ -809,21 +817,23 @@ def jwm():
         if xopts['seticon']:
             cat_icon = icon_full_path(category_icon(category))
         if cat_icon is not None:
-            print('{s}<Menu icon="{i}" label="{c}">'.format(s=spacing,
-                                                            i=cat_icon,
-                                                            c=cat_name))
+            print('{s}<Menu icon="{i}" label="{c}">'.format(
+                s=spacing, i=xml_escape(cat_icon), c=xml_escape(cat_name)))
         else:
-            print('{s}<Menu label="{c}">'.format(s=spacing, c=cat_name))
+            print('{s}<Menu label="{c}">'.format(s=spacing,
+                                                 c=xml_escape(cat_name)))
         for app in menu_category.applist:
-            name = app.name.decode()
+            name = xml_escape(app.name.decode())
             icon = app.icon
             command = app.command
             path = app.path
             if path is not None:
                 command = 'cd {p} ; {c}'.format(p=path, c=command)
+            command = xml_escape(command)
             if xopts['seticon'] and icon is not None:
                 print('{s}  <Program icon="{i}" label="{n}">{c}</Program>'
-                      .format(s=spacing, i=icon, n=name, c=command))
+                      .format(s=spacing, i=xml_escape(icon), n=name,
+                              c=command))
             else:
                 print('{s}  <Program label="{n}">{c}</Program>'
                       .format(s=spacing, n=name, c=command))
@@ -838,10 +848,10 @@ def compizboxmenu():
         spacing = '  '
         if xopts['seticon']:
             app_icon = icon_strip(applications_icon)
-            print('<menu icon="{i}" name="{a}">'.format(i=app_icon,
-                                                        a=apps_name))
+            print('<menu icon="{i}" name="{a}">'.format(
+                i=xml_escape(app_icon), a=xml_escape(apps_name)))
         else:
-            print('<menu name="{}">'.format(apps_name))
+            print('<menu name="{}">'.format(xml_escape(apps_name)))
     else:
         spacing = ''
     for menu_category in menu(ico_paths=False):
@@ -850,17 +860,21 @@ def compizboxmenu():
         cat_icon = category_icon(category)
         if xopts['seticon'] and cat_icon is not None:
             print('{s}<menu icon="{i}" name="{c}">'.format(
-                s=spacing, i=cat_icon, c=cat_name))
+                s=spacing, i=xml_escape(cat_icon), c=xml_escape(cat_name)))
         else:
-            print('{s}<menu name="{c}">'.format(s=spacing, c=cat_name))
+            print('{s}<menu name="{c}">'.format(s=spacing,
+                                                c=xml_escape(cat_name)))
         for app in menu_category.applist:
-            name = app.name.decode().replace('&', '&amp;')
+            name = xml_escape(app.name.decode())
             icon = app.icon
-            command = app.command.replace("'", "'\\''").replace('&', '&amp;')
+            if icon is not None:
+                icon = xml_escape(icon)
+            command = app.command.replace("'", "'\\''")
             path = app.path
             if path is not None:
                 path = path.replace("'", "'\\''")
                 command = 'sh -c \'cd "{p}" ;{c}\''.format(p=path, c=command)
+            command = xml_escape(command)
             if xopts['seticon'] and icon is not None:
                 print(('{s}  <item type="launcher"><name>{n}</name>'
                        '<icon>{i}</icon>'
@@ -933,7 +947,7 @@ def openbox():
     spacing = '  '
     for menu_category in menu():
         category = menu_category.category
-        cat_name = category.decode()
+        cat_name = xml_escape(category.decode())
         cat_id = 'apps-{}-menu'.format(cat_name.lower())
         # only look the icon up when icons are enabled; the lookup needs an
         # X session
@@ -942,17 +956,18 @@ def openbox():
             cat_icon = icon_full_path(category_icon(category))
         if cat_icon is not None:
             print('{s}<menu id="{d}" label="{c}" icon="{i}">'
-                  .format(s=spacing, d=cat_id, c=cat_name, i=cat_icon))
+                  .format(s=spacing, d=cat_id, c=cat_name,
+                          i=xml_escape(cat_icon)))
         else:
             print('{s}<menu id="{d}" label="{c}">'
                   .format(s=spacing, d=cat_id, c=cat_name))
         for app in menu_category.applist:
-            name = app.name.decode()
-            command = app.command
+            name = xml_escape(app.name.decode())
+            command = xml_escape(app.command)
             icon = app.icon
             if xopts['seticon'] and icon is not None:
                 print('{s}{s}<item label="{n}" icon="{i}">'
-                      .format(s=spacing, n=name, i=icon))
+                      .format(s=spacing, n=name, i=xml_escape(icon)))
             else:
                 print('{s}{s}<item label="{n}">'
                       .format(s=spacing, n=name))

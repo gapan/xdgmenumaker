@@ -46,6 +46,7 @@ DestroyMenu "Games"
 AddToMenu "Games"
 + "Games" Title
 + "KEGS" Exec xterm -e aoss xkegs
++ "Tom & Jerry's <Cartoon> Player" Exec sh -c "echo tom && echo jerry"
 
 DestroyMenu "Graphics"
 AddToMenu "Graphics"

@@ -55,6 +55,7 @@
   [end] # (Εκπαίδευση)
   [submenu] (Παιχνίδια)
     [exec] (KEGS) {xterm -e aoss xkegs}
+    [exec] (Tom & Jerry's <Cartoon> Player) {sh -c "echo tom && echo jerry"}
   [end] # (Παιχνίδια)
   [submenu] (Πολυμέσα)
     [exec] (Asunder CD Ripper) {asunder}

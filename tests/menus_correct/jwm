@@ -28,6 +28,7 @@
   </Menu>
   <Menu label="Games">
     <Program label="KEGS">xterm -e aoss xkegs</Program>
+    <Program label="Tom &amp; Jerry's &lt;Cartoon&gt; Player">sh -c &quot;echo tom &amp;&amp; echo jerry&quot;</Program>
   </Menu>
   <Menu label="Graphics">
     <Program label="Dia Diagram Editor">dia </Program>

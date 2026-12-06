@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Tom & Jerry's <Cartoon> Player
+Comment=Tests escaping of special characters
+Exec=sh -c "echo tom && echo jerry"
+Icon=xml-escape-test
+Categories=Game;
