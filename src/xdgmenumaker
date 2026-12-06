@@ -698,9 +698,12 @@ def icewm():
     for menu_category in menu():
         category = menu_category.category
         cat_name = category.decode()
-        cat_icon = category_icon(category)
-        cat_icon = icon_full_path(cat_icon)
-        if xopts['seticon'] and cat_icon is not None:
+        # only look the icon up when icons are enabled; the lookup needs an
+        # X session
+        cat_icon = None
+        if xopts['seticon']:
+            cat_icon = icon_full_path(category_icon(category))
+        if cat_icon is not None:
             print('{s}menu "{c}" {i} {{'.format(s=spacing, c=cat_name,
                                                 i=cat_icon))
         else:
@@ -740,9 +743,12 @@ def pekwmmenu():
     for menu_category in menu():
         category = menu_category.category
         cat_name = category.decode()
-        cat_icon = category_icon(category)
-        cat_icon = icon_full_path(cat_icon)
-        if xopts['seticon'] and cat_icon is not None:
+        # only look the icon up when icons are enabled; the lookup needs an
+        # X session
+        cat_icon = None
+        if xopts['seticon']:
+            cat_icon = icon_full_path(category_icon(category))
+        if cat_icon is not None:
             print('{d}{s}Submenu = "{c}" {{ Icon = "{i}"'.format(d=dspacing,
                                                                  s=spacing,
                                                                  c=cat_name,
@@ -797,9 +803,12 @@ def jwm():
     for menu_category in menu():
         category = menu_category.category
         cat_name = category.decode()
-        cat_icon = category_icon(category)
-        cat_icon = icon_full_path(cat_icon)
-        if xopts['seticon'] and cat_icon is not None:
+        # only look the icon up when icons are enabled; the lookup needs an
+        # X session
+        cat_icon = None
+        if xopts['seticon']:
+            cat_icon = icon_full_path(category_icon(category))
+        if cat_icon is not None:
             print('{s}<Menu icon="{i}" label="{c}">'.format(s=spacing,
                                                             i=cat_icon,
                                                             c=cat_name))
@@ -926,9 +935,12 @@ def openbox():
         category = menu_category.category
         cat_name = category.decode()
         cat_id = 'apps-{}-menu'.format(cat_name.lower())
-        cat_icon = category_icon(category)
-        cat_icon = icon_full_path(cat_icon)
-        if xopts['seticon'] and cat_icon is not None:
+        # only look the icon up when icons are enabled; the lookup needs an
+        # X session
+        cat_icon = None
+        if xopts['seticon']:
+            cat_icon = icon_full_path(category_icon(category))
+        if cat_icon is not None:
             print('{s}<menu id="{d}" label="{c}" icon="{i}">'
                   .format(s=spacing, d=cat_id, c=cat_name, i=cat_icon))
         else:
