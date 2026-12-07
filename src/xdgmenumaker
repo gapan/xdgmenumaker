@@ -199,6 +199,14 @@ def main(argv):
         usage(sys.stderr)
         print('ERROR: {}'.format(e), file=sys.stderr)
         sys.exit(2)
+    if args:
+        # xdgmenumaker takes no arguments besides its options; something like
+        # "> file" in a window manager that runs commands without a shell
+        # would otherwise be ignored silently
+        usage(sys.stderr)
+        print('ERROR: unexpected argument: {}'.format(args[0]),
+              file=sys.stderr)
+        sys.exit(2)
     for opt, arg in opts:
         if opt in ("-h", "--help"):
             usage(sys.stdout)

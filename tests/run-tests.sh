@@ -140,6 +140,7 @@ ERROR_CASES='
 -f openbox -s x
 -f openbox --bogus
 -i
+-f icewm > menu
 '
 if [ $# -eq 0 ] || case " $* " in *" errors "*) true ;; *) false ;; esac; then
     echo "$ERROR_CASES" | while read -r args; do
