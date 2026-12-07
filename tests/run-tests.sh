@@ -150,7 +150,8 @@ if [ $# -eq 0 ] || case " $* " in *" errors "*) true ;; *) false ;; esac; then
             LC_ALL=C PATH="$PWD/bin" "$PYTHON" "$MM" $args \
             > menus_test/errors.out 2> menus_test/errors.err
         status=$?
-        if [ $status -eq 0 ] || [ -s menus_test/errors.out ] || \
+        # every usage error exits with status 2
+        if [ $status -ne 2 ] || [ -s menus_test/errors.out ] || \
                 ! grep -q '^ERROR: ' menus_test/errors.err; then
             echo "FAIL: errors ($args: exit status $status," \
                 "$(wc -l < menus_test/errors.out) line(s) on stdout)"

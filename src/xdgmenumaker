@@ -218,7 +218,8 @@ def main(argv):
                 xopts['iconsize'] = int(arg)
             except ValueError:
                 usage(sys.stderr)
-                sys.exit('ERROR: size must be a number')
+                print('ERROR: size must be a number', file=sys.stderr)
+                sys.exit(2)
         elif opt in ("-n", "--no-submenu"):
             xopts['submenu'] = False
         elif opt in ("--pekwm-dynamic",):
@@ -238,14 +239,18 @@ def main(argv):
                 xopts['max_icon_size'] = True
             except ImportError:
                 usage(sys.stderr)
-                sys.exit('ERROR: --max-icon-size requires Pillow')
+                print('ERROR: --max-icon-size requires Pillow',
+                      file=sys.stderr)
+                sys.exit(2)
         elif opt == "--no-svg":
             xopts['nosvg'] = True
         elif opt in ("-f", "--format"):
             xopts['desktop'] = arg
     if not xopts['desktop']:
         usage(sys.stderr)
-        sys.exit('ERROR: You must specify the output format with -f')
+        print('ERROR: You must specify the output format with -f',
+              file=sys.stderr)
+        sys.exit(2)
     elif xopts['desktop'] == "blackbox":
         blackbox()
     elif xopts['desktop'] == "fluxbox":
