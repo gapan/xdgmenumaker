@@ -402,11 +402,31 @@ def remove_command_keys(command, desktopfile, icon):
 def shell_quote(text):
     """Quote text as a single word for /bin/sh.
 
-    Single quotes are used, because some formats (twm, amiwm) put the whole
-    command inside double quotes. A single quote in the text is written
-    as '\\''.
+    Single quotes are used, because amiwm puts the whole command inside
+    double quotes. A single quote in the text is written as '\\''.
     """
     return "'{}'".format(text.replace("'", "'\\''"))
+
+
+def pekwm_escape(command):
+    """Escape a command for an Exec action in a pekwm menu.
+
+    pekwm reads \\ as \ and \" as " in its strings, and splits Actions at
+    every ";", even inside quotes, unless it is written as \\;. It then
+    splits the command into arguments itself, honouring quotes, and drops any
+    remaining backslashes, so backslashes in commands are lost.
+    """
+    command = command.replace(';', '\\;')
+    return command.replace('\\', '\\\\').replace('"', '\\"')
+
+
+def twm_escape(command):
+    """Escape a command for f.exec in a twm menu.
+
+    twm reads \\ as \ and \" as " in its strings and runs the result with
+    /bin/sh.
+    """
+    return command.replace('\\', '\\\\').replace('"', '\\"')
 
 
 def cd_command(path, command):
@@ -803,21 +823,16 @@ def pekwmmenu():
         for app in menu_category.applist:
             name = app.name.decode()
             icon = app.icon
-            # for some apps (like netbeans) the command is launched with
-            # /bin/sh "command"
-            # and the quotes get mixed up with the quotes pekwm puts
-            # around Actions, so we're just stripping the quotes
-            command = app.command.replace('"', '')
+            command = app.command
             path = app.path
             if path is not None:
                 # pekwm splits the command into arguments itself and runs it
-                # without a shell, so "cd" has to be run by sh. ";" separates
-                # pekwm actions, hence "|| true &&", which still launches the
-                # command if the path does not exist. The path is passed to sh
-                # as $0, so it needs no shell quoting. \" is a " inside the
-                # Actions string.
-                command = ('sh -c \'cd \\"$0\\" || true && exec \\"$@\\"\' '
-                           '\\"{p}\\" {c}').format(p=path, c=command)
+                # without a shell, so "cd" has to be run by sh. "|| true &&"
+                # still launches the command if the path does not exist. The
+                # path is passed to sh as $0, so it needs no shell quoting.
+                command = ('sh -c \'cd "$0" || true && exec "$@"\' '
+                           '"{p}" {c}').format(p=path, c=command)
+            command = pekwm_escape(command)
             if xopts['seticon'] and icon is not None:
                 print('{d}{s}  Entry = "{n}" {{ Icon = "{i}"; Actions = "Exec {c}" }}'
                       .format(d=dspacing, s=spacing, n=name, i=icon,
@@ -951,20 +966,12 @@ def twm():
             print('    "{c}" f.title'.format(c=cat_name))
         for app in menu_category.applist:
             name = app.name.decode()
-            # for some apps (like netbeans) the command is launched with
-            # /bin/sh "command"
-            # and the quotes get mixed up with the quotes twm puts
-            # around the command, so we're just stripping the quotes
-            command = app.command.replace('"', '')
+            command = app.command
             path = app.path
             if path is not None:
-                # twm reads \\ as \ in its strings, so double the
-                # backslashes that shell_quote() adds
-                print('    "{n}" f.exec "cd {p} ; {c} &"'.format(
-                    n=name, p=shell_quote(path).replace('\\', '\\\\'),
-                    c=command))
-            else:
-                print('    "{n}" f.exec "{c} &"'.format(n=name, c=command))
+                command = cd_command(path, command)
+            print('    "{n}" f.exec "{c} &"'.format(n=name,
+                                                   c=twm_escape(command)))
         print("}")
 
 def amiwm():

@@ -8,6 +8,7 @@ Dynamic {
       Entry = "KeePassX" { Actions = "Exec keepassx " }
       Entry = "Leafpad" { Actions = "Exec leafpad " }
       Entry = "Search for Files..." { Actions = "Exec mate-search-tool" }
+      Entry = "Shell Test" { Actions = "Exec sh -c \"echo 'one two'\\; echo three\"" }
       Entry = "Take Screenshot" { Actions = "Exec mate-screenshot --interactive" }
       Entry = "Xournal" { Actions = "Exec xournal " }
       Entry = "Zim Desktop Wiki" { Actions = "Exec zim" }
@@ -29,7 +30,7 @@ Dynamic {
     Submenu = "Games" {
       Entry = "KEGS" { Actions = "Exec xterm -e aoss xkegs" }
       Entry = "Path Test" { Actions = "Exec sh -c 'cd \"$0\" || true && exec \"$@\"' \"/opt/Path Test's Dir\" path-test --run" }
-      Entry = "Tom & Jerry's <Cartoon> Player" { Actions = "Exec sh -c echo tom && echo jerry" }
+      Entry = "Tom & Jerry's <Cartoon> Player" { Actions = "Exec sh -c \"echo tom && echo jerry\"" }
     }
     Submenu = "Graphics" {
       Entry = "Dia Diagram Editor" { Actions = "Exec dia " }

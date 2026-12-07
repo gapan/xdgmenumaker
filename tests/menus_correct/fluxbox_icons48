@@ -7,6 +7,7 @@
     [exec] (KeePassX) {keepassx } <../tests/icons/keepassx.xpm>
     [exec] (Leafpad) {leafpad } <../tests/icons/hicolor/48x48/apps/leafpad.png>
     [exec] (Search for Files...) {mate-search-tool} <../tests/icons/hicolor/48x48/apps/system-search.png>
+    [exec] (Shell Test) {sh -c "echo 'one two'; echo three"} <../tests/icons/hicolor/48x48/apps/utilities-terminal.png>
     [exec] (Take Screenshot) {mate-screenshot --interactive} <../tests/icons/hicolor/48x48/apps/applets-screenshooter.png>
     [exec] (Xournal) {xournal }
     [exec] (Zim Desktop Wiki) {zim} <../tests/icons/hicolor/48x48/apps/zim.png>

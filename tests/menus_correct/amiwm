@@ -6,6 +6,7 @@ ToolItem "Accessories" {
   ToolItem "KeePassX" "keepassx " ""
   ToolItem "Leafpad" "leafpad " ""
   ToolItem "Search for Files..." "mate-search-tool" ""
+  ToolItem "Shell Test" "sh -c echo 'one two'; echo three" ""
   ToolItem "Take Screenshot" "mate-screenshot --interactive" ""
   ToolItem "Xournal" "xournal " ""
   ToolItem "Zim Desktop Wiki" "zim" ""

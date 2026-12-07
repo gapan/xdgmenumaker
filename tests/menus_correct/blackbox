@@ -7,6 +7,7 @@
     [exec] (KeePassX) {keepassx }
     [exec] (Leafpad) {leafpad }
     [exec] (Search for Files...) {mate-search-tool}
+    [exec] (Shell Test) {sh -c "echo 'one two'; echo three"}
     [exec] (Take Screenshot) {mate-screenshot --interactive}
     [exec] (Xournal) {xournal }
     [exec] (Zim Desktop Wiki) {zim}

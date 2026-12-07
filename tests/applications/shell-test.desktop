@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Shell Test
+Comment=Tests a command run with sh -c that contains quotes and a semicolon
+Exec=sh -c "echo 'one two'; echo three"
+Icon=utilities-terminal
+Categories=Utility;

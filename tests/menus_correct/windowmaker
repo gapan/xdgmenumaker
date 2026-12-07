@@ -7,6 +7,7 @@
   "KeePassX" EXEC keepassx 
   "Leafpad" EXEC leafpad 
   "Search for Files..." EXEC mate-search-tool
+  "Shell Test" EXEC sh -c "echo 'one two'; echo three"
   "Take Screenshot" EXEC mate-screenshot --interactive
   "Xournal" EXEC xournal 
   "Zim Desktop Wiki" EXEC zim

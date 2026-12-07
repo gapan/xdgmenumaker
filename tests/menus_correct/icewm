@@ -7,6 +7,7 @@ menu "Applications" _none_ {
     prog "KeePassX" _none_ keepassx 
     prog "Leafpad" _none_ leafpad 
     prog "Search for Files..." _none_ mate-search-tool
+    prog "Shell Test" _none_ sh -c "echo 'one two'; echo three"
     prog "Take Screenshot" _none_ mate-screenshot --interactive
     prog "Xournal" _none_ xournal 
     prog "Zim Desktop Wiki" _none_ zim

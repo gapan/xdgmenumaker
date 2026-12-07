@@ -41,6 +41,11 @@
         <command>mate-search-tool</command>
       </action>
     </item>
+    <item label="Shell Test">
+      <action name="Execute">
+        <command>sh -c &quot;echo 'one two'; echo three&quot;</command>
+      </action>
+    </item>
     <item label="Xournal">
       <action name="Execute">
         <command>xournal </command>

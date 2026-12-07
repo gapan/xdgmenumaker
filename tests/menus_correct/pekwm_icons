@@ -7,6 +7,7 @@ Submenu = "Applications" { Icon = "../tests/icons/hicolor/16x16/categories/appli
     Entry = "KeePassX" { Icon = "../tests/icons/keepassx.xpm"; Actions = "Exec keepassx " }
     Entry = "Leafpad" { Icon = "../tests/icons/hicolor/16x16/apps/leafpad.png"; Actions = "Exec leafpad " }
     Entry = "Search for Files..." { Icon = "../tests/icons/hicolor/16x16/apps/system-search.png"; Actions = "Exec mate-search-tool" }
+    Entry = "Shell Test" { Icon = "../tests/icons/hicolor/16x16/apps/utilities-terminal.png"; Actions = "Exec sh -c \"echo 'one two'\\; echo three\"" }
     Entry = "Take Screenshot" { Icon = "../tests/icons/hicolor/16x16/apps/applets-screenshooter.png"; Actions = "Exec mate-screenshot --interactive" }
     Entry = "Xournal" { Actions = "Exec xournal " }
     Entry = "Zim Desktop Wiki" { Icon = "../tests/icons/hicolor/48x48/apps/zim.png"; Actions = "Exec zim" }
@@ -28,7 +29,7 @@ Submenu = "Applications" { Icon = "../tests/icons/hicolor/16x16/categories/appli
   Submenu = "Games" { Icon = "../tests/icons/hicolor/16x16/categories/applications-games.png"
     Entry = "KEGS" { Actions = "Exec xterm -e aoss xkegs" }
     Entry = "Path Test" { Icon = "../tests/icons/hicolor/16x16/apps/folder-open.png"; Actions = "Exec sh -c 'cd \"$0\" || true && exec \"$@\"' \"/opt/Path Test's Dir\" path-test --run" }
-    Entry = "Tom & Jerry's <Cartoon> Player" { Icon = "../tests/icons/hicolor/16x16/apps/xml-escape-test.png"; Actions = "Exec sh -c echo tom && echo jerry" }
+    Entry = "Tom & Jerry's <Cartoon> Player" { Icon = "../tests/icons/hicolor/16x16/apps/xml-escape-test.png"; Actions = "Exec sh -c \"echo tom && echo jerry\"" }
   }
   Submenu = "Graphics" { Icon = "../tests/icons/hicolor/16x16/categories/applications-graphics.png"
     Entry = "Dia Diagram Editor" { Icon = "../tests/icons/hicolor/16x16/apps/dia.png"; Actions = "Exec dia " }

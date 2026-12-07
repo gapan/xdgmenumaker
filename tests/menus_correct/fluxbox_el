@@ -15,6 +15,7 @@
     [exec] (Galculator) {galculator}
     [exec] (KeePassX) {keepassx }
     [exec] (Leafpad) {leafpad }
+    [exec] (Shell Test) {sh -c "echo 'one two'; echo three"}
     [exec] (Xournal) {xournal }
     [exec] (Zim Desktop Wiki) {zim}
     [exec] (Αναζήτηση για αρχεία...) {mate-search-tool}

@@ -32,6 +32,7 @@ menu "Βοηθήματα"
     "Galculator" f.exec "galculator &"
     "KeePassX" f.exec "keepassx  &"
     "Leafpad" f.exec "leafpad  &"
+    "Shell Test" f.exec "sh -c \"echo 'one two'; echo three\" &"
     "Xournal" f.exec "xournal  &"
     "Zim Desktop Wiki" f.exec "zim &"
     "Αναζήτηση για αρχεία..." f.exec "mate-search-tool &"
@@ -86,7 +87,7 @@ menu "Παιχνίδια"
     "Παιχνίδια" f.title
     "KEGS" f.exec "xterm -e aoss xkegs &"
     "Path Test" f.exec "cd '/opt/Path Test'\\''s Dir' ; path-test --run &"
-    "Tom & Jerry's <Cartoon> Player" f.exec "sh -c echo tom && echo jerry &"
+    "Tom & Jerry's <Cartoon> Player" f.exec "sh -c \"echo tom && echo jerry\" &"
 }
 menu "Πολυμέσα"
 {

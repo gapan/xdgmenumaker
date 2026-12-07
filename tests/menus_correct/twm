@@ -20,6 +20,7 @@ menu "Accessories"
     "KeePassX" f.exec "keepassx  &"
     "Leafpad" f.exec "leafpad  &"
     "Search for Files..." f.exec "mate-search-tool &"
+    "Shell Test" f.exec "sh -c \"echo 'one two'; echo three\" &"
     "Take Screenshot" f.exec "mate-screenshot --interactive &"
     "Xournal" f.exec "xournal  &"
     "Zim Desktop Wiki" f.exec "zim &"
@@ -44,7 +45,7 @@ menu "Games"
 {
     "KEGS" f.exec "xterm -e aoss xkegs &"
     "Path Test" f.exec "cd '/opt/Path Test'\\''s Dir' ; path-test --run &"
-    "Tom & Jerry's <Cartoon> Player" f.exec "sh -c echo tom && echo jerry &"
+    "Tom & Jerry's <Cartoon> Player" f.exec "sh -c \"echo tom && echo jerry\" &"
 }
 menu "Graphics"
 {

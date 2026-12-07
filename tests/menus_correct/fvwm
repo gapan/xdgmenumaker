@@ -21,6 +21,7 @@ AddToMenu "Accessories"
 + "KeePassX" Exec keepassx 
 + "Leafpad" Exec leafpad 
 + "Search for Files..." Exec mate-search-tool
++ "Shell Test" Exec sh -c "echo 'one two'; echo three"
 + "Take Screenshot" Exec mate-screenshot --interactive
 + "Xournal" Exec xournal 
 + "Zim Desktop Wiki" Exec zim

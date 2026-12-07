@@ -10,6 +10,7 @@
     <Program label="KeePassX">keepassx </Program>
     <Program label="Leafpad">leafpad </Program>
     <Program label="Rechercher des fichiers...">mate-search-tool</Program>
+    <Program label="Shell Test">sh -c &quot;echo 'one two'; echo three&quot;</Program>
     <Program label="Xournal">xournal </Program>
     <Program label="Zim, le Wiki de bureau">zim</Program>
   </Menu>

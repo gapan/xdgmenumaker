@@ -9,6 +9,7 @@
     <Program icon="../tests/icons/keepassx.xpm" label="KeePassX">keepassx </Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/leafpad.png" label="Leafpad">leafpad </Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/system-search.png" label="Search for Files...">mate-search-tool</Program>
+    <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Shell Test">sh -c &quot;echo 'one two'; echo three&quot;</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/applets-screenshooter.png" label="Take Screenshot">mate-screenshot --interactive</Program>
     <Program label="Xournal">xournal </Program>
     <Program label="Zim Desktop Wiki">zim</Program>
