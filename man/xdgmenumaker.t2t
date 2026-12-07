@@ -68,7 +68,7 @@ you use; some window managers don't support large icons in the menu.
 : **-n, --no-submenu**
 do not create a submenu. Instead, place the application categories menus
 in the window manager's main menu. This option does not have any effect
-for //openbox// or //windowmaker// menus.
+for //amiwm//, //openbox// or //windowmaker// menus.
 
 : **--max-icon-size**
 restrict the maximum size for icons to the one specified with the
@@ -76,8 +76,8 @@ restrict the maximum size for icons to the one specified with the
 will get discarded and will not be used.
 
 : **--no-svg**
-do not use SVG icons even for the WMs that support it. Right now that
-is only JWM.
+do not use SVG icons even for the WMs that support them. Right now those
+are //icewm//, //jwm// and //openbox//.
 
 : **--pekwm-dynamic**
 create dynamic menus for pekwm. If you want to have dynamically
@@ -92,7 +92,7 @@ used with //twm//.
 
 = GENERAL OPTIONS =
 
-: **-h**
+: **-h, --help**
 Prints a usage message briefly summarizing all command-line options
 and exits.
 
