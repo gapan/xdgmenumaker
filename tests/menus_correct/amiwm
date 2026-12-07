@@ -8,6 +8,7 @@ ToolItem "Accessories" {
   ToolItem "Search for Files..." "mate-search-tool" ""
   ToolItem "Shell Test" "sh -c \"echo 'one two'; echo three\"" ""
   ToolItem "Take Screenshot" "mate-screenshot --interactive" ""
+  ToolItem "TryExec Found Test" "tryexec-found-test" ""
   ToolItem "Xournal" "xournal " ""
   ToolItem "Zim Desktop Wiki" "zim" ""
 }

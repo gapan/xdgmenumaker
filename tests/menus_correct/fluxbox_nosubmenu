@@ -8,6 +8,7 @@
   [exec] (Search for Files...) {mate-search-tool}
   [exec] (Shell Test) {sh -c "echo 'one two'; echo three"}
   [exec] (Take Screenshot) {mate-screenshot --interactive}
+  [exec] (TryExec Found Test) {tryexec-found-test}
   [exec] (Xournal) {xournal }
   [exec] (Zim Desktop Wiki) {zim}
 [end] # (Accessories)

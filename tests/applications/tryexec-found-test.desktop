@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=TryExec Found Test
+Comment=TryExec names a program in tests/bin, so this is shown
+Exec=tryexec-found-test
+TryExec=tryexec-found-test
+Icon=utilities-terminal
+Categories=Utility;

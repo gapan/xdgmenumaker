@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=TryExec Missing Test
+Comment=TryExec names a program that does not exist, so this is not shown
+Exec=tryexec-missing-test
+TryExec=/nonexistent/xdgmenumaker-tryexec-missing-test
+Icon=utilities-terminal
+Categories=Utility;

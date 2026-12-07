@@ -11,6 +11,7 @@
     <Program icon="../tests/icons/hicolor/16x16/apps/system-search.png" label="Search for Files...">mate-search-tool</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Shell Test">sh -c &quot;echo 'one two'; echo three&quot;</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/applets-screenshooter.png" label="Take Screenshot">mate-screenshot --interactive</Program>
+    <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="TryExec Found Test">tryexec-found-test</Program>
     <Program label="Xournal">xournal </Program>
     <Program icon="../tests/icons/hicolor/48x48/apps/zim.png" label="Zim Desktop Wiki">zim</Program>
   </Menu>

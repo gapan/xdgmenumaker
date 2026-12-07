@@ -9,6 +9,7 @@
   "Search for Files..." EXEC mate-search-tool
   "Shell Test" EXEC sh -c \"echo \'one two\'; echo three\"
   "Take Screenshot" EXEC mate-screenshot --interactive
+  "TryExec Found Test" EXEC tryexec-found-test
   "Xournal" EXEC xournal 
   "Zim Desktop Wiki" EXEC zim
  "Accessories" END

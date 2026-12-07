@@ -24,6 +24,7 @@ menu "Accessories"
     "Search for Files..." f.exec "mate-search-tool &"
     "Shell Test" f.exec "sh -c \"echo 'one two'; echo three\" &"
     "Take Screenshot" f.exec "mate-screenshot --interactive &"
+    "TryExec Found Test" f.exec "tryexec-found-test &"
     "Xournal" f.exec "xournal  &"
     "Zim Desktop Wiki" f.exec "zim &"
 }

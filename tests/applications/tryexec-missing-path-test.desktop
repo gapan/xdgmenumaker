@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=TryExec Missing PATH Test
+Comment=TryExec names a program that is not in $PATH, so this is not shown
+Exec=tryexec-missing-path-test
+TryExec=tryexec-missing-path-test
+Icon=utilities-terminal
+Categories=Utility;

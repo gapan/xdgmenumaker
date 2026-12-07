@@ -8,6 +8,8 @@
 #    (which also works without an X session)
 #  - LC_ALL overrides any LANG/LC_* the user has set
 #  - XDGMENUMAKERTERM fixes the terminal emulator
+#  - PATH is only tests/bin, which holds an empty executable for each
+#    TryExec program that the fixtures expect to be installed
 #
 # Usage: ./run-tests.sh [name...]   (run only the named cases)
 #        REGENERATE=1 ./run-tests.sh   (overwrite menus_correct/ with output)
@@ -15,6 +17,8 @@
 cd "$(dirname "$0")" || exit 2
 
 PYTHON=${PYTHON:-python3}
+# PATH is replaced when running xdgmenumaker, so find Python first
+PYTHON=$(command -v "$PYTHON") || { echo "Python not found"; exit 2; }
 MM=${MM:-../src/xdgmenumaker}
 
 # name | locale | arguments
@@ -75,7 +79,7 @@ echo "$CASES" | while IFS='|' read -r name loc args; do
     esac
     # shellcheck disable=SC2086
     if ! env -u LANGUAGE XDGMENUMAKER_TEST=1 XDGMENUMAKERTERM=xterm \
-            LC_ALL="$loc" "$PYTHON" "$MM" $args \
+            LC_ALL="$loc" PATH="$PWD/bin" "$PYTHON" "$MM" $args \
             > "menus_test/$name" 2> "menus_test/$name.err"; then
         echo "FAIL: $name (exited with an error)"
         sed 's/^/    /' "menus_test/$name.err"

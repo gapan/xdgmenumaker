@@ -10,6 +10,7 @@ Dynamic {
       Entry = "Search for Files..." { Actions = "Exec mate-search-tool" }
       Entry = "Shell Test" { Actions = "Exec sh -c \"echo 'one two'\\; echo three\"" }
       Entry = "Take Screenshot" { Actions = "Exec mate-screenshot --interactive" }
+      Entry = "TryExec Found Test" { Actions = "Exec tryexec-found-test" }
       Entry = "Xournal" { Actions = "Exec xournal " }
       Entry = "Zim Desktop Wiki" { Actions = "Exec zim" }
     }

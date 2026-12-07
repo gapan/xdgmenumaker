@@ -8,6 +8,7 @@ import getopt
 import fnmatch
 import locale
 import re
+import shutil
 import xdg.DesktopEntry as dentry
 import xdg.Exceptions as exc
 import xdg.BaseDirectory as bd
@@ -501,6 +502,15 @@ def get_entry_info(desktopfile, ico_paths=True):
     if (onlyshowin != [] and not (xopts['desktop'].lower() in (name.lower() for name in onlyshowin))) \
         or (xopts['desktop'].lower() in (name.lower() for name in notshowin)) \
         or hidden or nodisplay:
+        return None
+
+    # "Path to an executable file on disk used to determine if the program is
+    # actually installed. If the path is not an absolute path, the file is
+    # looked up in the $PATH environment variable. If the file is not present
+    # or if it is not executable, the entry may be ignored (not be used in
+    # menus, for example)."
+    tryexec = de.getTryExec()
+    if tryexec and shutil.which(tryexec) is None:
         return None
 
     name = de.getName().encode('utf-8')

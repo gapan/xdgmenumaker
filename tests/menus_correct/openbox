@@ -46,6 +46,11 @@
         <command>sh -c &quot;echo 'one two'; echo three&quot;</command>
       </action>
     </item>
+    <item label="TryExec Found Test">
+      <action name="Execute">
+        <command>tryexec-found-test</command>
+      </action>
+    </item>
     <item label="Xournal">
       <action name="Execute">
         <command>xournal </command>

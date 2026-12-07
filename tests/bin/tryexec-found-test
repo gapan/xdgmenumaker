@@ -1,0 +1,2 @@
+#!/bin/sh
+# Fixture for TryExec: only needs to exist and be executable.

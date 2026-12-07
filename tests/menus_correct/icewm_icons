@@ -9,6 +9,7 @@ menu "Applications" ../tests/icons/hicolor/16x16/categories/applications-other.p
     prog "Search for Files..." ../tests/icons/hicolor/16x16/apps/system-search.png mate-search-tool
     prog "Shell Test" ../tests/icons/hicolor/16x16/apps/utilities-terminal.png sh -c "echo 'one two'; echo three"
     prog "Take Screenshot" ../tests/icons/hicolor/16x16/apps/applets-screenshooter.png mate-screenshot --interactive
+    prog "TryExec Found Test" ../tests/icons/hicolor/16x16/apps/utilities-terminal.png tryexec-found-test
     prog "Xournal" _none_ xournal 
     prog "Zim Desktop Wiki" ../tests/icons/hicolor/48x48/apps/zim.png zim
   }

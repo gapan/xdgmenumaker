@@ -11,6 +11,7 @@
     <Program label="Search for Files...">mate-search-tool</Program>
     <Program label="Shell Test">sh -c &quot;echo 'one two'; echo three&quot;</Program>
     <Program label="Take Screenshot">mate-screenshot --interactive</Program>
+    <Program label="TryExec Found Test">tryexec-found-test</Program>
     <Program label="Xournal">xournal </Program>
     <Program label="Zim Desktop Wiki">zim</Program>
   </Menu>
