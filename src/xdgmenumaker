@@ -708,8 +708,10 @@ def get_entry_info(desktopfile, ico_paths=True):
 
     # Only applications can be launched from the menu: not links (Type=Link)
     # or directories. A missing Type is accepted, as many files lack it. An
-    # entry without a command can't be launched either.
-    if de.getType() not in ('Application', '') or not de.getExec().strip():
+    # entry without a command can't be launched either, and one without a
+    # name (which is required) would have an empty label.
+    if de.getType() not in ('Application', '') or not de.getExec().strip() \
+            or not de.getName().strip():
         return None
 
     # "Path to an executable file on disk used to determine if the program is

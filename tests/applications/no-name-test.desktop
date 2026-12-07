@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Comment=Has no Name key, which is required, so it is not shown
+Exec=no-name-test
+Icon=utilities-terminal
+Categories=Utility;
