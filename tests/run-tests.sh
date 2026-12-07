@@ -6,9 +6,9 @@
 #  - XDGMENUMAKER_TEST=1 reads .desktop files only from tests/applications
 #    and (lower priority) tests/system/applications
 #  - XDGMENUMAKER_TEST_ICONS makes icons be looked up only in a fixture
-#    theme (tests/icons), which also works without an X session. It is set
-#    only for cases with icons enabled, and DISPLAY and WAYLAND_DISPLAY
-#    are unset, so an icon lookup in any other case fails.
+#    theme (tests/icons). It is set only for cases with icons enabled.
+#    DISPLAY and WAYLAND_DISPLAY are unset, as there is no current GTK icon
+#    theme without them.
 #  - LC_ALL overrides any LANG/LC_* the user has set
 #  - XDGMENUMAKERTERM fixes the terminal emulator
 #  - PATH is only tests/bin, which holds an empty executable for each
@@ -16,7 +16,8 @@
 #
 # Usage: ./run-tests.sh [name...]   (run only the named cases; "errors"
 #                                   runs the checks of error messages,
-#                                   "config" those of the config file)
+#                                   "config" those of the config file,
+#                                   "nodisplay" the icon lookup without X)
 #        REGENERATE=1 ./run-tests.sh   (overwrite menus_correct/ with output)
 
 cd "$(dirname "$0")" || exit 2
@@ -29,8 +30,7 @@ MM=${MM:-../src/xdgmenumaker}
 # name | locale | icon theme | arguments
 #
 # The icon theme is a directory in tests/ that icons are looked up in, or -
-# for none. Only cases with icons enabled (-i) get one: in the others an
-# icon lookup fails, as it does outside an X session. no-icons doesn't
+# for none. Only cases with icons enabled (-i) need one. no-icons doesn't
 # exist, so no icon is found.
 CASES='
 amiwm               | en_US.UTF-8 | -        | -f amiwm
@@ -188,6 +188,26 @@ if [ $# -eq 0 ] || case " $* " in *" config "*) true ;; *) false ;; esac; then
             echo "config" >> menus_test/.failed
         fi
     done
+fi
+
+# Without an X session or --icon-theme, icons are looked up in hicolor, in
+# the usual places: here XDG_DATA_DIRS makes that tests/icons
+if [ $# -eq 0 ] || case " $* " in *" nodisplay "*) true ;; *) false ;; esac; then
+    env -u LANGUAGE -u DISPLAY -u WAYLAND_DISPLAY -u XDGMENUMAKER_TEST_ICONS \
+        HOME="$PWD/home-config" XDG_DATA_HOME="$PWD/no-icons" \
+        XDG_DATA_DIRS="$PWD" XDGMENUMAKER_TEST=1 XDGMENUMAKERTERM=xterm \
+        LC_ALL=C PATH="$PWD/bin" "$PYTHON" "$MM" -i -f jwm \
+        > menus_test/nodisplay.out 2> menus_test/nodisplay.err
+    status=$?
+    if [ $status -eq 0 ] && [ ! -s menus_test/nodisplay.err ] && grep -qF \
+            "icon=\"$PWD/icons/hicolor/16x16/apps/utilities-terminal.png\"" \
+            menus_test/nodisplay.out; then
+        echo "PASS: nodisplay"
+    else
+        echo "FAIL: nodisplay (exit status $status)"
+        sed 's/^/    /' menus_test/nodisplay.err
+        echo "nodisplay" >> menus_test/.failed
+    fi
 fi
 
 if [ -f menus_test/.failed ]; then

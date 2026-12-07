@@ -356,14 +356,14 @@ _icon_theme = None
 
 def get_icon_theme():
     # The current GTK icon theme is used, unless --icon-theme names another
-    # one. Gtk.IconTheme.new() with a custom theme also works without an X
-    # session, which get_default() does not.
+    # one. Without an X (or Wayland) session there is no current GTK theme,
+    # since that comes from the display's settings, and get_default() doesn't
+    # work, so hicolor is used. Gtk.IconTheme.new() with a custom theme works
+    # without a session.
     #
     # When testing, icons are looked up only in the fixture icon themes in the
     # directory that this variable names (tests/icons), so that results don't
-    # depend on the installed icon themes. The tests set it only for cases
-    # with icons enabled, so an icon lookup in another case fails as it would
-    # outside an X session.
+    # depend on the installed icon themes.
     global _icon_theme
     if _icon_theme is None:
         test_icons = os.getenv('XDGMENUMAKER_TEST_ICONS')
@@ -371,9 +371,9 @@ def get_icon_theme():
             _icon_theme = Gtk.IconTheme.new()
             _icon_theme.set_search_path([test_icons])
             _icon_theme.set_custom_theme(xopts['icontheme'] or 'hicolor')
-        elif xopts['icontheme']:
+        elif xopts['icontheme'] or Gdk.Screen.get_default() is None:
             _icon_theme = Gtk.IconTheme.new()
-            _icon_theme.set_custom_theme(xopts['icontheme'])
+            _icon_theme.set_custom_theme(xopts['icontheme'] or 'hicolor')
         else:
             _icon_theme = Gtk.IconTheme.get_default()
     return _icon_theme
@@ -399,17 +399,14 @@ def icon_full_path(icon):
     # fall back to looking for the icon elsewhere in the system
     icon = icon_strip(icon)
     icon_theme = get_icon_theme()
-    try:
-        # Only some WMs support svg icons
-        if wm_supports_icons(xopts['desktop']) and not xopts['nosvg']:
-            icon = icon_theme.lookup_icon(icon, xopts['iconsize'],
-                    Gtk.IconLookupFlags.FORCE_SVG)
-        # but none of the other WMs does
-        else:
-            icon = icon_theme.lookup_icon(icon, xopts['iconsize'],
-                    Gtk.IconLookupFlags.NO_SVG)
-    except AttributeError:
-        sys.exit('ERROR: You need to run xdgmenumaker inside an X session.')
+    # Only some WMs support svg icons
+    if wm_supports_icons(xopts['desktop']) and not xopts['nosvg']:
+        icon = icon_theme.lookup_icon(icon, xopts['iconsize'],
+                                      Gtk.IconLookupFlags.FORCE_SVG)
+    # but none of the other WMs does
+    else:
+        icon = icon_theme.lookup_icon(icon, xopts['iconsize'],
+                                      Gtk.IconLookupFlags.NO_SVG)
     if icon:
         icon = icon.get_filename()
         # icon size only matters for non-SVG icons. Check the extension of
@@ -1072,8 +1069,7 @@ def icewm():
     for menu_category in menu():
         category = menu_category.category
         cat_name = icewm_label(category.decode())
-        # only look the icon up when icons are enabled; the lookup needs an
-        # X session
+        # only look the icon up when icons are enabled
         cat_icon = None
         if xopts['seticon']:
             cat_icon = icon_full_path(category_icon(category))
@@ -1124,8 +1120,7 @@ def pekwmmenu():
     for menu_category in menu():
         category = menu_category.category
         cat_name = pekwm_label(category.decode())
-        # only look the icon up when icons are enabled; the lookup needs an
-        # X session
+        # only look the icon up when icons are enabled
         cat_icon = None
         if xopts['seticon']:
             cat_icon = icon_full_path(category_icon(category))
@@ -1181,8 +1176,7 @@ def jwm():
     for menu_category in menu():
         category = menu_category.category
         cat_name = category.decode()
-        # only look the icon up when icons are enabled; the lookup needs an
-        # X session
+        # only look the icon up when icons are enabled
         cat_icon = None
         if xopts['seticon']:
             cat_icon = icon_full_path(category_icon(category))
@@ -1318,8 +1312,7 @@ def openbox():
         category = menu_category.category
         cat_name = gtk_label(category.decode())
         cat_id = 'apps-{}-menu'.format(xml_escape(category.decode().lower()))
-        # only look the icon up when icons are enabled; the lookup needs an
-        # X session
+        # only look the icon up when icons are enabled
         cat_icon = None
         if xopts['seticon']:
             cat_icon = icon_full_path(category_icon(category))

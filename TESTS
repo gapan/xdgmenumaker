@@ -9,12 +9,11 @@ results don't depend on the host system:
 * .desktop files are read only from tests/applications/ and, with lower
   priority, tests/system/applications/, to test desktop file IDs in
   subdirectories and the override of a system entry by a user entry
-* icons are looked up only in the fixture icon theme in tests/icons/,
-  which also works without an X session. Each case in CASES names the
-  icon theme it uses: only cases with icons enabled get one, and DISPLAY
-  is unset, so a case without icons that looks an icon up fails, as it
-  would outside an X session. pekwm_icons_missing uses a theme
-  directory that doesn't exist, so no icon is found. jwm_icon_theme
+* icons are looked up only in the fixture icon theme in tests/icons/.
+  Each case in CASES names the icon theme directory it uses: only cases
+  with icons enabled need one. DISPLAY is unset in every case.
+  pekwm_icons_missing uses a theme directory that doesn't exist, so no
+  icon is found. jwm_icon_theme
   uses the xdgmenumaker-test theme in the same directory, which has its
   own utilities-terminal icon and inherits every other icon from
   hicolor.
@@ -34,6 +33,10 @@ The "config" checks run it with HOME set to tests/home-config and
 tests/home-bad-config, to check that the terminal set in
 ~/.config/xdgmenumaker.cfg is used and that a broken file only gives a
 warning.
+
+The "nodisplay" check runs it with icons and no X session or test icon
+theme, with XDG_DATA_DIRS set to tests/, to check that icons are then
+looked up in hicolor (tests/icons/hicolor).
 
 Run only some cases with:
 
