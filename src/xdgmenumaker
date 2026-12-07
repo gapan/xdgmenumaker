@@ -280,6 +280,11 @@ def icon_strip(icon):
     return icon
 
 
+def icon_is_file(icon):
+    # an Icon key can be the path of an icon file instead of an icon name
+    return os.sep in icon and os.path.isfile(icon)
+
+
 def icon_max_size(icon):
     # Checks if the icon size is bigger than the requested size and discards
     # the icon if it is, only allowing sizes smaller or equal to the requested
@@ -530,7 +535,7 @@ def get_entry_info(desktopfile, ico_paths=True):
         icon = de.getIcon()
         if ico_paths:
             icon = icon_full_path(icon)
-        else:
+        elif not icon_is_file(icon):
             icon = icon_strip(icon)
     else:
         icon = None
@@ -982,7 +987,13 @@ def compizboxmenu():
             name = xml_escape(app.name.decode())
             icon = app.icon
             if icon is not None:
-                icon = xml_escape(icon)
+                # compiz-boxmenu looks icons up by name, unless mode1="file"
+                # says that it is the path of a file
+                if icon_is_file(icon):
+                    icon = '<icon mode1="file">{}</icon>'.format(
+                        xml_escape(icon))
+                else:
+                    icon = '<icon>{}</icon>'.format(xml_escape(icon))
             command = app.command
             path = app.path
             if path is not None:
@@ -991,8 +1002,7 @@ def compizboxmenu():
                 command = sh_cd_command(shell_quote(path), command)
             command = xml_escape(command)
             if xopts['seticon'] and icon is not None:
-                print(('{s}  <item type="launcher"><name>{n}</name>'
-                       '<icon>{i}</icon>'
+                print(('{s}  <item type="launcher"><name>{n}</name>{i}'
                        '<command>{c}</command></item>').format(s=spacing,
                                                                n=name, i=icon,
                                                                c=command))

@@ -61,6 +61,8 @@
     <Program label="Claws Mail">claws-mail </Program>
     <Program label="Firefox">firefox </Program>
     <Program label="gFTP">gftp </Program>
+    <Program label="Icon File Test">icon-file-test</Program>
+    <Program label="Icon Missing File Test">icon-missing-file-test</Program>
     <Program label="ownCloud desktop sync client">/usr/bin/owncloud</Program>
     <Program label="Percent Test">x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY</Program>
     <Program label="Pidgin Internet Messenger">pidgin</Program>

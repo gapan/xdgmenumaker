@@ -58,6 +58,8 @@ ToolItem "Network" {
   ToolItem "Claws Mail" "claws-mail " ""
   ToolItem "Firefox" "firefox " ""
   ToolItem "gFTP" "gftp " ""
+  ToolItem "Icon File Test" "icon-file-test" ""
+  ToolItem "Icon Missing File Test" "icon-missing-file-test" ""
   ToolItem "ownCloud desktop sync client" "/usr/bin/owncloud" ""
   ToolItem "Percent Test" "x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY" ""
   ToolItem "Pidgin Internet Messenger" "pidgin" ""

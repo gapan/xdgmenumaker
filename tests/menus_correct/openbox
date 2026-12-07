@@ -231,6 +231,16 @@
         <command>gftp </command>
       </action>
     </item>
+    <item label="Icon File Test">
+      <action name="Execute">
+        <command>icon-file-test</command>
+      </action>
+    </item>
+    <item label="Icon Missing File Test">
+      <action name="Execute">
+        <command>icon-missing-file-test</command>
+      </action>
+    </item>
     <item label="Messagerie internet Pidgin">
       <action name="Execute">
         <command>pidgin</command>

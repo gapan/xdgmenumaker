@@ -59,6 +59,8 @@
     [exec] (Claws Mail) {claws-mail } <../tests/icons/hicolor/48x48/apps/claws-mail.png>
     [exec] (Firefox) {firefox }
     [exec] (gFTP) {gftp } <../tests/icons/gftp.png>
+    [exec] (Icon File Test) {icon-file-test} <../tests/icons/gftp.png>
+    [exec] (Icon Missing File Test) {icon-missing-file-test} <../tests/icons/gftp.png>
     [exec] (ownCloud desktop sync client) {/usr/bin/owncloud} <../tests/icons/hicolor/48x48/apps/owncloud.png>
     [exec] (Percent Test) {x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY} <../tests/icons/hicolor/48x48/apps/network-workgroup.png>
     [exec] (Pidgin Internet Messenger) {pidgin} <../tests/icons/hicolor/48x48/apps/pidgin.png>

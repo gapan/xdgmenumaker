@@ -59,6 +59,8 @@
   "Claws Mail" EXEC claws-mail 
   "Firefox" EXEC firefox 
   "gFTP" EXEC gftp 
+  "Icon File Test" EXEC icon-file-test
+  "Icon Missing File Test" EXEC icon-missing-file-test
   "ownCloud desktop sync client" EXEC /usr/bin/owncloud
   "Percent Test" EXEC x11vnc -gui tray=setpass -rfbport PROMPT -bg -o \\%HOME/.x11vnc.log.\\%VNCDISPLAY
   "Pidgin Internet Messenger" EXEC pidgin

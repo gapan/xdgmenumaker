@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Icon Missing File Test
+Comment=Icon is the path of a file that doesn't exist, so the name (gftp) is looked up
+Exec=icon-missing-file-test
+Icon=/nonexistent/xdgmenumaker/gftp.png
+Categories=Network;

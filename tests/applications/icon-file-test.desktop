@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Icon File Test
+Comment=Icon is the path of an icon file (relative here, so the test works anywhere)
+Exec=icon-file-test
+Icon=../tests/icons/gftp.png
+Categories=Network;
