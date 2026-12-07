@@ -454,7 +454,7 @@ def sh_cd_command(quoted_path, command):
 
     For window managers that split commands into arguments themselves and run
     them without a shell (openbox, icewm, pekwm), or that prefix them with
-    "exec" (Window Maker), so that a plain "cd path ; command" does not work.
+    "exec" (Window Maker, blackbox), so that a plain "cd path ; command" does not work.
     quoted_path is the path quoted as one argument for the window manager;
     sh gets it as $0. "|| true &&" still launches the command if the path
     does not exist (";" separates actions in pekwm).
@@ -876,7 +876,11 @@ def fluxbox():
             command = app.command
             path = app.path
             if path is not None:
-                command = cd_command(path, command)
+                if xopts['desktop'] == 'blackbox':
+                    # blackbox runs commands with "exec", like Window Maker
+                    command = sh_cd_command(shell_quote(path), command)
+                else:
+                    command = cd_command(path, command)
             command = fluxbox_command(command)
             if icon is None:
                 print('{s}  [exec] ({n}) {{{c}}}'.format(s=spacing, n=name,
