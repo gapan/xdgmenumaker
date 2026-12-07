@@ -261,6 +261,11 @@
         <command>gftp </command>
       </action>
     </item>
+    <item label="Icon Cwd Test">
+      <action name="Execute">
+        <command>icon-cwd-test</command>
+      </action>
+    </item>
     <item label="Icon File Test">
       <action name="Execute">
         <command>icon-file-test</command>

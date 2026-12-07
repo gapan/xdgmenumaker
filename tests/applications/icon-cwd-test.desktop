@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Icon Cwd Test
+Comment=The icon name is also the name of a directory where the tests run (tests/icons), which must not be taken as the icon
+Exec=icon-cwd-test
+Icon=icons
+Categories=Network;

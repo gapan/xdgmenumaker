@@ -65,6 +65,7 @@
     <item type="launcher"><name>Claws Mail</name><command>claws-mail </command></item>
     <item type="launcher"><name>Firefox</name><command>firefox </command></item>
     <item type="launcher"><name>gFTP</name><command>gftp </command></item>
+    <item type="launcher"><name>Icon Cwd Test</name><command>icon-cwd-test</command></item>
     <item type="launcher"><name>Icon File Test</name><command>icon-file-test</command></item>
     <item type="launcher"><name>Icon Missing File Test</name><command>icon-missing-file-test</command></item>
     <item type="launcher"><name>Icon Space Test</name><command>icon-space-test</command></item>

@@ -64,6 +64,7 @@ ToolItem "Network" {
   ToolItem "Claws Mail" "claws-mail " ""
   ToolItem "Firefox" "firefox " ""
   ToolItem "gFTP" "gftp " ""
+  ToolItem "Icon Cwd Test" "icon-cwd-test" ""
   ToolItem "Icon File Test" "icon-file-test" ""
   ToolItem "Icon Missing File Test" "icon-missing-file-test" ""
   ToolItem "Icon Space Test" "icon-space-test" ""

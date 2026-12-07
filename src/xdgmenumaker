@@ -362,11 +362,13 @@ def get_icon_theme():
 
 
 def icon_full_path(icon):
-    # If the icon path is absolute and exists, leave it alone.
+    # If the icon is the path of a file that exists, leave it alone.
     # This takes care of software that has its own icons stored
-    # in non-standard directories.
+    # in non-standard directories. An icon name without a / is never taken
+    # as a path, even if a file or directory with that name happens to
+    # exist in the current directory.
     ext = os.path.splitext(icon)[1].lower()
-    if os.path.exists(icon):
+    if icon_is_file(icon):
         if ext == ".svg" or ext == ".svgz":
             if wm_supports_icons(xopts['desktop']) and not xopts['nosvg']:
                 return icon

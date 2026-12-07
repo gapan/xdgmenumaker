@@ -91,6 +91,7 @@ AddToMenu "Network"
 + "Claws Mail" Exec claws-mail 
 + "Firefox" Exec firefox 
 + "gFTP" Exec gftp 
++ "Icon Cwd Test" Exec icon-cwd-test
 + "Icon File Test" Exec icon-file-test
 + "Icon Missing File Test" Exec icon-missing-file-test
 + "Icon Space Test" Exec icon-space-test

@@ -65,6 +65,7 @@ menu "Applications" ../tests/icons/hicolor/16x16/categories/applications-other.p
     prog "Claws Mail" ../tests/icons/hicolor/16x16/apps/claws-mail.png claws-mail
     prog "Firefox" ../tests/icons/hicolor/scalable/apps/firefox.svg firefox
     prog "gFTP" ../tests/icons/gftp.png gftp
+    prog "Icon Cwd Test" _none_ icon-cwd-test
     prog "Icon File Test" ../tests/icons/gftp.png icon-file-test
     prog "Icon Missing File Test" ../tests/icons/gftp.png icon-missing-file-test
     prog "Icon Space Test" "../tests/icons/icon with space.png" icon-space-test

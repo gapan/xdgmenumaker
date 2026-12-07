@@ -65,6 +65,7 @@
     [exec] (Claws Mail) {claws-mail } <../tests/icons/hicolor/16x16/apps/claws-mail.png>
     [exec] (Firefox) {firefox }
     [exec] (gFTP) {gftp } <../tests/icons/gftp.png>
+    [exec] (Icon Cwd Test) {icon-cwd-test}
     [exec] (Icon File Test) {icon-file-test} <../tests/icons/gftp.png>
     [exec] (Icon Missing File Test) {icon-missing-file-test} <../tests/icons/gftp.png>
     [exec] (Icon Space Test) {icon-space-test} <../tests/icons/icon with space.png>

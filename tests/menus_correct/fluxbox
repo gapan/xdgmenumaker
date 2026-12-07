@@ -65,6 +65,7 @@
     [exec] (Claws Mail) {claws-mail }
     [exec] (Firefox) {firefox }
     [exec] (gFTP) {gftp }
+    [exec] (Icon Cwd Test) {icon-cwd-test}
     [exec] (Icon File Test) {icon-file-test}
     [exec] (Icon Missing File Test) {icon-missing-file-test}
     [exec] (Icon Space Test) {icon-space-test}

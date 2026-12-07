@@ -66,6 +66,7 @@ Dynamic {
       Entry = "Claws Mail" { Actions = "Exec claws-mail " }
       Entry = "Firefox" { Actions = "Exec firefox " }
       Entry = "gFTP" { Actions = "Exec gftp " }
+      Entry = "Icon Cwd Test" { Actions = "Exec icon-cwd-test" }
       Entry = "Icon File Test" { Actions = "Exec icon-file-test" }
       Entry = "Icon Missing File Test" { Actions = "Exec icon-missing-file-test" }
       Entry = "Icon Space Test" { Actions = "Exec icon-space-test" }

@@ -65,6 +65,7 @@ Submenu = "Applications" { Icon = "../tests/icons/hicolor/16x16/categories/appli
     Entry = "Claws Mail" { Icon = "../tests/icons/hicolor/16x16/apps/claws-mail.png"; Actions = "Exec claws-mail " }
     Entry = "Firefox" { Actions = "Exec firefox " }
     Entry = "gFTP" { Icon = "../tests/icons/gftp.png"; Actions = "Exec gftp " }
+    Entry = "Icon Cwd Test" { Actions = "Exec icon-cwd-test" }
     Entry = "Icon File Test" { Icon = "../tests/icons/gftp.png"; Actions = "Exec icon-file-test" }
     Entry = "Icon Missing File Test" { Icon = "../tests/icons/gftp.png"; Actions = "Exec icon-missing-file-test" }
     Entry = "Icon Space Test" { Icon = "../tests/icons/icon with space.png"; Actions = "Exec icon-space-test" }

@@ -67,6 +67,7 @@
     <Program icon="../tests/icons/hicolor/16x16/apps/claws-mail.png" label="Claws Mail">claws-mail </Program>
     <Program icon="../tests/icons/hicolor/scalable/apps/firefox.svg" label="Firefox">firefox </Program>
     <Program label="gFTP">gftp </Program>
+    <Program label="Icon Cwd Test">icon-cwd-test</Program>
     <Program label="Icon File Test">icon-file-test</Program>
     <Program label="Icon Missing File Test">icon-missing-file-test</Program>
     <Program label="Icon Space Test">icon-space-test</Program>

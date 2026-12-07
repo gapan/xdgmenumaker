@@ -55,6 +55,7 @@ menu "Anwendungen" _none_ {
     prog "Claws Mail" _none_ claws-mail
     prog "Firefox" _none_ firefox
     prog "gFTP" _none_ gftp
+    prog "Icon Cwd Test" _none_ icon-cwd-test
     prog "Icon File Test" _none_ icon-file-test
     prog "Icon Missing File Test" _none_ icon-missing-file-test
     prog "Icon Space Test" _none_ icon-space-test

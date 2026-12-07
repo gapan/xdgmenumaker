@@ -65,6 +65,7 @@
   "Claws Mail" EXEC claws-mail 
   "Firefox" EXEC firefox 
   "gFTP" EXEC gftp 
+  "Icon Cwd Test" EXEC icon-cwd-test
   "Icon File Test" EXEC icon-file-test
   "Icon Missing File Test" EXEC icon-missing-file-test
   "Icon Space Test" EXEC icon-space-test
