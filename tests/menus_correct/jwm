@@ -2,8 +2,9 @@
 <JWM>
 <Menu label="Applications">
   <Menu label="Accessories">
+    <Program label="Caption Test's App">caption-test -caption &quot;Caption Test's App&quot; --title &quot;Caption Test's App&quot; --end</Program>
     <Program label="Engrampa Archive Manager">engrampa </Program>
-    <Program label="Field Codes Test">fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end</Program>
+    <Program label="Field Codes Test">fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end</Program>
     <Program label="Galculator">galculator</Program>
     <Program label="GTKMan Manual Page Viewer">gtkman salix</Program>
     <Program label="KeePassX">keepassx </Program>

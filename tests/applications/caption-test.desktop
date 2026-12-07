@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Caption Test's App
+Name[de]=Caption $Test's App
+Name[el]=Δοκιμή Caption
+Comment=Tests %c (the translated name) quoted and unquoted
+Exec=caption-test -caption "%c" --title %c --end
+Icon=utilities-terminal
+Categories=Utility;

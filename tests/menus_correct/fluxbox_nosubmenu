@@ -1,6 +1,7 @@
 [submenu] (Accessories)
+  [exec] (Caption Test's App) {caption-test -caption "Caption Test's App" --title "Caption Test's App" --end}
   [exec] (Engrampa Archive Manager) {engrampa }
-  [exec] (Field Codes Test) {fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end}
+  [exec] (Field Codes Test) {fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end}
   [exec] (Galculator) {galculator}
   [exec] (GTKMan Manual Page Viewer) {gtkman salix}
   [exec] (KeePassX) {keepassx }

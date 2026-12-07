@@ -14,8 +14,9 @@ AddToMenu "xdgmenu"
 DestroyMenu "Accessories"
 AddToMenu "Accessories"
 + "Accessories" Title
++ "Caption Test's App" Exec caption-test -caption "Caption Test's App" --title "Caption Test's App" --end
 + "Engrampa Archive Manager" Exec engrampa 
-+ "Field Codes Test" Exec fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end
++ "Field Codes Test" Exec fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end
 + "Galculator" Exec galculator
 + "GTKMan Manual Page Viewer" Exec gtkman salix
 + "KeePassX" Exec keepassx 

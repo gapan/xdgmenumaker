@@ -2,8 +2,9 @@
 <JWM>
 <Menu icon="../tests/icons/hicolor/16x16/categories/applications-other.png" label="Applications">
   <Menu icon="../tests/icons/hicolor/16x16/categories/applications-accessories.png" label="Accessories">
+    <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Caption Test's App">caption-test -caption &quot;Caption Test's App&quot; --title &quot;Caption Test's App&quot; --end</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/engrampa.png" label="Engrampa Archive Manager">engrampa </Program>
-    <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Field Codes Test">fieldcodes-test --icon ../tests/icons/hicolor/16x16/apps/utilities-terminal.png --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end</Program>
+    <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Field Codes Test">fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end</Program>
     <Program label="Galculator">galculator</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/gtkman.png" label="GTKMan Manual Page Viewer">gtkman salix</Program>
     <Program icon="../tests/icons/keepassx.xpm" label="KeePassX">keepassx </Program>

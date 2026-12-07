@@ -1,7 +1,8 @@
 "Applications" MENU
  "Accessories" MENU
+  "Caption Test's App" EXEC caption-test -caption \"Caption Test\'s App\" --title \"Caption Test\'s App\" --end
   "Engrampa Archive Manager" EXEC engrampa 
-  "Field Codes Test" EXEC fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +\\%Y-\\%m-\\%d  --end
+  "Field Codes Test" EXEC fieldcodes-test --icon \'utilities-terminal\' --file \'../tests/applications/fieldcodes-test.desktop\' --date +\\%Y-\\%m-\\%d  --end
   "Galculator" EXEC galculator
   "GTKMan Manual Page Viewer" EXEC gtkman salix
   "KeePassX" EXEC keepassx 

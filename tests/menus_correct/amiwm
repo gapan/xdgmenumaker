@@ -1,6 +1,7 @@
 ToolItem "Accessories" {
+  ToolItem "Caption Test's App" "caption-test -caption \"Caption Test's App\" --title \"Caption Test's App\" --end" ""
   ToolItem "Engrampa Archive Manager" "engrampa " ""
-  ToolItem "Field Codes Test" "fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end" ""
+  ToolItem "Field Codes Test" "fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end" ""
   ToolItem "Galculator" "galculator" ""
   ToolItem "GTKMan Manual Page Viewer" "gtkman salix" ""
   ToolItem "KeePassX" "keepassx " ""

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <openbox_pipe_menu>
   <menu id="apps-accessoires-menu" label="Accessoires">
+    <item label="Caption Test's App">
+      <action name="Execute">
+        <command>caption-test -caption &quot;Caption Test's App&quot; --title &quot;Caption Test's App&quot; --end</command>
+      </action>
+    </item>
     <item label="Capture d'écran">
       <action name="Execute">
         <command>mate-screenshot --interactive</command>
@@ -8,7 +13,7 @@
     </item>
     <item label="Field Codes Test">
       <action name="Execute">
-        <command>fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end</command>
+        <command>fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end</command>
       </action>
     </item>
     <item label="Galculator">

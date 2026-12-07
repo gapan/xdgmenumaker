@@ -358,20 +358,11 @@ def icon_full_path(icon):
 FIELD_CODE = re.compile(r"""(["']?)%([a-zA-Z%])\1""")
 
 
-def remove_command_keys(command, desktopfile, icon):
-    # some KDE apps have this "-caption %c" in a few variations. %c is "The
-    # translated name of the application as listed in the appropriate Name key
-    # in the desktop entry" according to freedesktop. All apps launch without a
-    # problem without it as far as I can tell, so it's better to remove it than
-    # have to deal with extra sets of nested quotes which behave differently in
-    # each WM. This is not 100% failure-proof. There might be other variations
-    # of this out there, but we can't account for every single one. If someone
-    # finds another one, I can always add it later.
-    for option in ('-caption', '-qwindowtitle'):
-        command = command.replace(option + ' "%c"', '')
-        command = command.replace(option + " '%c'", '')
-        command = command.replace(option + ' %c', '')
-
+def remove_command_keys(command, desktopfile, icon, name):
+    # Values are inserted quoted (see quote_arg()), so each one is a single
+    # argument. Every WM either runs the command with sh or splits it with
+    # the same quoting rules, and each WM's own escaping is applied to the
+    # complete command afterwards.
     def expand(match):
         quote, code = match.groups()
         if code == '%':
@@ -382,16 +373,20 @@ def remove_command_keys(command, desktopfile, icon):
             # first --icon and then the value of the Icon key. Should not
             # expand to any arguments if the Icon key is empty or missing."
             if icon:
-                return '--icon {}'.format(icon)
+                return '--icon {}'.format(quote_arg(icon))
             return ''
+        if code == 'c':
+            # "The translated name of the application as listed in the
+            # appropriate Name key in the desktop entry."
+            return quote_arg(name)
         if code == 'k':
             # "The location of the desktop file as either a URI (if for
             # example gotten from the vfolder system) or a local filename or
             # empty if no location is known."
-            return desktopfile
+            return quote_arg(desktopfile)
         # Everything else is removed: the file and URL codes (%f, %F, %u,
-        # %U), since the menu opens no files, any remaining %c, the
-        # deprecated codes and invalid ones. The rest of the command is kept.
+        # %U), since the menu opens no files, the deprecated codes and
+        # invalid ones. The rest of the command is kept.
         return ''
 
     # A single pass, so that %% is not mistaken for the start of a field code
@@ -406,6 +401,19 @@ def shell_quote(text):
     Single quotes are used. A single quote in the text is written as '\\''.
     """
     return "'{}'".format(text.replace("'", "'\\''"))
+
+
+def quote_arg(text):
+    """Quote text as a single argument in a command.
+
+    Like shell_quote(), but text that contains a single quote is put in
+    double quotes when nothing in it is special inside double quotes in sh.
+    pekwm splits commands itself and drops every backslash, so it can't read
+    the '\\'' that shell_quote() writes, but it does read double quotes.
+    """
+    if "'" in text and not any(c in text for c in '"$`\\'):
+        return '"{}"'.format(text)
+    return shell_quote(text)
 
 
 def sh_cd_command(quoted_path, command):
@@ -525,7 +533,9 @@ def get_entry_info(desktopfile, ico_paths=True):
         icon = None
 
     command = de.getExec()
-    command = remove_command_keys(command, desktopfile, icon)
+    # %i is the Icon key as it is written, not the icon used in the menu
+    command = remove_command_keys(command, desktopfile, de.getIcon(),
+                                  de.getName())
 
     terminal = de.getTerminal()
     if terminal:

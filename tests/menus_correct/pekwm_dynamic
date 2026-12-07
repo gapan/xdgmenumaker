@@ -1,8 +1,9 @@
 Dynamic {
   Submenu = "Applications" {
     Submenu = "Accessories" {
+      Entry = "Caption Test's App" { Actions = "Exec caption-test -caption \"Caption Test's App\" --title \"Caption Test's App\" --end" }
       Entry = "Engrampa Archive Manager" { Actions = "Exec engrampa " }
-      Entry = "Field Codes Test" { Actions = "Exec fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end" }
+      Entry = "Field Codes Test" { Actions = "Exec fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end" }
       Entry = "Galculator" { Actions = "Exec galculator" }
       Entry = "GTKMan Manual Page Viewer" { Actions = "Exec gtkman salix" }
       Entry = "KeePassX" { Actions = "Exec keepassx " }

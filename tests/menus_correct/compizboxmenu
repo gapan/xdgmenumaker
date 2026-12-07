@@ -1,7 +1,8 @@
 <menu name="Applications">
   <menu name="Accessories">
+    <item type="launcher"><name>Caption Test's App</name><command>caption-test -caption &quot;Caption Test's App&quot; --title &quot;Caption Test's App&quot; --end</command></item>
     <item type="launcher"><name>Engrampa Archive Manager</name><command>engrampa </command></item>
-    <item type="launcher"><name>Field Codes Test</name><command>fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end</command></item>
+    <item type="launcher"><name>Field Codes Test</name><command>fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end</command></item>
     <item type="launcher"><name>Galculator</name><command>galculator</command></item>
     <item type="launcher"><name>GTKMan Manual Page Viewer</name><command>gtkman salix</command></item>
     <item type="launcher"><name>KeePassX</name><command>keepassx </command></item>

@@ -28,7 +28,7 @@ menu "Ανάπτυξη"
 menu "Βοηθήματα"
 {
     "Βοηθήματα" f.title
-    "Field Codes Test" f.exec "fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end &"
+    "Field Codes Test" f.exec "fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end &"
     "Galculator" f.exec "galculator &"
     "KeePassX" f.exec "keepassx  &"
     "Leafpad" f.exec "leafpad  &"
@@ -38,6 +38,7 @@ menu "Βοηθήματα"
     "Zim Desktop Wiki" f.exec "zim &"
     "Αναζήτηση για αρχεία..." f.exec "mate-search-tool &"
     "Διαχειριστής συμπιεσμένων αρχείων Engrampa" f.exec "engrampa  &"
+    "Δοκιμή Caption" f.exec "caption-test -caption 'Δοκιμή Caption' --title 'Δοκιμή Caption' --end &"
     "Εμφάνιση σελίδων εγχειριδίου" f.exec "gtkman salix &"
     "Λήψη στιγμιότυπου οθόνης" f.exec "mate-screenshot --interactive &"
 }

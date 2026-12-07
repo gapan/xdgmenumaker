@@ -11,7 +11,7 @@
     [exec] (RStudio) {/usr/lib64/rstudio/bin/rstudio }
   [end] # (Ανάπτυξη)
   [submenu] (Βοηθήματα)
-    [exec] (Field Codes Test) {fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end}
+    [exec] (Field Codes Test) {fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end}
     [exec] (Galculator) {galculator}
     [exec] (KeePassX) {keepassx }
     [exec] (Leafpad) {leafpad }
@@ -21,6 +21,7 @@
     [exec] (Zim Desktop Wiki) {zim}
     [exec] (Αναζήτηση για αρχεία...) {mate-search-tool}
     [exec] (Διαχειριστής συμπιεσμένων αρχείων Engrampa) {engrampa }
+    [exec] (Δοκιμή Caption) {caption-test -caption 'Δοκιμή Caption' --title 'Δοκιμή Caption' --end}
     [exec] (Εμφάνιση σελίδων εγχειριδίου) {gtkman salix}
     [exec] (Λήψη στιγμιότυπου οθόνης) {mate-screenshot --interactive}
   [end] # (Βοηθήματα)

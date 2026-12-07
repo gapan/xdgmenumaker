@@ -1,7 +1,8 @@
 menu "Applications" _none_ {
   menu "Accessories" _none_ {
+    prog "Caption Test's App" _none_ caption-test -caption "Caption Test's App" --title "Caption Test's App" --end
     prog "Engrampa Archive Manager" _none_ engrampa 
-    prog "Field Codes Test" _none_ fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end
+    prog "Field Codes Test" _none_ fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end
     prog "Galculator" _none_ galculator
     prog "GTKMan Manual Page Viewer" _none_ gtkman salix
     prog "KeePassX" _none_ keepassx 
