@@ -173,9 +173,11 @@ somewhere:
     include appmenu
 
 You can add the xdgmenumaker command as another item in your menu, if
-you want to update it, without having to run the command manually again:
+you want to update it, without having to run the command manually again.
+IceWM runs menu commands without a shell, so the redirection to the file
+needs `sh -c`:
 
-    prog "Update Menu" _none_ xdgmenumaker -i -f icewm > ~/.icewm/appmenu
+    prog "Update Menu" _none_ sh -c 'xdgmenumaker -i -f icewm > ~/.icewm/appmenu'
 
 **NOTE:** If you don't request icons in the menu, or if an icon is not found
 for a certain app, the icon name in the menu for that app is set to
@@ -235,11 +237,13 @@ line somewhere in `<menu id="root-menu" label="Openbox 3">` section:
     <menu execute="cat ~/.cache/openbox/apps.menu" id="applications-pipe-menu" label="Applications"/>
 
 You can add the xdgmenumaker command as another item in your menu, if
-you want to update it, without having to run the command manually again:
+you want to update it, without having to run the command manually again.
+Openbox runs commands without a shell, so the redirection to the file needs
+`sh -c`:
 
     <item label="Rebuild applications menu">
       <action name="Execute">
-        <command>xdgmenumaker -i -f openbox > ~/.cache/openbox/apps.menu</command>
+        <command>sh -c 'xdgmenumaker -i -f openbox > ~/.cache/openbox/apps.menu'</command>
       </action>
     </item>
 
