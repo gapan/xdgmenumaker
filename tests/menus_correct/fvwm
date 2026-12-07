@@ -16,17 +16,18 @@ AddToMenu "Accessories"
 + "Accessories" Title
 + "Brace Test" Exec brace-test 'a}b' '{c}' "x\\y" end
 + "Caption Test's App" Exec caption-test -caption "Caption Test's App" --title "Caption Test's App" --end
++ "Dollar Test" Exec dollar-test '$$1' '$$[HOME]' '$$$$' "\$$x" end
 + "Engrampa Archive Manager" Exec engrampa 
 + "Field Codes Test" Exec fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end
 + "Galculator" Exec galculator
 + "GTKMan Manual Page Viewer" Exec gtkman salix
 + "KeePassX" Exec keepassx 
-+ "Label \"Test\" && 50%% **x** \\ (y) a_b_c" Exec label-test
++ "Label \"Test\" && 50%% **x** $$5 \\ (y) a_b_c" Exec label-test
 + "Leafpad" Exec leafpad 
 + "No Type Test" Exec no-type-test
 + "Search for Files..." Exec mate-search-tool
 + "Shell Test" Exec sh -c "echo 'one two'; echo three"
-+ "String Escape Test" Exec string-escape-test "a\\b" "c\"d" "e\$f" tab	x C:\\windows\\start.exe
++ "String Escape Test" Exec string-escape-test "a\\b" "c\"d" "e\$$f" tab	x C:\\windows\\start.exe
 + "Take Screenshot" Exec mate-screenshot --interactive
 + "TryExec Found Test" Exec tryexec-found-test
 + "Xournal" Exec xournal 

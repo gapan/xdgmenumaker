@@ -16,6 +16,11 @@
         <command>mate-screenshot --interactive</command>
       </action>
     </item>
+    <item label="Dollar Test">
+      <action name="Execute">
+        <command>dollar-test '$1' '$[HOME]' '$$' &quot;\$x&quot; end</command>
+      </action>
+    </item>
     <item label="Field Codes Test">
       <action name="Execute">
         <command>fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end</command>
@@ -41,7 +46,7 @@
         <command>keepassx </command>
       </action>
     </item>
-    <item label="Label &quot;Test&quot; &amp; 50% *x* \ (y) a__b__c">
+    <item label="Label &quot;Test&quot; &amp; 50% *x* $5 \ (y) a__b__c">
       <action name="Execute">
         <command>label-test</command>
       </action>

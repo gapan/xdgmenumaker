@@ -2,12 +2,13 @@
   [submenu] (Accessories)
     [exec] (Brace Test) {brace-test 'a\}b' '\{c\}' "x\\\\y" end}
     [exec] (Caption Test's App) {caption-test -caption "Caption Test's App" --title "Caption Test's App" --end}
+    [exec] (Dollar Test) {dollar-test '$1' '$[HOME]' '$$' "\\$x" end}
     [exec] (Engrampa Archive Manager) {engrampa }
     [exec] (Field Codes Test) {fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end}
     [exec] (Galculator) {galculator}
     [exec] (GTKMan Manual Page Viewer) {gtkman salix}
     [exec] (KeePassX) {keepassx }
-    [exec] (Label "Test" & 50% *x* \\ \(y\) a_b_c) {label-test}
+    [exec] (Label "Test" & 50% *x* $5 \\ \(y\) a_b_c) {label-test}
     [exec] (Leafpad) {leafpad }
     [exec] (No Type Test) {no-type-test}
     [exec] (Search for Files...) {mate-search-tool}

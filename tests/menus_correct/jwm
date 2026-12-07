@@ -4,12 +4,13 @@
   <Menu label="Accessories">
     <Program label="Brace Test">brace-test 'a}b' '{c}' &quot;x\\y&quot; end</Program>
     <Program label="Caption Test's App">caption-test -caption &quot;Caption Test's App&quot; --title &quot;Caption Test's App&quot; --end</Program>
+    <Program label="Dollar Test">dollar-test '$1' '$[HOME]' '$$' &quot;\$x&quot; end</Program>
     <Program label="Engrampa Archive Manager">engrampa </Program>
     <Program label="Field Codes Test">fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end</Program>
     <Program label="Galculator">galculator</Program>
     <Program label="GTKMan Manual Page Viewer">gtkman salix</Program>
     <Program label="KeePassX">keepassx </Program>
-    <Program label="Label &quot;Test&quot; &amp; 50% *x* \ (y) a_b_c">label-test</Program>
+    <Program label="Label &quot;Test&quot; &amp; 50% *x* $5 \ (y) a_b_c">label-test</Program>
     <Program label="Leafpad">leafpad </Program>
     <Program label="No Type Test">no-type-test</Program>
     <Program label="Search for Files...">mate-search-tool</Program>

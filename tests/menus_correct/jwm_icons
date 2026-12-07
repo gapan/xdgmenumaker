@@ -4,12 +4,13 @@
   <Menu icon="../tests/icons/hicolor/16x16/categories/applications-accessories.png" label="Accessories">
     <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Brace Test">brace-test 'a}b' '{c}' &quot;x\\y&quot; end</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Caption Test's App">caption-test -caption &quot;Caption Test's App&quot; --title &quot;Caption Test's App&quot; --end</Program>
+    <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Dollar Test">dollar-test '$1' '$[HOME]' '$$' &quot;\$x&quot; end</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/engrampa.png" label="Engrampa Archive Manager">engrampa </Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Field Codes Test">fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end</Program>
     <Program icon="../tests/icons/hicolor/48x48/apps/galculator.png" label="Galculator">galculator</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/gtkman.png" label="GTKMan Manual Page Viewer">gtkman salix</Program>
     <Program icon="../tests/icons/keepassx.xpm" label="KeePassX">keepassx </Program>
-    <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Label &quot;Test&quot; &amp; 50% *x* \ (y) a_b_c">label-test</Program>
+    <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Label &quot;Test&quot; &amp; 50% *x* $5 \ (y) a_b_c">label-test</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/leafpad.png" label="Leafpad">leafpad </Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="No Type Test">no-type-test</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/system-search.png" label="Search for Files...">mate-search-tool</Program>

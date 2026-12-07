@@ -584,13 +584,23 @@ def fluxbox_command(command):
     return command.replace('}', '\\}')
 
 
+def fvwm_escape(text):
+    """Escape a command or a menu name in an fvwm menu.
+
+    fvwm expands $1, $*, $[name] and other $ variables in commands and menu
+    definitions; $$ is a literal $.
+    """
+    return text.replace('$', '$$')
+
+
 def fvwm_label(text):
     """Escape a menu item label in an fvwm menu.
 
-    Besides \\ and \" in strings, fvwm reads & as a hotkey marker and text
-    between two % or two * as an image, unless they are doubled.
+    Besides \\ and \" in strings and $ (see fvwm_escape), fvwm reads & as a
+    hotkey marker and text between two % or two * as an image, unless they
+    are doubled.
     """
-    text = twm_escape(text)
+    text = fvwm_escape(twm_escape(text))
     return text.replace('&', '&&').replace('%', '%%').replace('*', '**')
 
 
@@ -915,22 +925,22 @@ def fvwm():
                 if cat_icon:
                     print('+ "{c}%{i}%" Popup "{m}"'.format(
                         c=fvwm_label(cat_name), i=cat_icon,
-                        m=twm_escape(cat_name)))
+                        m=fvwm_escape(twm_escape(cat_name))))
                 else:
                     print('+ "{c}" Popup "{m}"'.format(
-                        c=fvwm_label(cat_name), m=twm_escape(cat_name)))
+                        c=fvwm_label(cat_name), m=fvwm_escape(twm_escape(cat_name))))
         else:
             for menu_category in menu_categories:
                 category = menu_category.category
                 cat_name = category.decode()
                 print('+ "{c}" Popup "{m}"'.format(c=fvwm_label(cat_name),
-                                                   m=twm_escape(cat_name)))
+                                                   m=fvwm_escape(twm_escape(cat_name))))
         print()
     for menu_category in menu_categories:
         category = menu_category.category
         cat_name = category.decode()
         # the menu name, and the label of its title
-        menu_name = twm_escape(cat_name)
+        menu_name = fvwm_escape(twm_escape(cat_name))
         cat_label = fvwm_label(cat_name)
         print('DestroyMenu "{}"'.format(menu_name))
         print('AddToMenu "{}"'.format(menu_name))
@@ -950,6 +960,7 @@ def fvwm():
             path = app.path
             if path is not None:
                 command = cd_command(path, command)
+            command = fvwm_escape(command)
             if icon is None:
                 print('+ "{n}" Exec {c}'.format(n=name, c=command))
             else:

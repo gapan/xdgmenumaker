@@ -29,10 +29,11 @@ menu "Βοηθήματα"
 {
     "Βοηθήματα" f.title
     "Brace Test" f.exec "brace-test 'a}b' '{c}' \"x\\\\y\" end &"
+    "Dollar Test" f.exec "dollar-test '$1' '$[HOME]' '$$' \"\\$x\" end &"
     "Field Codes Test" f.exec "fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end &"
     "Galculator" f.exec "galculator &"
     "KeePassX" f.exec "keepassx  &"
-    "Label \"Test\" & 50% *x* \\ (y) a_b_c" f.exec "label-test &"
+    "Label \"Test\" & 50% *x* $5 \\ (y) a_b_c" f.exec "label-test &"
     "Leafpad" f.exec "leafpad  &"
     "No Type Test" f.exec "no-type-test &"
     "Shell Test" f.exec "sh -c \"echo 'one two'; echo three\" &"

@@ -2,12 +2,13 @@
  "Accessories" MENU
   "Brace Test" EXEC brace-test \'a}b\' \'{c}\' \"x\\\\\\\\y\" end
   "Caption Test's App" EXEC caption-test -caption \"Caption Test\'s App\" --title \"Caption Test\'s App\" --end
+  "Dollar Test" EXEC dollar-test \'$1\' \'$[HOME]\' \'$$\' \"\\\\$x\" end
   "Engrampa Archive Manager" EXEC engrampa 
   "Field Codes Test" EXEC fieldcodes-test --icon \'utilities-terminal\' --file \'../tests/applications/fieldcodes-test.desktop\' --date +\\%Y-\\%m-\\%d  --end
   "Galculator" EXEC galculator
   "GTKMan Manual Page Viewer" EXEC gtkman salix
   "KeePassX" EXEC keepassx 
-  "Label \"Test\" & 50% *x* \\ (y) a_b_c" EXEC label-test
+  "Label \"Test\" & 50% *x* $5 \\ (y) a_b_c" EXEC label-test
   "Leafpad" EXEC leafpad 
   "No Type Test" EXEC no-type-test
   "Search for Files..." EXEC mate-search-tool

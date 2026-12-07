@@ -12,10 +12,11 @@
   [end] # (Ανάπτυξη)
   [submenu] (Βοηθήματα)
     [exec] (Brace Test) {brace-test 'a\}b' '{c\}' "x\\y" end}
+    [exec] (Dollar Test) {dollar-test '$1' '$[HOME]' '$$' "\$x" end}
     [exec] (Field Codes Test) {fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end}
     [exec] (Galculator) {galculator}
     [exec] (KeePassX) {keepassx }
-    [exec] (Label "Test" & 50% *x* \ (y\) a_b_c) {label-test}
+    [exec] (Label "Test" & 50% *x* $5 \ (y\) a_b_c) {label-test}
     [exec] (Leafpad) {leafpad }
     [exec] (No Type Test) {no-type-test}
     [exec] (Shell Test) {sh -c "echo 'one two'; echo three"}

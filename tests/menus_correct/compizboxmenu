@@ -2,12 +2,13 @@
   <menu name="Accessories">
     <item type="launcher"><name>Brace Test</name><command>brace-test 'a}b' '{c}' &quot;x\\y&quot; end</command></item>
     <item type="launcher"><name>Caption Test's App</name><command>caption-test -caption &quot;Caption Test's App&quot; --title &quot;Caption Test's App&quot; --end</command></item>
+    <item type="launcher"><name>Dollar Test</name><command>dollar-test '$1' '$[HOME]' '$$' &quot;\$x&quot; end</command></item>
     <item type="launcher"><name>Engrampa Archive Manager</name><command>engrampa </command></item>
     <item type="launcher"><name>Field Codes Test</name><command>fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end</command></item>
     <item type="launcher"><name>Galculator</name><command>galculator</command></item>
     <item type="launcher"><name>GTKMan Manual Page Viewer</name><command>gtkman salix</command></item>
     <item type="launcher"><name>KeePassX</name><command>keepassx </command></item>
-    <item type="launcher"><name>Label &quot;Test&quot; &amp; 50% *x* \ (y) a__b__c</name><command>label-test</command></item>
+    <item type="launcher"><name>Label &quot;Test&quot; &amp; 50% *x* $5 \ (y) a__b__c</name><command>label-test</command></item>
     <item type="launcher"><name>Leafpad</name><command>leafpad </command></item>
     <item type="launcher"><name>No Type Test</name><command>no-type-test</command></item>
     <item type="launcher"><name>Search for Files...</name><command>mate-search-tool</command></item>

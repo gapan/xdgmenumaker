@@ -2,12 +2,13 @@ Submenu = "Applications" {
   Submenu = "Accessories" {
     Entry = "Brace Test" { Actions = "Exec brace-test 'a}b' '{c}' \"x\\\\y\" end" }
     Entry = "Caption Test's App" { Actions = "Exec caption-test -caption \"Caption Test's App\" --title \"Caption Test's App\" --end" }
+    Entry = "Dollar Test" { Actions = "Exec dollar-test '$1' '$[HOME]' '$$' \"\\$x\" end" }
     Entry = "Engrampa Archive Manager" { Actions = "Exec engrampa " }
     Entry = "Field Codes Test" { Actions = "Exec fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end" }
     Entry = "Galculator" { Actions = "Exec galculator" }
     Entry = "GTKMan Manual Page Viewer" { Actions = "Exec gtkman salix" }
     Entry = "KeePassX" { Actions = "Exec keepassx " }
-    Entry = "Label \"Test\" & 50% *x* \\ (y) a__b_c" { Actions = "Exec label-test" }
+    Entry = "Label \"Test\" & 50% *x* $5 \\ (y) a__b_c" { Actions = "Exec label-test" }
     Entry = "Leafpad" { Actions = "Exec leafpad " }
     Entry = "No Type Test" { Actions = "Exec no-type-test" }
     Entry = "Search for Files..." { Actions = "Exec mate-search-tool" }

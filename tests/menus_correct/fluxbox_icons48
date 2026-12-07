@@ -2,12 +2,13 @@
   [submenu] (Accessories) <../tests/icons/hicolor/48x48/categories/applications-accessories.png>
     [exec] (Brace Test) {brace-test 'a\}b' '{c\}' "x\\y" end} <../tests/icons/hicolor/48x48/apps/utilities-terminal.png>
     [exec] (Caption Test's App) {caption-test -caption "Caption Test's App" --title "Caption Test's App" --end} <../tests/icons/hicolor/48x48/apps/utilities-terminal.png>
+    [exec] (Dollar Test) {dollar-test '$1' '$[HOME]' '$$' "\$x" end} <../tests/icons/hicolor/48x48/apps/utilities-terminal.png>
     [exec] (Engrampa Archive Manager) {engrampa } <../tests/icons/hicolor/48x48/apps/engrampa.png>
     [exec] (Field Codes Test) {fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end} <../tests/icons/hicolor/48x48/apps/utilities-terminal.png>
     [exec] (Galculator) {galculator} <../tests/icons/hicolor/48x48/apps/galculator.png>
     [exec] (GTKMan Manual Page Viewer) {gtkman salix} <../tests/icons/hicolor/48x48/apps/gtkman.png>
     [exec] (KeePassX) {keepassx } <../tests/icons/keepassx.xpm>
-    [exec] (Label "Test" & 50% *x* \ (y\) a_b_c) {label-test} <../tests/icons/hicolor/48x48/apps/utilities-terminal.png>
+    [exec] (Label "Test" & 50% *x* $5 \ (y\) a_b_c) {label-test} <../tests/icons/hicolor/48x48/apps/utilities-terminal.png>
     [exec] (Leafpad) {leafpad } <../tests/icons/hicolor/48x48/apps/leafpad.png>
     [exec] (No Type Test) {no-type-test} <../tests/icons/hicolor/48x48/apps/utilities-terminal.png>
     [exec] (Search for Files...) {mate-search-tool} <../tests/icons/hicolor/48x48/apps/system-search.png>

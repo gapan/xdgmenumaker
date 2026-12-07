@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Dollar Test
+Comment=$ in a command, which fvwm would expand ($1, $*, $[HOME]) unless it is doubled
+Exec=dollar-test '$1' '$[HOME]' '$$' "\\$x" end
+Icon=utilities-terminal
+Categories=Utility;

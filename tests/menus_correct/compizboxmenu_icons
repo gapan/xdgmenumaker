@@ -2,12 +2,13 @@
   <menu icon="applications-accessories" name="Accessories">
     <item type="launcher"><name>Brace Test</name><icon>utilities-terminal</icon><command>brace-test 'a}b' '{c}' &quot;x\\y&quot; end</command></item>
     <item type="launcher"><name>Caption Test's App</name><icon>utilities-terminal</icon><command>caption-test -caption &quot;Caption Test's App&quot; --title &quot;Caption Test's App&quot; --end</command></item>
+    <item type="launcher"><name>Dollar Test</name><icon>utilities-terminal</icon><command>dollar-test '$1' '$[HOME]' '$$' &quot;\$x&quot; end</command></item>
     <item type="launcher"><name>Engrampa Archive Manager</name><icon>engrampa</icon><command>engrampa </command></item>
     <item type="launcher"><name>Field Codes Test</name><icon>utilities-terminal</icon><command>fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end</command></item>
     <item type="launcher"><name>Galculator</name><icon>galculator</icon><command>galculator</command></item>
     <item type="launcher"><name>GTKMan Manual Page Viewer</name><icon>gtkman</icon><command>gtkman salix</command></item>
     <item type="launcher"><name>KeePassX</name><icon>keepassx</icon><command>keepassx </command></item>
-    <item type="launcher"><name>Label &quot;Test&quot; &amp; 50% *x* \ (y) a__b__c</name><icon>utilities-terminal</icon><command>label-test</command></item>
+    <item type="launcher"><name>Label &quot;Test&quot; &amp; 50% *x* $5 \ (y) a__b__c</name><icon>utilities-terminal</icon><command>label-test</command></item>
     <item type="launcher"><name>Leafpad</name><icon>leafpad</icon><command>leafpad </command></item>
     <item type="launcher"><name>No Type Test</name><icon>utilities-terminal</icon><command>no-type-test</command></item>
     <item type="launcher"><name>Search for Files...</name><icon>system-search</icon><command>mate-search-tool</command></item>
