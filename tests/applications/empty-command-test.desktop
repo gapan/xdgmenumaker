@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Empty Command Test
+Comment=Exec has only a field code, which is removed, so there is nothing to run and it is not shown
+Exec="%U"
+Icon=utilities-terminal
+Terminal=true
+Categories=Utility;

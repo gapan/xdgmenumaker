@@ -740,6 +740,10 @@ def get_entry_info(desktopfile, ico_paths=True):
     command = one_line(unescape(de.getExec()))
     # %i is the Icon key as it is written, not the icon used in the menu
     command = remove_command_keys(command, desktopfile, icon_key, name)
+    # a command that was only field codes (like Exec=%U) or escaped spaces
+    # is empty now, and there is nothing to run
+    if not command.strip():
+        return None
 
     terminal = de.getTerminal()
     if terminal:
