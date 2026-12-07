@@ -66,6 +66,7 @@ Submenu = "Applications" { Icon = "../tests/icons/hicolor/16x16/categories/appli
     Entry = "gFTP" { Icon = "../tests/icons/gftp.png"; Actions = "Exec gftp " }
     Entry = "Icon File Test" { Icon = "../tests/icons/gftp.png"; Actions = "Exec icon-file-test" }
     Entry = "Icon Missing File Test" { Icon = "../tests/icons/gftp.png"; Actions = "Exec icon-missing-file-test" }
+    Entry = "Icon Space Test" { Icon = "../tests/icons/icon with space.png"; Actions = "Exec icon-space-test" }
     Entry = "ownCloud desktop sync client" { Icon = "../tests/icons/hicolor/16x16/apps/owncloud.png"; Actions = "Exec /usr/bin/owncloud" }
     Entry = "Percent Test" { Icon = "../tests/icons/hicolor/16x16/apps/network-workgroup.png"; Actions = "Exec x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY" }
     Entry = "Pidgin Internet Messenger" { Icon = "../tests/icons/hicolor/16x16/apps/pidgin.png"; Actions = "Exec pidgin" }

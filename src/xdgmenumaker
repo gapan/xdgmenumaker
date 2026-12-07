@@ -604,6 +604,18 @@ def fvwm_label(text):
     return text.replace('&', '&&').replace('%', '%%').replace('*', '**')
 
 
+def icewm_icon(icon):
+    """Quote an icon path in an IceWM menu if it is not a single word.
+
+    IceWM separates the icon from the command with whitespace, so an icon
+    path with a space would make the rest of it the program to run. IceWM
+    reads a double-quoted icon like a label.
+    """
+    if re.search(r'[\s"\'\\]', icon):
+        return '"{}"'.format(icon.replace('"', '\\"'))
+    return icon
+
+
 def icewm_label(text):
     """Escape a label in an IceWM menu.
 
@@ -996,7 +1008,7 @@ def icewm():
             if app_icon is None:
                 app_icon = "_none_"
             print('menu "{a}" {i} {{'.format(a=icewm_label(apps_name),
-                                            i=app_icon))
+                                            i=icewm_icon(app_icon)))
         else:
             print('menu "{}" _none_ {{'.format(icewm_label(apps_name)))
     else:
@@ -1011,7 +1023,7 @@ def icewm():
             cat_icon = icon_full_path(category_icon(category))
         if cat_icon is not None:
             print('{s}menu "{c}" {i} {{'.format(s=spacing, c=cat_name,
-                                                i=cat_icon))
+                                                i=icewm_icon(cat_icon)))
         else:
             print('{s}menu "{c}" _none_ {{'.format(s=spacing, c=cat_name))
         for app in menu_category.applist:
@@ -1023,7 +1035,8 @@ def icewm():
             command = icewm_command(command)
             if xopts['seticon'] and icon is not None:
                 print('{s}  prog "{n}" {i} {c}'.format(s=spacing, n=name,
-                                                       i=icon, c=command))
+                                                       i=icewm_icon(icon),
+                                                       c=command))
             else:
                 print('{s}  prog "{n}" _none_ {c}'.format(s=spacing, n=name,
                                                           c=command))

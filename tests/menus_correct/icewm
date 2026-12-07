@@ -66,6 +66,7 @@ menu "Applications" _none_ {
     prog "gFTP" _none_ gftp
     prog "Icon File Test" _none_ icon-file-test
     prog "Icon Missing File Test" _none_ icon-missing-file-test
+    prog "Icon Space Test" _none_ icon-space-test
     prog "ownCloud desktop sync client" _none_ /usr/bin/owncloud
     prog "Percent Test" _none_ x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY
     prog "Pidgin Internet Messenger" _none_ pidgin

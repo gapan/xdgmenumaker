@@ -66,6 +66,7 @@
     [exec] (gFTP) {gftp } <../tests/icons/gftp.png>
     [exec] (Icon File Test) {icon-file-test} <../tests/icons/gftp.png>
     [exec] (Icon Missing File Test) {icon-missing-file-test} <../tests/icons/gftp.png>
+    [exec] (Icon Space Test) {icon-space-test} <../tests/icons/icon with space.png>
     [exec] (ownCloud desktop sync client) {/usr/bin/owncloud} <../tests/icons/hicolor/48x48/apps/owncloud.png>
     [exec] (Percent Test) {x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY} <../tests/icons/hicolor/48x48/apps/network-workgroup.png>
     [exec] (Pidgin Internet Messenger) {pidgin} <../tests/icons/hicolor/48x48/apps/pidgin.png>

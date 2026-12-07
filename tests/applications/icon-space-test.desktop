@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Icon Space Test
+Comment=The path of the icon file has a space in it
+Exec=icon-space-test
+Icon=../tests/icons/icon with space.png
+Categories=Network;

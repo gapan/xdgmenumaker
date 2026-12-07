@@ -66,6 +66,7 @@
     <item type="launcher"><name>gFTP</name><command>gftp </command></item>
     <item type="launcher"><name>Icon File Test</name><command>icon-file-test</command></item>
     <item type="launcher"><name>Icon Missing File Test</name><command>icon-missing-file-test</command></item>
+    <item type="launcher"><name>Icon Space Test</name><command>icon-space-test</command></item>
     <item type="launcher"><name>ownCloud desktop sync client</name><command>/usr/bin/owncloud</command></item>
     <item type="launcher"><name>Percent Test</name><command>x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY</command></item>
     <item type="launcher"><name>Pidgin Internet Messenger</name><command>pidgin</command></item>

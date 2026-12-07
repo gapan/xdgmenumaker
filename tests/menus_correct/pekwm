@@ -66,6 +66,7 @@ Submenu = "Applications" {
     Entry = "gFTP" { Actions = "Exec gftp " }
     Entry = "Icon File Test" { Actions = "Exec icon-file-test" }
     Entry = "Icon Missing File Test" { Actions = "Exec icon-missing-file-test" }
+    Entry = "Icon Space Test" { Actions = "Exec icon-space-test" }
     Entry = "ownCloud desktop sync client" { Actions = "Exec /usr/bin/owncloud" }
     Entry = "Percent Test" { Actions = "Exec x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY" }
     Entry = "Pidgin Internet Messenger" { Actions = "Exec pidgin" }

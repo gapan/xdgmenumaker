@@ -68,6 +68,7 @@
     <Program icon="../tests/icons/gftp.png" label="gFTP">gftp </Program>
     <Program icon="../tests/icons/gftp.png" label="Icon File Test">icon-file-test</Program>
     <Program icon="../tests/icons/gftp.png" label="Icon Missing File Test">icon-missing-file-test</Program>
+    <Program icon="../tests/icons/icon with space.png" label="Icon Space Test">icon-space-test</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/owncloud.png" label="ownCloud desktop sync client">/usr/bin/owncloud</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/network-workgroup.png" label="Percent Test">x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/pidgin.png" label="Pidgin Internet Messenger">pidgin</Program>

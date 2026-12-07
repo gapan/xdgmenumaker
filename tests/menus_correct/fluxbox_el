@@ -58,6 +58,7 @@
     [exec] (gFTP) {gftp }
     [exec] (Icon File Test) {icon-file-test}
     [exec] (Icon Missing File Test) {icon-missing-file-test}
+    [exec] (Icon Space Test) {icon-space-test}
     [exec] (ownCloud desktop sync client) {/usr/bin/owncloud}
     [exec] (Percent Test) {x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY}
     [exec] (Transmission) {transmission-gtk }
