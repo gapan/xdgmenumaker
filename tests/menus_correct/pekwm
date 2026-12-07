@@ -27,6 +27,7 @@ Submenu = "Applications" {
   }
   Submenu = "Games" {
     Entry = "KEGS" { Actions = "Exec xterm -e aoss xkegs" }
+    Entry = "Path Test" { Actions = "Exec sh -c 'cd \"$0\" || true && exec \"$@\"' \"/opt/Path Test's Dir\" path-test --run" }
     Entry = "Tom & Jerry's <Cartoon> Player" { Actions = "Exec sh -c echo tom && echo jerry" }
   }
   Submenu = "Graphics" {

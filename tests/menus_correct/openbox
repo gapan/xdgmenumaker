@@ -243,6 +243,11 @@
         <command>xterm -e aoss xkegs</command>
       </action>
     </item>
+    <item label="Path Test">
+      <action name="Execute">
+        <command>path-test --run</command>
+      </action>
+    </item>
     <item label="Tom &amp; Jerry's &lt;Cartoon&gt; Player">
       <action name="Execute">
         <command>sh -c &quot;echo tom &amp;&amp; echo jerry&quot;</command>

@@ -47,6 +47,7 @@ DestroyMenu "Games"
 AddToMenu "Games"
 + "Games" Title
 + "KEGS" Exec xterm -e aoss xkegs
++ "Path Test" Exec cd '/opt/Path Test'\''s Dir' ; path-test --run
 + "Tom & Jerry's <Cartoon> Player" Exec sh -c "echo tom && echo jerry"
 
 DestroyMenu "Graphics"

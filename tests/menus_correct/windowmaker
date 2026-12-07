@@ -27,6 +27,7 @@
  "Education" END
  "Games" MENU
   "KEGS" EXEC xterm -e aoss xkegs
+  "Path Test" EXEC path-test --run
   "Tom & Jerry's <Cartoon> Player" EXEC sh -c "echo tom && echo jerry"
  "Games" END
  "Graphics" MENU

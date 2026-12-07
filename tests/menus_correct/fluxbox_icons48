@@ -27,6 +27,7 @@
   [end] # (Education)
   [submenu] (Games) <../tests/icons/hicolor/48x48/categories/applications-games.png>
     [exec] (KEGS) {xterm -e aoss xkegs}
+    [exec] (Path Test) {cd '/opt/Path Test'\''s Dir' ; path-test --run} <../tests/icons/hicolor/48x48/apps/folder-open.png>
     [exec] (Tom & Jerry's <Cartoon> Player) {sh -c "echo tom && echo jerry"} <../tests/icons/hicolor/48x48/apps/xml-escape-test.png>
   [end] # (Games)
   [submenu] (Graphics) <../tests/icons/hicolor/48x48/categories/applications-graphics.png>

@@ -26,6 +26,7 @@ ToolItem "Education" {
 }
 ToolItem "Games" {
   ToolItem "KEGS" "xterm -e aoss xkegs" ""
+  ToolItem "Path Test" "cd '/opt/Path Test'\''s Dir' ; path-test --run" ""
   ToolItem "Tom & Jerry's <Cartoon> Player" "sh -c echo tom && echo jerry" ""
 }
 ToolItem "Graphics" {

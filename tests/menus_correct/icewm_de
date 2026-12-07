@@ -62,6 +62,7 @@ menu "Anwendungen" _none_ {
   }
   menu "Spiele" _none_ {
     prog "KEGS" _none_ xterm -e aoss xkegs
+    prog "Path Test" _none_ path-test --run
     prog "Tom & Jerry's <Cartoon> Player" _none_ sh -c "echo tom && echo jerry"
   }
   menu "System" _none_ {

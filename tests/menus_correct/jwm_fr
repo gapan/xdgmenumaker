@@ -60,6 +60,7 @@
   </Menu>
   <Menu label="Jeux">
     <Program label="KEGS">xterm -e aoss xkegs</Program>
+    <Program label="Path Test">cd '/opt/Path Test'\''s Dir' ; path-test --run</Program>
     <Program label="Tom &amp; Jerry's &lt;Cartoon&gt; Player">sh -c &quot;echo tom &amp;&amp; echo jerry&quot;</Program>
   </Menu>
   <Menu label="Multimédia">

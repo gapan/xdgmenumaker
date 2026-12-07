@@ -43,6 +43,7 @@ menu "Education"
 menu "Games"
 {
     "KEGS" f.exec "xterm -e aoss xkegs &"
+    "Path Test" f.exec "cd '/opt/Path Test'\\''s Dir' ; path-test --run &"
     "Tom & Jerry's <Cartoon> Player" f.exec "sh -c echo tom && echo jerry &"
 }
 menu "Graphics"

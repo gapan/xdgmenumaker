@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Path Test
+Comment=Tests a working directory (Path) with a space and a single quote
+Exec=path-test --run
+Path=/opt/Path Test's Dir
+Icon=folder-open
+Categories=Game;

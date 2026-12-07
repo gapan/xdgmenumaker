@@ -399,6 +399,21 @@ def remove_command_keys(command, desktopfile, icon):
     return FIELD_CODE.sub(expand, command)
 
 
+def shell_quote(text):
+    """Quote text as a single word for /bin/sh.
+
+    Single quotes are used, because some formats (twm, amiwm) put the whole
+    command inside double quotes. A single quote in the text is written
+    as '\\''.
+    """
+    return "'{}'".format(text.replace("'", "'\\''"))
+
+
+def cd_command(path, command):
+    """Run command in the working directory path (the Path key)."""
+    return 'cd {p} ; {c}'.format(p=shell_quote(path), c=command)
+
+
 def clean_up_categories(categories):
     # cleaning up categories and keeping only registered freedesktop.org main
     # categories
@@ -621,7 +636,7 @@ def fluxbox():
             command = app.command
             path = app.path
             if path is not None:
-                command = 'cd {p} ; {c}'.format(p=path, c=command)
+                command = cd_command(path, command)
             if icon is None:
                 print('{s}  [exec] ({n}) {{{c}}}'.format(s=spacing, n=name,
                                                          c=command))
@@ -682,7 +697,7 @@ def fvwm():
             command = app.command
             path = app.path
             if path is not None:
-                command = 'cd {p} ; {c}'.format(p=path, c=command)
+                command = cd_command(path, command)
             if icon is None:
                 print('+ "{n}" Exec {c}'.format(n=name, c=command))
             else:
@@ -795,10 +810,14 @@ def pekwmmenu():
             command = app.command.replace('"', '')
             path = app.path
             if path is not None:
-                # pekwm doesn't like "cd path ; command", but it works
-                # with "&&" and "||", so we'll launch the command even if the
-                # path does not exist
-                command = 'cd {p} && {c} || {c}'.format(p=path, c=command)
+                # pekwm splits the command into arguments itself and runs it
+                # without a shell, so "cd" has to be run by sh. ";" separates
+                # pekwm actions, hence "|| true &&", which still launches the
+                # command if the path does not exist. The path is passed to sh
+                # as $0, so it needs no shell quoting. \" is a " inside the
+                # Actions string.
+                command = ('sh -c \'cd \\"$0\\" || true && exec \\"$@\\"\' '
+                           '\\"{p}\\" {c}').format(p=path, c=command)
             if xopts['seticon'] and icon is not None:
                 print('{d}{s}  Entry = "{n}" {{ Icon = "{i}"; Actions = "Exec {c}" }}'
                       .format(d=dspacing, s=spacing, n=name, i=icon,
@@ -850,7 +869,7 @@ def jwm():
             command = app.command
             path = app.path
             if path is not None:
-                command = 'cd {p} ; {c}'.format(p=path, c=command)
+                command = cd_command(path, command)
             command = xml_escape(command)
             if xopts['seticon'] and icon is not None:
                 print('{s}  <Program icon="{i}" label="{n}">{c}</Program>'
@@ -939,7 +958,11 @@ def twm():
             command = app.command.replace('"', '')
             path = app.path
             if path is not None:
-                print('    "{n}" f.exec "cd {p} ; {c} &"'.format(n=name, p=path, c=command))
+                # twm reads \\ as \ in its strings, so double the
+                # backslashes that shell_quote() adds
+                print('    "{n}" f.exec "cd {p} ; {c} &"'.format(
+                    n=name, p=shell_quote(path).replace('\\', '\\\\'),
+                    c=command))
             else:
                 print('    "{n}" f.exec "{c} &"'.format(n=name, c=command))
         print("}")
@@ -958,7 +981,8 @@ def amiwm():
             command = app.command.replace('"', '')
             path = app.path
             if path is not None:
-                print('  ToolItem "{n}" "cd {p} ; {c}" ""'.format(n=name, p=path, c=command))
+                print('  ToolItem "{n}" "{c}" ""'.format(
+                    n=name, c=cd_command(path, command)))
             else:
                 print('  ToolItem "{n}" "{c}" ""'.format(n=name, c=command))
         print("}")
