@@ -15,7 +15,8 @@
 #    TryExec program that the fixtures expect to be installed
 #
 # Usage: ./run-tests.sh [name...]   (run only the named cases; "errors"
-#                                   runs the checks of error messages)
+#                                   runs the checks of error messages,
+#                                   "config" those of the config file)
 #        REGENERATE=1 ./run-tests.sh   (overwrite menus_correct/ with output)
 
 cd "$(dirname "$0")" || exit 2
@@ -155,6 +156,33 @@ if [ $# -eq 0 ] || case " $* " in *" errors "*) true ;; *) false ;; esac; then
             echo "errors" >> menus_test/.failed
         else
             echo "PASS: errors ($args)"
+        fi
+    done
+fi
+
+# The terminal for Terminal=true entries can be set in
+# ~/.config/xdgmenumaker.cfg; a broken file must only give a warning
+if [ $# -eq 0 ] || case " $* " in *" config "*) true ;; *) false ;; esac; then
+    for home in home-config home-bad-config; do
+        env -u LANGUAGE -u DISPLAY -u WAYLAND_DISPLAY -u XDGMENUMAKERTERM \
+            HOME="$PWD/$home" XDGMENUMAKER_TEST=1 LC_ALL=C PATH="$PWD/bin" \
+            "$PYTHON" "$MM" -f fluxbox \
+            > menus_test/config.out 2> menus_test/config.err
+        status=$?
+        case $home in
+            home-config)
+                grep -q '{test-terminal -e ' menus_test/config.out &&
+                    [ ! -s menus_test/config.err ] ;;
+            home-bad-config)
+                grep -q '^WARNING: ' menus_test/config.err &&
+                    ! grep -q 'test-terminal' menus_test/config.out ;;
+        esac
+        if [ $? -eq 0 ] && [ $status -eq 0 ] && [ -s menus_test/config.out ]; then
+            echo "PASS: config ($home)"
+        else
+            echo "FAIL: config ($home: exit status $status)"
+            sed 's/^/    /' menus_test/config.err
+            echo "config" >> menus_test/.failed
         fi
     done
 fi

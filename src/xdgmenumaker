@@ -163,18 +163,25 @@ other_icon = unescape(de.getIcon())
 # xdgmenumaker.cfg file.
 terminal_app = os.getenv("XDGMENUMAKERTERM")
 if not terminal_app:
+    config_file = os.path.expanduser('~/.config/xdgmenumaker.cfg')
     try:
         config = cp.ConfigParser()
-        config.read(os.path.expanduser('~/.config/xdgmenumaker.cfg'))
+        config.read(config_file)
         terminal_app = config.get('Terminal', 'terminal')
-    # if there isn't, on debian and debian-likes, use the alternatives
-    # system, otherwise default to xterm
-    except (cp.NoSectionError, cp.NoOptionError) as e:
-        if (os.path.exists('/etc/alternatives/x-terminal-emulator')
-                and os.path.exists('/usr/bin/x-terminal-emulator')):
-            terminal_app = '/usr/bin/x-terminal-emulator'
-        else:
-            terminal_app = 'xterm'
+    except (cp.NoSectionError, cp.NoOptionError):
+        pass
+    except (cp.Error, UnicodeDecodeError) as e:
+        # a broken config file shouldn't stop the menu from being made
+        print('WARNING: ignoring {}: {}'.format(config_file, e),
+              file=sys.stderr)
+# if there isn't, on debian and debian-likes, use the alternatives
+# system, otherwise default to xterm
+if not terminal_app:
+    if (os.path.exists('/etc/alternatives/x-terminal-emulator')
+            and os.path.exists('/usr/bin/x-terminal-emulator')):
+        terminal_app = '/usr/bin/x-terminal-emulator'
+    else:
+        terminal_app = 'xterm'
 
 
 def main(argv):

@@ -27,6 +27,11 @@ Besides the menus, the "errors" checks run xdgmenumaker with bad
 arguments and check that it exits with an error, prints the error on
 stderr and writes nothing to stdout, where the menu goes.
 
+The "config" checks run it with HOME set to tests/home-config and
+tests/home-bad-config, to check that the terminal set in
+~/.config/xdgmenumaker.cfg is used and that a broken file only gives a
+warning.
+
 Run only some cases with:
 
     sh tests/run-tests.sh fluxbox jwm_icons
