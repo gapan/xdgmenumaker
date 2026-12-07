@@ -740,9 +740,11 @@ def pekwmmenu():
         spacing = '  '
         if xopts['seticon']:
             app_icon = icon_full_path(applications_icon)
-            print('{s}Submenu = "{a}" {{ Icon = "{i}"'.format(s=dspacing,
-                                                              a=apps_name,
-                                                              i=app_icon))
+            if app_icon is None:
+                print('{s}Submenu = "{a}" {{'.format(s=dspacing, a=apps_name))
+            else:
+                print('{s}Submenu = "{a}" {{ Icon = "{i}"'.format(
+                    s=dspacing, a=apps_name, i=app_icon))
         else:
             print('{s}Submenu = "{a}" {{'.format(s=dspacing, a=apps_name))
     else:
