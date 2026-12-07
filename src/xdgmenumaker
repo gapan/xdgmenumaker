@@ -402,8 +402,7 @@ def remove_command_keys(command, desktopfile, icon):
 def shell_quote(text):
     """Quote text as a single word for /bin/sh.
 
-    Single quotes are used, because amiwm puts the whole command inside
-    double quotes. A single quote in the text is written as '\\''.
+    Single quotes are used. A single quote in the text is written as '\\''.
     """
     return "'{}'".format(text.replace("'", "'\\''"))
 
@@ -450,10 +449,10 @@ def wmaker_escape(command):
 
 
 def twm_escape(command):
-    """Escape a command for f.exec in a twm menu.
+    """Escape a command for f.exec in a twm menu or a ToolItem in amiwm.
 
-    twm reads \\ as \ and \" as " in its strings and runs the result with
-    /bin/sh.
+    twm and amiwm read \\ as \ and \" as " in their strings and run the
+    result with /bin/sh.
     """
     return command.replace('\\', '\\\\').replace('"', '\\"')
 
@@ -1008,17 +1007,12 @@ def amiwm():
         print('ToolItem "{}" {{'.format(cat_name))
         for app in menu_category.applist:
             name = app.name.decode()
-            # for some apps (like netbeans) the command is launched with
-            # /bin/sh "command"
-            # and the quotes get mixed up with the quotes amim needs
-            # around the command, so we're just stripping the quotes
-            command = app.command.replace('"', '')
-            path = app.path
-            if path is not None:
-                print('  ToolItem "{n}" "{c}" ""'.format(
-                    n=name, c=cd_command(path, command)))
-            else:
-                print('  ToolItem "{n}" "{c}" ""'.format(n=name, c=command))
+            command = app.command
+            if app.path is not None:
+                command = cd_command(app.path, command)
+            # amiwm reads strings like twm and runs commands with /bin/sh too
+            print('  ToolItem "{n}" "{c}" ""'.format(n=name,
+                                                    c=twm_escape(command)))
         print("}")
 
 def openbox():

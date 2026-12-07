@@ -6,7 +6,7 @@ ToolItem "Accessories" {
   ToolItem "KeePassX" "keepassx " ""
   ToolItem "Leafpad" "leafpad " ""
   ToolItem "Search for Files..." "mate-search-tool" ""
-  ToolItem "Shell Test" "sh -c echo 'one two'; echo three" ""
+  ToolItem "Shell Test" "sh -c \"echo 'one two'; echo three\"" ""
   ToolItem "Take Screenshot" "mate-screenshot --interactive" ""
   ToolItem "Xournal" "xournal " ""
   ToolItem "Zim Desktop Wiki" "zim" ""
@@ -27,8 +27,8 @@ ToolItem "Education" {
 }
 ToolItem "Games" {
   ToolItem "KEGS" "xterm -e aoss xkegs" ""
-  ToolItem "Path Test" "cd '/opt/Path Test'\''s Dir' ; path-test --run" ""
-  ToolItem "Tom & Jerry's <Cartoon> Player" "sh -c echo tom && echo jerry" ""
+  ToolItem "Path Test" "cd '/opt/Path Test'\\''s Dir' ; path-test --run" ""
+  ToolItem "Tom & Jerry's <Cartoon> Player" "sh -c \"echo tom && echo jerry\"" ""
 }
 ToolItem "Graphics" {
   ToolItem "Dia Diagram Editor" "dia " ""
