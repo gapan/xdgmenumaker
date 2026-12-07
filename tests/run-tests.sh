@@ -49,6 +49,7 @@ icewm_de            | de_DE.UTF-8 | -        | -f icewm
 jwm                 | en_US.UTF-8 | -        | -f jwm
 jwm_icons           | en_US.UTF-8 | icons    | -f jwm -i
 jwm_icons_maxsize   | en_US.UTF-8 | icons    | -f jwm -i --max-icon-size
+jwm_icon_theme      | en_US.UTF-8 | icons    | -f jwm -i --icon-theme xdgmenumaker-test
 jwm_fr              | fr_FR.UTF-8 | -        | -f jwm
 openbox             | fr_FR.UTF-8 | -        | -f openbox
 pekwm               | en_US.UTF-8 | -        | -f pekwm

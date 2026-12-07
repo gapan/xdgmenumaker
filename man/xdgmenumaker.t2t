@@ -70,6 +70,13 @@ do not create a submenu. Instead, place the application categories menus
 in the window manager's main menu. This option does not have any effect
 for //amiwm//, //openbox// or //windowmaker// menus.
 
+: **--icon-theme** //THEME//
+use the icon theme named //THEME// (the name of its directory, as in
+///usr/share/icons/THEME//) instead of the current GTK icon theme.
+Icons that the theme doesn't have are looked up in the themes that it
+inherits and in //hicolor//, as usual. Only has an effect if the
+//--icons// option is used.
+
 : **--max-icon-size**
 restrict the maximum size for icons to the one specified with the
 //--size// option. Any icons that are larger than the specified size

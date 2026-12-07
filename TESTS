@@ -14,7 +14,10 @@ results don't depend on the host system:
   icon theme it uses: only cases with icons enabled get one, and DISPLAY
   is unset, so a case without icons that looks an icon up fails, as it
   would outside an X session. pekwm_icons_missing uses a theme
-  directory that doesn't exist, so no icon is found.
+  directory that doesn't exist, so no icon is found. jwm_icon_theme
+  uses the xdgmenumaker-test theme in the same directory, which has its
+  own utilities-terminal icon and inherits every other icon from
+  hicolor.
 * PATH contains only tests/bin/, which holds an empty executable for
   each TryExec program that the fixtures expect to be installed. A new
   test .desktop file with TryExec needs a matching file there.

@@ -1,0 +1,9 @@
+[Icon Theme]
+Name=xdgmenumaker test
+Comment=xdgmenumaker test fixture theme for --icon-theme: it has its own utilities-terminal icon and finds every other icon in hicolor
+Inherits=hicolor
+Directories=16x16/apps
+
+[16x16/apps]
+Size=16
+Type=Fixed
