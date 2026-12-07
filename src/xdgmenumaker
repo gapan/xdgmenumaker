@@ -420,6 +420,21 @@ def pekwm_escape(command):
     return command.replace('\\', '\\\\').replace('"', '\\"')
 
 
+def wmaker_escape(command):
+    """Escape a command for EXEC in a Window Maker menu.
+
+    The command goes through two steps before Window Maker runs it with
+    /bin/sh. First, the menu file parser turns \\x into x, removes double
+    quotes, and keeps single-quoted text as it is, quotes included. Then
+    Window Maker reads \\ as \ and \% as a literal %, substitutes %s,
+    %a(...), %w and %W, and does not run commands that contain %d. Escaping
+    every quote keeps the parser from treating any of them as quotes, so the
+    shell gets exactly the original command.
+    """
+    command = command.replace('\\', '\\\\\\\\').replace('%', '\\\\%')
+    return command.replace("'", "\\'").replace('"', '\\"')
+
+
 def twm_escape(command):
     """Escape a command for f.exec in a twm menu.
 
@@ -735,11 +750,7 @@ def windowmaker():
         print(' "{}" MENU'.format(cat_name))
         for app in menu_category.applist:
             name = app.name.decode()
-            # Window Maker substitutes %s, %a(...), %w and %W in commands, and
-            # does not run commands that contain %d. Escape every % so that it
-            # is passed on literally. The menu file parser turns \\ into \,
-            # and Window Maker then treats \% as a literal %.
-            command = app.command.replace('%', '\\\\%')
+            command = wmaker_escape(app.command)
             print('  "{n}" EXEC {c}'.format(n=name, c=command))
         print(' "{}" END'.format(cat_name))
     print('"{}" END'.format(apps_name))

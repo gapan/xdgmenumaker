@@ -7,7 +7,7 @@
   "KeePassX" EXEC keepassx 
   "Leafpad" EXEC leafpad 
   "Search for Files..." EXEC mate-search-tool
-  "Shell Test" EXEC sh -c "echo 'one two'; echo three"
+  "Shell Test" EXEC sh -c \"echo \'one two\'; echo three\"
   "Take Screenshot" EXEC mate-screenshot --interactive
   "Xournal" EXEC xournal 
   "Zim Desktop Wiki" EXEC zim
@@ -29,7 +29,7 @@
  "Games" MENU
   "KEGS" EXEC xterm -e aoss xkegs
   "Path Test" EXEC path-test --run
-  "Tom & Jerry's <Cartoon> Player" EXEC sh -c "echo tom && echo jerry"
+  "Tom & Jerry's <Cartoon> Player" EXEC sh -c \"echo tom && echo jerry\"
  "Games" END
  "Graphics" MENU
   "Dia Diagram Editor" EXEC dia 
