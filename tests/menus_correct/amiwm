@@ -9,6 +9,7 @@ ToolItem "Accessories" {
   ToolItem "KeePassX" "keepassx " ""
   ToolItem "Label \"Test\" & 50% *x* $5 \\ (y) a_b_c" "label-test" ""
   ToolItem "Leafpad" "leafpad " ""
+  ToolItem "Linked Dir Test" "linked-dir-test" ""
   ToolItem "No Type Test" "no-type-test" ""
   ToolItem "Search for Files..." "mate-search-tool" ""
   ToolItem "Shell Test" "sh -c \"echo 'one two'; echo three\"" ""

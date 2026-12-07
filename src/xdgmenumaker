@@ -794,7 +794,16 @@ def desktopfilelist():
     for d in dirs:
         xdgdir = '{}/applications'.format(d)
         if os.path.isdir(xdgdir):
-            for root, dirnames, filenames in os.walk(xdgdir):
+            # follow symlinked subdirectories, but visit each directory only
+            # once, so that a symlink loop can't make the walk endless
+            seen_dirs = set()
+            for root, dirnames, filenames in os.walk(xdgdir,
+                                                     followlinks=True):
+                real_root = os.path.realpath(root)
+                if real_root in seen_dirs:
+                    dirnames[:] = []
+                    continue
+                seen_dirs.add(real_root)
                 # walk in a fixed order, so results don't depend on the
                 # file system
                 dirnames.sort()

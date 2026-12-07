@@ -10,6 +10,7 @@
     [exec] (KeePassX) {keepassx }
     [exec] (Label "Test" & 50% *x* $5 \ (y\) a_b_c) {label-test}
     [exec] (Leafpad) {leafpad }
+    [exec] (Linked Dir Test) {linked-dir-test}
     [exec] (No Type Test) {no-type-test}
     [exec] (Search for Files...) {mate-search-tool}
     [exec] (Shell Test) {sh -c "echo 'one two'; echo three"}

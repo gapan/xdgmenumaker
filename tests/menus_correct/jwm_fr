@@ -13,6 +13,7 @@
     <Program label="KeePassX">keepassx </Program>
     <Program label="Label &quot;Test&quot; &amp; 50% *x* $5 \ (y) a_b_c">label-test</Program>
     <Program label="Leafpad">leafpad </Program>
+    <Program label="Linked Dir Test">linked-dir-test</Program>
     <Program label="No Type Test">no-type-test</Program>
     <Program label="Rechercher des fichiers...">mate-search-tool</Program>
     <Program label="Shell Test">sh -c &quot;echo 'one two'; echo three&quot;</Program>

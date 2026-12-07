@@ -10,6 +10,7 @@
   "KeePassX" EXEC keepassx 
   "Label \"Test\" & 50% *x* $5 \\ (y) a_b_c" EXEC label-test
   "Leafpad" EXEC leafpad 
+  "Linked Dir Test" EXEC linked-dir-test
   "No Type Test" EXEC no-type-test
   "Search for Files..." EXEC mate-search-tool
   "Shell Test" EXEC sh -c \"echo \'one two\'; echo three\"

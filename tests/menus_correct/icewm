@@ -10,6 +10,7 @@ menu "Applications" _none_ {
     prog "KeePassX" _none_ keepassx
     prog "Label \"Test\" & 50% *x* $5 \ (y) a__b_c" _none_ label-test
     prog "Leafpad" _none_ leafpad
+    prog "Linked Dir Test" _none_ linked-dir-test
     prog "No Type Test" _none_ no-type-test
     prog "Search for Files..." _none_ mate-search-tool
     prog "Shell Test" _none_ sh -c 'echo '\''one two'\''; echo three'

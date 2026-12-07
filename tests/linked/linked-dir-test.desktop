@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Linked Dir Test
+Comment=In a directory that applications/linkdir links to, so its desktop file ID is linkdir-linked-dir-test.desktop
+Exec=linked-dir-test
+Icon=utilities-terminal
+Categories=Utility;

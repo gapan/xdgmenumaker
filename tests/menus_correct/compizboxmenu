@@ -10,6 +10,7 @@
     <item type="launcher"><name>KeePassX</name><command>keepassx </command></item>
     <item type="launcher"><name>Label &quot;Test&quot; &amp; 50% *x* $5 \ (y) a__b__c</name><command>label-test</command></item>
     <item type="launcher"><name>Leafpad</name><command>leafpad </command></item>
+    <item type="launcher"><name>Linked Dir Test</name><command>linked-dir-test</command></item>
     <item type="launcher"><name>No Type Test</name><command>no-type-test</command></item>
     <item type="launcher"><name>Search for Files...</name><command>mate-search-tool</command></item>
     <item type="launcher"><name>Shell Test</name><command>sh -c &quot;echo 'one two'; echo three&quot;</command></item>

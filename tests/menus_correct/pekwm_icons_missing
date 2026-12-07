@@ -10,6 +10,7 @@ Submenu = "Applications" {
     Entry = "KeePassX" { Actions = "Exec keepassx " }
     Entry = "Label \"Test\" & 50% *x* $5 \\ (y) a__b_c" { Actions = "Exec label-test" }
     Entry = "Leafpad" { Actions = "Exec leafpad " }
+    Entry = "Linked Dir Test" { Actions = "Exec linked-dir-test" }
     Entry = "No Type Test" { Actions = "Exec no-type-test" }
     Entry = "Search for Files..." { Actions = "Exec mate-search-tool" }
     Entry = "Shell Test" { Actions = "Exec sh -c \"echo 'one two'\\; echo three\"" }

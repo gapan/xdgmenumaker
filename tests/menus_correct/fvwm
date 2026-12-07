@@ -24,6 +24,7 @@ AddToMenu "Accessories"
 + "KeePassX" Exec keepassx 
 + "Label \"Test\" && 50%% **x** $$5 \\ (y) a_b_c" Exec label-test
 + "Leafpad" Exec leafpad 
++ "Linked Dir Test" Exec linked-dir-test
 + "No Type Test" Exec no-type-test
 + "Search for Files..." Exec mate-search-tool
 + "Shell Test" Exec sh -c "echo 'one two'; echo three"
