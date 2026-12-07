@@ -47,6 +47,7 @@ Submenu = "Applications" {
     Entry = "E-book Viewer" { Actions = "Exec ebook-viewer " }
     Entry = "Gcolor2" { Actions = "Exec gcolor2" }
     Entry = "GNU Image Manipulation Program" { Actions = "Exec gimp-2.8 " }
+    Entry = "Icon Quote Test" { Icon = "../tests/icons/icon\"quote\\back.png"; Actions = "Exec icon-quote-test" }
     Entry = "LRF Viewer" { Actions = "Exec lrfviewer " }
     Entry = "Simple Scan" { Actions = "Exec simple-scan" }
     Entry = "Viewnior" { Actions = "Exec viewnior " }

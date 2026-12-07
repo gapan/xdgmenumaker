@@ -47,6 +47,7 @@
     <item type="launcher"><name>E-book Viewer</name><command>ebook-viewer </command></item>
     <item type="launcher"><name>Gcolor2</name><command>gcolor2</command></item>
     <item type="launcher"><name>GNU Image Manipulation Program</name><command>gimp-2.8 </command></item>
+    <item type="launcher"><name>Icon Quote Test</name><command>icon-quote-test</command></item>
     <item type="launcher"><name>LRF Viewer</name><command>lrfviewer </command></item>
     <item type="launcher"><name>Simple Scan</name><command>simple-scan</command></item>
     <item type="launcher"><name>Viewnior</name><command>viewnior </command></item>

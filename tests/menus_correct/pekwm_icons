@@ -47,6 +47,7 @@ Submenu = "Applications" { Icon = "../tests/icons/hicolor/16x16/categories/appli
     Entry = "E-book Viewer" { Icon = "../tests/icons/hicolor/16x16/apps/calibre-viewer.png"; Actions = "Exec ebook-viewer " }
     Entry = "Gcolor2" { Icon = "../tests/icons/hicolor/16x16/apps/gcolor2.png"; Actions = "Exec gcolor2" }
     Entry = "GNU Image Manipulation Program" { Icon = "../tests/icons/hicolor/16x16/apps/gimp.png"; Actions = "Exec gimp-2.8 " }
+    Entry = "Icon Quote Test" { Icon = "../tests/icons/icon\"quote\\back.png"; Actions = "Exec icon-quote-test" }
     Entry = "LRF Viewer" { Icon = "../tests/icons/hicolor/16x16/apps/calibre-viewer.png"; Actions = "Exec lrfviewer " }
     Entry = "Simple Scan" { Icon = "../tests/icons/hicolor/16x16/apps/scanner.png"; Actions = "Exec simple-scan" }
     Entry = "Viewnior" { Icon = "../tests/icons/hicolor/16x16/apps/viewnior.png"; Actions = "Exec viewnior " }

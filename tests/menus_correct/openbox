@@ -229,6 +229,11 @@
         <command>gcolor2</command>
       </action>
     </item>
+    <item label="Icon Quote Test">
+      <action name="Execute">
+        <command>icon-quote-test</command>
+      </action>
+    </item>
     <item label="LRF Viewer">
       <action name="Execute">
         <command>lrfviewer </command>

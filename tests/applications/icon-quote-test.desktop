@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Icon Quote Test
+Comment=The icon is a file whose name has a double quote and a backslash, which pekwm needs escaped
+Exec=icon-quote-test
+Icon=../tests/icons/icon"quote\\back.png
+Categories=Graphics;

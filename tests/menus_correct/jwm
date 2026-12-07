@@ -49,6 +49,7 @@
     <Program label="E-book Viewer">ebook-viewer </Program>
     <Program label="Gcolor2">gcolor2</Program>
     <Program label="GNU Image Manipulation Program">gimp-2.8 </Program>
+    <Program label="Icon Quote Test">icon-quote-test</Program>
     <Program label="LRF Viewer">lrfviewer </Program>
     <Program label="Simple Scan">simple-scan</Program>
     <Program label="Viewnior">viewnior </Program>

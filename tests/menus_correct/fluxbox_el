@@ -47,6 +47,7 @@
   [submenu] (Γραφικά)
     [exec] (E-book Viewer) {ebook-viewer }
     [exec] (Gcolor2) {gcolor2}
+    [exec] (Icon Quote Test) {icon-quote-test}
     [exec] (LRF Viewer) {lrfviewer }
     [exec] (Viewnior) {viewnior }
     [exec] (Επεξεργαστής διαγραμμάτων Dia) {dia }

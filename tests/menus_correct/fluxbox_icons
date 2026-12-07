@@ -47,6 +47,7 @@
     [exec] (E-book Viewer) {ebook-viewer } <../tests/icons/hicolor/16x16/apps/calibre-viewer.png>
     [exec] (Gcolor2) {gcolor2} <../tests/icons/hicolor/16x16/apps/gcolor2.png>
     [exec] (GNU Image Manipulation Program) {gimp-2.8 } <../tests/icons/hicolor/16x16/apps/gimp.png>
+    [exec] (Icon Quote Test) {icon-quote-test} <../tests/icons/icon"quote\back.png>
     [exec] (LRF Viewer) {lrfviewer } <../tests/icons/hicolor/16x16/apps/calibre-viewer.png>
     [exec] (Simple Scan) {simple-scan} <../tests/icons/hicolor/16x16/apps/scanner.png>
     [exec] (Viewnior) {viewnior } <../tests/icons/hicolor/16x16/apps/viewnior.png>

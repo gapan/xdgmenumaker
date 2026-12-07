@@ -47,6 +47,7 @@ menu "Applications" ../tests/icons/hicolor/16x16/categories/applications-other.p
     prog "E-book Viewer" ../tests/icons/hicolor/16x16/apps/calibre-viewer.png ebook-viewer
     prog "Gcolor2" ../tests/icons/hicolor/16x16/apps/gcolor2.png gcolor2
     prog "GNU Image Manipulation Program" ../tests/icons/hicolor/16x16/apps/gimp.png gimp-2.8
+    prog "Icon Quote Test" "../tests/icons/icon\"quote\back.png" icon-quote-test
     prog "LRF Viewer" ../tests/icons/hicolor/16x16/apps/calibre-viewer.png lrfviewer
     prog "Simple Scan" ../tests/icons/hicolor/16x16/apps/scanner.png simple-scan
     prog "Viewnior" ../tests/icons/hicolor/16x16/apps/viewnior.png viewnior

@@ -47,6 +47,7 @@
     [exec] (E-book Viewer) {ebook-viewer }
     [exec] (Gcolor2) {gcolor2}
     [exec] (GNU Image Manipulation Program) {gimp-2.8 }
+    [exec] (Icon Quote Test) {icon-quote-test}
     [exec] (LRF Viewer) {lrfviewer }
     [exec] (Simple Scan) {simple-scan}
     [exec] (Viewnior) {viewnior }

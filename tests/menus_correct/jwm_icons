@@ -49,6 +49,7 @@
     <Program icon="../tests/icons/hicolor/16x16/apps/calibre-viewer.png" label="E-book Viewer">ebook-viewer </Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/gcolor2.png" label="Gcolor2">gcolor2</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/gimp.png" label="GNU Image Manipulation Program">gimp-2.8 </Program>
+    <Program icon="../tests/icons/icon&quot;quote\back.png" label="Icon Quote Test">icon-quote-test</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/calibre-viewer.png" label="LRF Viewer">lrfviewer </Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/scanner.png" label="Simple Scan">simple-scan</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/viewnior.png" label="Viewnior">viewnior </Program>

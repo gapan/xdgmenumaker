@@ -47,6 +47,7 @@
   "E-book Viewer" EXEC ebook-viewer 
   "Gcolor2" EXEC gcolor2
   "GNU Image Manipulation Program" EXEC gimp-2.8 
+  "Icon Quote Test" EXEC icon-quote-test
   "LRF Viewer" EXEC lrfviewer 
   "Simple Scan" EXEC simple-scan
   "Viewnior" EXEC viewnior 

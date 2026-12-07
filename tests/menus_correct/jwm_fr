@@ -54,6 +54,7 @@
     <Program label="Éditeur de diagrammes Dia">dia </Program>
     <Program label="Éditeur d'image GIMP">gimp-2.8 </Program>
     <Program label="Gcolor2">gcolor2</Program>
+    <Program label="Icon Quote Test">icon-quote-test</Program>
     <Program label="LRF Viewer">lrfviewer </Program>
     <Program label="Numérisation simple">simple-scan</Program>
     <Program label="Viewnior">viewnior </Program>

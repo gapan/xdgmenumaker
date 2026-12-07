@@ -649,15 +649,21 @@ def icewm_label(text):
     return text.replace('"', '\\"').replace('_', '__', 1)
 
 
+def pekwm_string(text):
+    """Escape text for a double-quoted string in a pekwm menu, like an icon.
+
+    pekwm reads \\ as \ and \" as " in strings.
+    """
+    return text.replace('\\', '\\\\').replace('"', '\\"')
+
+
 def pekwm_label(text):
     """Escape a label in a pekwm menu.
 
-    pekwm reads \\ as \ and \" as " in strings. The first _ marks the next
-    character as the keyboard shortcut, unless it is doubled; any later _ is
-    shown as it is.
+    Like pekwm_string(). Also, the first _ marks the next character as the
+    keyboard shortcut, unless it is doubled; any later _ is shown as it is.
     """
-    text = text.replace('_', '__', 1)
-    return text.replace('\\', '\\\\').replace('"', '\\"')
+    return pekwm_string(text.replace('_', '__', 1))
 
 
 def gtk_label(text):
@@ -1097,7 +1103,8 @@ def pekwmmenu():
                 print('{s}Submenu = "{a}" {{'.format(s=dspacing, a=pekwm_label(apps_name)))
             else:
                 print('{s}Submenu = "{a}" {{ Icon = "{i}"'.format(
-                    s=dspacing, a=pekwm_label(apps_name), i=app_icon))
+                    s=dspacing, a=pekwm_label(apps_name),
+                    i=pekwm_string(app_icon)))
         else:
             print('{s}Submenu = "{a}" {{'.format(s=dspacing, a=pekwm_label(apps_name)))
     else:
@@ -1114,7 +1121,7 @@ def pekwmmenu():
             print('{d}{s}Submenu = "{c}" {{ Icon = "{i}"'.format(d=dspacing,
                                                                  s=spacing,
                                                                  c=cat_name,
-                                                                 i=cat_icon))
+                                                                 i=pekwm_string(cat_icon)))
         else:
             print('{d}{s}Submenu = "{c}" {{'.format(d=dspacing, s=spacing,
                                                     c=cat_name))
@@ -1130,8 +1137,8 @@ def pekwmmenu():
             command = pekwm_escape(command)
             if xopts['seticon'] and icon is not None:
                 print('{d}{s}  Entry = "{n}" {{ Icon = "{i}"; Actions = "Exec {c}" }}'
-                      .format(d=dspacing, s=spacing, n=name, i=icon,
-                              c=command))
+                      .format(d=dspacing, s=spacing, n=name,
+                              i=pekwm_string(icon), c=command))
             else:
                 print('{d}{s}  Entry = "{n}" {{ Actions = "Exec {c}" }}'
                       .format(d=dspacing, s=spacing, n=name, c=command))

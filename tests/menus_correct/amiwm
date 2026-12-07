@@ -46,6 +46,7 @@ ToolItem "Graphics" {
   ToolItem "E-book Viewer" "ebook-viewer " ""
   ToolItem "Gcolor2" "gcolor2" ""
   ToolItem "GNU Image Manipulation Program" "gimp-2.8 " ""
+  ToolItem "Icon Quote Test" "icon-quote-test" ""
   ToolItem "LRF Viewer" "lrfviewer " ""
   ToolItem "Simple Scan" "simple-scan" ""
   ToolItem "Viewnior" "viewnior " ""

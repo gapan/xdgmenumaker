@@ -68,6 +68,7 @@ menu "Γραφικά"
     "Γραφικά" f.title
     "E-book Viewer" f.exec "ebook-viewer  &"
     "Gcolor2" f.exec "gcolor2 &"
+    "Icon Quote Test" f.exec "icon-quote-test &"
     "LRF Viewer" f.exec "lrfviewer  &"
     "Viewnior" f.exec "viewnior  &"
     "Επεξεργαστής διαγραμμάτων Dia" f.exec "dia  &"

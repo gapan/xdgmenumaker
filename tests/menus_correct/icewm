@@ -47,6 +47,7 @@ menu "Applications" _none_ {
     prog "E-book Viewer" _none_ ebook-viewer
     prog "Gcolor2" _none_ gcolor2
     prog "GNU Image Manipulation Program" _none_ gimp-2.8
+    prog "Icon Quote Test" _none_ icon-quote-test
     prog "LRF Viewer" _none_ lrfviewer
     prog "Simple Scan" _none_ simple-scan
     prog "Viewnior" _none_ viewnior

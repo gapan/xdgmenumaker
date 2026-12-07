@@ -69,6 +69,7 @@ AddToMenu "Graphics"
 + "E-book Viewer" Exec ebook-viewer 
 + "Gcolor2" Exec gcolor2
 + "GNU Image Manipulation Program" Exec gimp-2.8 
++ "Icon Quote Test" Exec icon-quote-test
 + "LRF Viewer" Exec lrfviewer 
 + "Simple Scan" Exec simple-scan
 + "Viewnior" Exec viewnior 
