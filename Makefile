@@ -29,5 +29,6 @@ test-clean:
 uninstall:
 	rm -f $(DESTDIR)/$(PREFIX)/bin/xdgmenumaker
 	rm -f $(DESTDIR)/$(PREFIX)/share/desktop-directories/xdgmenumaker*
+	rm -f $(DESTDIR)/$(PREFIX)/share/man/man1/xdgmenumaker.1
 
 .PHONY: man clean install uninstall test test-clean
