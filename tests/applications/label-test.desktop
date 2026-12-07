@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Label "Test" & 50% *x* \\ (y) a_b_c
+Comment=A name with characters that are special in the labels of some formats
+Exec=label-test
+Icon=utilities-terminal
+Categories=Utility;

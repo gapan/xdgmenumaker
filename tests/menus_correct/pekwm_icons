@@ -6,6 +6,7 @@ Submenu = "Applications" { Icon = "../tests/icons/hicolor/16x16/categories/appli
     Entry = "Galculator" { Icon = "../tests/icons/hicolor/48x48/apps/galculator.png"; Actions = "Exec galculator" }
     Entry = "GTKMan Manual Page Viewer" { Icon = "../tests/icons/hicolor/16x16/apps/gtkman.png"; Actions = "Exec gtkman salix" }
     Entry = "KeePassX" { Icon = "../tests/icons/keepassx.xpm"; Actions = "Exec keepassx " }
+    Entry = "Label \"Test\" & 50% *x* \\\\ (y) a__b_c" { Icon = "../tests/icons/hicolor/16x16/apps/utilities-terminal.png"; Actions = "Exec label-test" }
     Entry = "Leafpad" { Icon = "../tests/icons/hicolor/16x16/apps/leafpad.png"; Actions = "Exec leafpad " }
     Entry = "Search for Files..." { Icon = "../tests/icons/hicolor/16x16/apps/system-search.png"; Actions = "Exec mate-search-tool" }
     Entry = "Shell Test" { Icon = "../tests/icons/hicolor/16x16/apps/utilities-terminal.png"; Actions = "Exec sh -c \"echo 'one two'\\; echo three\"" }

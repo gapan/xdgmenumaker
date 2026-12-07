@@ -14,6 +14,7 @@
     [exec] (Field Codes Test) {fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end}
     [exec] (Galculator) {galculator}
     [exec] (KeePassX) {keepassx }
+    [exec] (Label "Test" & 50% *x* \\ (y\) a_b_c) {label-test}
     [exec] (Leafpad) {leafpad }
     [exec] (Shell Test) {sh -c "echo 'one two'; echo three"}
     [exec] (TryExec Found Test) {tryexec-found-test}

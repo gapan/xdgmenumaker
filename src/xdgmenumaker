@@ -474,6 +474,57 @@ def twm_escape(command):
     return command.replace('\\', '\\\\').replace('"', '\\"')
 
 
+def fluxbox_label(text):
+    """Escape a label in a fluxbox or blackbox menu.
+
+    fluxbox reads \\) as ) and keeps every other backslash. blackbox reads
+    a backslash followed by any character as that character, and drops a (
+    that is not escaped.
+    """
+    if xopts['desktop'] == 'blackbox':
+        return re.sub(r'([\\()])', r'\\\1', text)
+    return text.replace(')', '\\)')
+
+
+def fvwm_label(text):
+    """Escape a menu item label in an fvwm menu.
+
+    Besides \\ and \" in strings, fvwm reads & as a hotkey marker and text
+    between two % or two * as an image, unless they are doubled.
+    """
+    text = twm_escape(text)
+    return text.replace('&', '&&').replace('%', '%%').replace('*', '**')
+
+
+def icewm_label(text):
+    """Escape a label in an IceWM menu.
+
+    IceWM reads \" as " and keeps other backslashes. The first _ marks the
+    next character as the keyboard shortcut, unless it is doubled; any later
+    _ is shown as it is.
+    """
+    return text.replace('"', '\\"').replace('_', '__', 1)
+
+
+def pekwm_label(text):
+    """Escape a label in a pekwm menu.
+
+    pekwm reads \\ as \ and \" as " in strings. The first _ marks the next
+    character as the keyboard shortcut, unless it is doubled; any later _ is
+    shown as it is.
+    """
+    text = text.replace('_', '__', 1)
+    return text.replace('\\', '\\\\').replace('"', '\\"')
+
+
+def gtk_label(text):
+    """Escape a label in an openbox or compiz-boxmenu menu (XML).
+
+    Both read _ as a keyboard shortcut marker, unless it is doubled.
+    """
+    return xml_escape(text.replace('_', '__'))
+
+
 def cd_command(path, command):
     """Run command in the working directory path (the Path key)."""
     return 'cd {p} ; {c}'.format(p=shell_quote(path), c=command)
@@ -693,30 +744,30 @@ def fluxbox():
             app_icon = icon_full_path(applications_icon)
 
             if app_icon is None:
-                print('[submenu] ({})'.format(apps_name))
+                print('[submenu] ({})'.format(fluxbox_label(apps_name)))
             else:
-                print('[submenu] ({}) <{}>'.format(apps_name, app_icon))
+                print('[submenu] ({}) <{}>'.format(fluxbox_label(apps_name),
+                                                   app_icon))
         else:
-            print('[submenu] ({})'.format(apps_name))
+            print('[submenu] ({})'.format(fluxbox_label(apps_name)))
     else:
         spacing = ''
     for menu_category in menu():
         category = menu_category.category
         cat_name = category.decode()
+        cat_label = fluxbox_label(cat_name)
         if xopts['seticon']:
             cat_icon = category_icon(category)
             cat_icon = icon_full_path(cat_icon)
             if cat_icon:
-                print('{s}[submenu] ({c}) <{i}>'.format(s=spacing, c=cat_name,
+                print('{s}[submenu] ({c}) <{i}>'.format(s=spacing, c=cat_label,
                                                         i=cat_icon))
             else:
-                print('{s}[submenu] ({c})'.format(s=spacing, c=cat_name))
+                print('{s}[submenu] ({c})'.format(s=spacing, c=cat_label))
         else:
-            print('{s}[submenu] ({c})'.format(s=spacing, c=cat_name))
+            print('{s}[submenu] ({c})'.format(s=spacing, c=cat_label))
         for app in menu_category.applist:
-            # closing parentheses need to be escaped, otherwise they are
-            # cropped out, along with everything that comes after them
-            name = app.name.decode().replace(')', r'\)')
+            name = fluxbox_label(app.name.decode())
             icon = app.icon
             command = app.command
             path = app.path
@@ -743,41 +794,48 @@ def fvwm():
         if xopts['seticon']:
             app_icon = icon_full_path(applications_icon)
             if app_icon:
-                print('+ "{a}%{i}% " Title'.format(a=apps_name, i=app_icon))
+                print('+ "{a}%{i}% " Title'.format(a=fvwm_label(apps_name),
+                                                   i=app_icon))
             else:
-                print('+ "{a}" Title'.format(a=apps_name))
+                print('+ "{a}" Title'.format(a=fvwm_label(apps_name)))
             for menu_category in menu_categories:
                 category = menu_category.category
                 cat_name = category.decode()
                 cat_icon = category_icon(category)
                 cat_icon = icon_full_path(cat_icon)
                 if cat_icon:
-                    print('+ "{c}%{i}%" Popup "{c}"'.format(c=cat_name,
-                                                            i=cat_icon))
+                    print('+ "{c}%{i}%" Popup "{m}"'.format(
+                        c=fvwm_label(cat_name), i=cat_icon,
+                        m=twm_escape(cat_name)))
                 else:
-                    print('+ "{c}" Popup "{c}"'.format(c=cat_name))
+                    print('+ "{c}" Popup "{m}"'.format(
+                        c=fvwm_label(cat_name), m=twm_escape(cat_name)))
         else:
             for menu_category in menu_categories:
                 category = menu_category.category
                 cat_name = category.decode()
-                print('+ "{c}" Popup "{c}"'.format(c=cat_name))
+                print('+ "{c}" Popup "{m}"'.format(c=fvwm_label(cat_name),
+                                                   m=twm_escape(cat_name)))
         print()
     for menu_category in menu_categories:
         category = menu_category.category
         cat_name = category.decode()
-        print('DestroyMenu "{}"'.format(cat_name))
-        print('AddToMenu "{c}"'.format(c=cat_name))
+        # the menu name, and the label of its title
+        menu_name = twm_escape(cat_name)
+        cat_label = fvwm_label(cat_name)
+        print('DestroyMenu "{}"'.format(menu_name))
+        print('AddToMenu "{}"'.format(menu_name))
         if xopts['seticon']:
             cat_icon = category_icon(category)
             cat_icon = icon_full_path(cat_icon)
             if cat_icon:
-                print('+ "{c}%{i}%" Title'.format(c=cat_name, i=cat_icon))
+                print('+ "{c}%{i}%" Title'.format(c=cat_label, i=cat_icon))
             else:
-                print('+ "{c}" Title'.format(c=cat_name))
+                print('+ "{c}" Title'.format(c=cat_label))
         else:
-            print('+ "{c}" Title'.format(c=cat_name))
+            print('+ "{c}" Title'.format(c=cat_label))
         for app in menu_category.applist:
-            name = app.name.decode()
+            name = fvwm_label(app.name.decode())
             icon = app.icon
             command = app.command
             path = app.path
@@ -793,20 +851,21 @@ def fvwm():
 
 
 def windowmaker():
-    print('"{}" MENU'.format(apps_name))
+    apps_label = twm_escape(apps_name)
+    print('"{}" MENU'.format(apps_label))
     for menu_category in menu():
         category = menu_category.category
-        cat_name = category.decode()
+        cat_name = twm_escape(category.decode())
         print(' "{}" MENU'.format(cat_name))
         for app in menu_category.applist:
-            name = app.name.decode()
+            name = twm_escape(app.name.decode())
             command = app.command
             if app.path is not None:
                 command = sh_cd_command(shell_quote(app.path), command)
             command = wmaker_escape(command)
             print('  "{n}" EXEC {c}'.format(n=name, c=command))
         print(' "{}" END'.format(cat_name))
-    print('"{}" END'.format(apps_name))
+    print('"{}" END'.format(apps_label))
 
 
 def icewm():
@@ -816,14 +875,15 @@ def icewm():
             app_icon = icon_full_path(applications_icon)
             if app_icon is None:
                 app_icon = "_none_"
-            print('menu "{a}" {i} {{'.format(a=apps_name, i=app_icon))
+            print('menu "{a}" {i} {{'.format(a=icewm_label(apps_name),
+                                            i=app_icon))
         else:
-            print('menu "{}" _none_ {{'.format(apps_name))
+            print('menu "{}" _none_ {{'.format(icewm_label(apps_name)))
     else:
         spacing = ''
     for menu_category in menu():
         category = menu_category.category
-        cat_name = category.decode()
+        cat_name = icewm_label(category.decode())
         # only look the icon up when icons are enabled; the lookup needs an
         # X session
         cat_icon = None
@@ -835,7 +895,7 @@ def icewm():
         else:
             print('{s}menu "{c}" _none_ {{'.format(s=spacing, c=cat_name))
         for app in menu_category.applist:
-            name = app.name.decode()
+            name = icewm_label(app.name.decode())
             icon = app.icon
             command = app.command
             if app.path is not None:
@@ -862,17 +922,17 @@ def pekwmmenu():
         if xopts['seticon']:
             app_icon = icon_full_path(applications_icon)
             if app_icon is None:
-                print('{s}Submenu = "{a}" {{'.format(s=dspacing, a=apps_name))
+                print('{s}Submenu = "{a}" {{'.format(s=dspacing, a=pekwm_label(apps_name)))
             else:
                 print('{s}Submenu = "{a}" {{ Icon = "{i}"'.format(
-                    s=dspacing, a=apps_name, i=app_icon))
+                    s=dspacing, a=pekwm_label(apps_name), i=app_icon))
         else:
-            print('{s}Submenu = "{a}" {{'.format(s=dspacing, a=apps_name))
+            print('{s}Submenu = "{a}" {{'.format(s=dspacing, a=pekwm_label(apps_name)))
     else:
         spacing = ''
     for menu_category in menu():
         category = menu_category.category
-        cat_name = category.decode()
+        cat_name = pekwm_label(category.decode())
         # only look the icon up when icons are enabled; the lookup needs an
         # X session
         cat_icon = None
@@ -887,7 +947,7 @@ def pekwmmenu():
             print('{d}{s}Submenu = "{c}" {{'.format(d=dspacing, s=spacing,
                                                     c=cat_name))
         for app in menu_category.applist:
-            name = app.name.decode()
+            name = pekwm_label(app.name.decode())
             icon = app.icon
             command = app.command
             path = app.path
@@ -968,9 +1028,9 @@ def compizboxmenu():
         if xopts['seticon']:
             app_icon = icon_strip(applications_icon)
             print('<menu icon="{i}" name="{a}">'.format(
-                i=xml_escape(app_icon), a=xml_escape(apps_name)))
+                i=xml_escape(app_icon), a=gtk_label(apps_name)))
         else:
-            print('<menu name="{}">'.format(xml_escape(apps_name)))
+            print('<menu name="{}">'.format(gtk_label(apps_name)))
     else:
         spacing = ''
     for menu_category in menu(ico_paths=False):
@@ -979,12 +1039,12 @@ def compizboxmenu():
         cat_icon = category_icon(category)
         if xopts['seticon'] and cat_icon is not None:
             print('{s}<menu icon="{i}" name="{c}">'.format(
-                s=spacing, i=xml_escape(cat_icon), c=xml_escape(cat_name)))
+                s=spacing, i=xml_escape(cat_icon), c=gtk_label(cat_name)))
         else:
             print('{s}<menu name="{c}">'.format(s=spacing,
-                                                c=xml_escape(cat_name)))
+                                                c=gtk_label(cat_name)))
         for app in menu_category.applist:
-            name = xml_escape(app.name.decode())
+            name = gtk_label(app.name.decode())
             icon = app.icon
             if icon is not None:
                 # compiz-boxmenu looks icons up by name, unless mode1="file"
@@ -1021,21 +1081,21 @@ def twm():
         print('menu "xdgmenu"')
         print("{")
         if xopts['twmtitles']:
-            print('    "{a}" f.title'.format(a=apps_name))
+            print('    "{a}" f.title'.format(a=twm_escape(apps_name)))
         for menu_category in menu_categories:
             category = menu_category.category
-            cat_name = category.decode()
+            cat_name = twm_escape(category.decode())
             print('    "{c}" f.menu "{c}"'.format(c=cat_name))
         print("}")
     for menu_category in menu_categories:
         category = menu_category.category
-        cat_name = category.decode()
+        cat_name = twm_escape(category.decode())
         print('menu "{}"'.format(cat_name))
         print("{")
         if xopts['twmtitles']:
             print('    "{c}" f.title'.format(c=cat_name))
         for app in menu_category.applist:
-            name = app.name.decode()
+            name = twm_escape(app.name.decode())
             command = app.command
             path = app.path
             if path is not None:
@@ -1047,10 +1107,10 @@ def twm():
 def amiwm():
     for menu_category in menu():
         category = menu_category.category
-        cat_name = category.decode()
+        cat_name = twm_escape(category.decode())
         print('ToolItem "{}" {{'.format(cat_name))
         for app in menu_category.applist:
-            name = app.name.decode()
+            name = twm_escape(app.name.decode())
             command = app.command
             if app.path is not None:
                 command = cd_command(app.path, command)
@@ -1065,8 +1125,8 @@ def openbox():
     spacing = '  '
     for menu_category in menu():
         category = menu_category.category
-        cat_name = xml_escape(category.decode())
-        cat_id = 'apps-{}-menu'.format(cat_name.lower())
+        cat_name = gtk_label(category.decode())
+        cat_id = 'apps-{}-menu'.format(xml_escape(category.decode().lower()))
         # only look the icon up when icons are enabled; the lookup needs an
         # X session
         cat_icon = None
@@ -1080,7 +1140,7 @@ def openbox():
             print('{s}<menu id="{d}" label="{c}">'
                   .format(s=spacing, d=cat_id, c=cat_name))
         for app in menu_category.applist:
-            name = xml_escape(app.name.decode())
+            name = gtk_label(app.name.decode())
             command = app.command
             if app.path is not None:
                 command = sh_cd_command(shell_quote(app.path), command)

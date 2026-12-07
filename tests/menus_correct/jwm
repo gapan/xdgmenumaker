@@ -8,6 +8,7 @@
     <Program label="Galculator">galculator</Program>
     <Program label="GTKMan Manual Page Viewer">gtkman salix</Program>
     <Program label="KeePassX">keepassx </Program>
+    <Program label="Label &quot;Test&quot; &amp; 50% *x* \\ (y) a_b_c">label-test</Program>
     <Program label="Leafpad">leafpad </Program>
     <Program label="Search for Files...">mate-search-tool</Program>
     <Program label="Shell Test">sh -c &quot;echo 'one two'; echo three&quot;</Program>

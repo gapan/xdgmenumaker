@@ -6,6 +6,7 @@ menu "Applications" _none_ {
     prog "Galculator" _none_ galculator
     prog "GTKMan Manual Page Viewer" _none_ gtkman salix
     prog "KeePassX" _none_ keepassx 
+    prog "Label \"Test\" & 50% *x* \\ (y) a__b_c" _none_ label-test
     prog "Leafpad" _none_ leafpad 
     prog "Search for Files..." _none_ mate-search-tool
     prog "Shell Test" _none_ sh -c "echo 'one two'; echo three"

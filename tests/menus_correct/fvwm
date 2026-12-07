@@ -20,6 +20,7 @@ AddToMenu "Accessories"
 + "Galculator" Exec galculator
 + "GTKMan Manual Page Viewer" Exec gtkman salix
 + "KeePassX" Exec keepassx 
++ "Label \"Test\" && 50%% **x** \\\\ (y) a_b_c" Exec label-test
 + "Leafpad" Exec leafpad 
 + "Search for Files..." Exec mate-search-tool
 + "Shell Test" Exec sh -c "echo 'one two'; echo three"
@@ -54,7 +55,7 @@ AddToMenu "Games"
 + "Path Test" Exec cd '/opt/Path Test'\''s Dir' ; path-test --run
 + "Subdir Test Sub" Exec subdir-test sub
 + "Subdir Test Top" Exec subdir-test top
-+ "Tom & Jerry's <Cartoon> Player" Exec sh -c "echo tom && echo jerry"
++ "Tom && Jerry's <Cartoon> Player" Exec sh -c "echo tom && echo jerry"
 
 DestroyMenu "Graphics"
 AddToMenu "Graphics"

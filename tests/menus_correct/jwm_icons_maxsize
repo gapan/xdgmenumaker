@@ -8,6 +8,7 @@
     <Program label="Galculator">galculator</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/gtkman.png" label="GTKMan Manual Page Viewer">gtkman salix</Program>
     <Program icon="../tests/icons/keepassx.xpm" label="KeePassX">keepassx </Program>
+    <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Label &quot;Test&quot; &amp; 50% *x* \\ (y) a_b_c">label-test</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/leafpad.png" label="Leafpad">leafpad </Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/system-search.png" label="Search for Files...">mate-search-tool</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Shell Test">sh -c &quot;echo 'one two'; echo three&quot;</Program>

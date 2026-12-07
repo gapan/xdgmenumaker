@@ -6,6 +6,7 @@
     [exec] (Galculator) {galculator} <../tests/icons/hicolor/48x48/apps/galculator.png>
     [exec] (GTKMan Manual Page Viewer) {gtkman salix} <../tests/icons/hicolor/16x16/apps/gtkman.png>
     [exec] (KeePassX) {keepassx } <../tests/icons/keepassx.xpm>
+    [exec] (Label "Test" & 50% *x* \\ (y\) a_b_c) {label-test} <../tests/icons/hicolor/16x16/apps/utilities-terminal.png>
     [exec] (Leafpad) {leafpad } <../tests/icons/hicolor/16x16/apps/leafpad.png>
     [exec] (Search for Files...) {mate-search-tool} <../tests/icons/hicolor/16x16/apps/system-search.png>
     [exec] (Shell Test) {sh -c "echo 'one two'; echo three"} <../tests/icons/hicolor/16x16/apps/utilities-terminal.png>

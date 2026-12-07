@@ -5,6 +5,7 @@ ToolItem "Accessories" {
   ToolItem "Galculator" "galculator" ""
   ToolItem "GTKMan Manual Page Viewer" "gtkman salix" ""
   ToolItem "KeePassX" "keepassx " ""
+  ToolItem "Label \"Test\" & 50% *x* \\\\ (y) a_b_c" "label-test" ""
   ToolItem "Leafpad" "leafpad " ""
   ToolItem "Search for Files..." "mate-search-tool" ""
   ToolItem "Shell Test" "sh -c \"echo 'one two'; echo three\"" ""

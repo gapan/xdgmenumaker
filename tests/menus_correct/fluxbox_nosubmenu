@@ -5,6 +5,7 @@
   [exec] (Galculator) {galculator}
   [exec] (GTKMan Manual Page Viewer) {gtkman salix}
   [exec] (KeePassX) {keepassx }
+  [exec] (Label "Test" & 50% *x* \\ (y\) a_b_c) {label-test}
   [exec] (Leafpad) {leafpad }
   [exec] (Search for Files...) {mate-search-tool}
   [exec] (Shell Test) {sh -c "echo 'one two'; echo three"}

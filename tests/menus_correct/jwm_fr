@@ -9,6 +9,7 @@
     <Program label="Gestionnaire d'archives Engrampa">engrampa </Program>
     <Program label="GTKMan - visionneuse de pages de manuel">gtkman salix</Program>
     <Program label="KeePassX">keepassx </Program>
+    <Program label="Label &quot;Test&quot; &amp; 50% *x* \\ (y) a_b_c">label-test</Program>
     <Program label="Leafpad">leafpad </Program>
     <Program label="Rechercher des fichiers...">mate-search-tool</Program>
     <Program label="Shell Test">sh -c &quot;echo 'one two'; echo three&quot;</Program>

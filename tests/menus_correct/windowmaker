@@ -6,6 +6,7 @@
   "Galculator" EXEC galculator
   "GTKMan Manual Page Viewer" EXEC gtkman salix
   "KeePassX" EXEC keepassx 
+  "Label \"Test\" & 50% *x* \\\\ (y) a_b_c" EXEC label-test
   "Leafpad" EXEC leafpad 
   "Search for Files..." EXEC mate-search-tool
   "Shell Test" EXEC sh -c \"echo \'one two\'; echo three\"

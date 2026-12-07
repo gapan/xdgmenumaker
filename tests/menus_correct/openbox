@@ -36,6 +36,11 @@
         <command>keepassx </command>
       </action>
     </item>
+    <item label="Label &quot;Test&quot; &amp; 50% *x* \\ (y) a__b__c">
+      <action name="Execute">
+        <command>label-test</command>
+      </action>
+    </item>
     <item label="Leafpad">
       <action name="Execute">
         <command>leafpad </command>
