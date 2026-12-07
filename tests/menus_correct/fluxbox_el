@@ -11,6 +11,7 @@
     [exec] (RStudio) {/usr/lib64/rstudio/bin/rstudio }
   [end] # (Ανάπτυξη)
   [submenu] (Βοηθήματα)
+    [exec] (Brace Test) {brace-test 'a\}b' '{c\}' "x\\y" end}
     [exec] (Field Codes Test) {fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end}
     [exec] (Galculator) {galculator}
     [exec] (KeePassX) {keepassx }

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <openbox_pipe_menu>
   <menu id="apps-accessoires-menu" label="Accessoires">
+    <item label="Brace Test">
+      <action name="Execute">
+        <command>brace-test 'a}b' '{c}' &quot;x\\y&quot; end</command>
+      </action>
+    </item>
     <item label="Caption Test's App">
       <action name="Execute">
         <command>caption-test -caption &quot;Caption Test's App&quot; --title &quot;Caption Test's App&quot; --end</command>

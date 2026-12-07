@@ -1,5 +1,6 @@
 [submenu] (Applications) <../tests/icons/hicolor/16x16/categories/applications-other.png>
   [submenu] (Accessories) <../tests/icons/hicolor/16x16/categories/applications-accessories.png>
+    [exec] (Brace Test) {brace-test 'a\}b' '{c\}' "x\\y" end} <../tests/icons/hicolor/16x16/apps/utilities-terminal.png>
     [exec] (Caption Test's App) {caption-test -caption "Caption Test's App" --title "Caption Test's App" --end} <../tests/icons/hicolor/16x16/apps/utilities-terminal.png>
     [exec] (Engrampa Archive Manager) {engrampa } <../tests/icons/hicolor/16x16/apps/engrampa.png>
     [exec] (Field Codes Test) {fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end} <../tests/icons/hicolor/16x16/apps/utilities-terminal.png>

@@ -1,5 +1,6 @@
 [submenu] (Applications)
   [submenu] (Accessories)
+    [exec] (Brace Test) {brace-test 'a\}b' '\{c\}' "x\\\\y" end}
     [exec] (Caption Test's App) {caption-test -caption "Caption Test's App" --title "Caption Test's App" --end}
     [exec] (Engrampa Archive Manager) {engrampa }
     [exec] (Field Codes Test) {fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end}
@@ -11,7 +12,7 @@
     [exec] (No Type Test) {no-type-test}
     [exec] (Search for Files...) {mate-search-tool}
     [exec] (Shell Test) {sh -c "echo 'one two'; echo three"}
-    [exec] (String Escape Test) {string-escape-test "a\\b" "c\"d" "e\$f" tab	x C:\\windows\\start.exe}
+    [exec] (String Escape Test) {string-escape-test "a\\\\b" "c\\"d" "e\\$f" tab	x C:\\\\windows\\\\start.exe}
     [exec] (Take Screenshot) {mate-screenshot --interactive}
     [exec] (TryExec Found Test) {tryexec-found-test}
     [exec] (Xournal) {xournal }
@@ -34,7 +35,7 @@
   [submenu] (Games)
     [exec] (KEGS) {xterm -e aoss xkegs}
     [exec] (Override Test User) {override-test user}
-    [exec] (Path Test) {cd '/opt/Path Test'\''s Dir' ; path-test --run}
+    [exec] (Path Test) {cd '/opt/Path Test'\\''s Dir' ; path-test --run}
     [exec] (Subdir Test Sub) {subdir-test sub}
     [exec] (Subdir Test Top) {subdir-test top}
     [exec] (Tom & Jerry's <Cartoon> Player) {sh -c "echo tom && echo jerry"}

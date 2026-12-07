@@ -13,6 +13,7 @@ menu "xdgmenu"
 }
 menu "Accessories"
 {
+    "Brace Test" f.exec "brace-test 'a}b' '{c}' \"x\\\\y\" end &"
     "Caption Test's App" f.exec "caption-test -caption \"Caption Test's App\" --title \"Caption Test's App\" --end &"
     "Engrampa Archive Manager" f.exec "engrampa  &"
     "Field Codes Test" f.exec "fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end &"

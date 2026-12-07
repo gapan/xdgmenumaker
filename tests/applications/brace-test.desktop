@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Brace Test
+Comment=Braces and backslashes in a command, which fluxbox and blackbox menus have to escape
+Exec=brace-test 'a}b' '{c}' "x\\\\y" end
+Icon=utilities-terminal
+Categories=Utility;

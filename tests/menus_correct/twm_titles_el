@@ -28,6 +28,7 @@ menu "Ανάπτυξη"
 menu "Βοηθήματα"
 {
     "Βοηθήματα" f.title
+    "Brace Test" f.exec "brace-test 'a}b' '{c}' \"x\\\\y\" end &"
     "Field Codes Test" f.exec "fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end &"
     "Galculator" f.exec "galculator &"
     "KeePassX" f.exec "keepassx  &"

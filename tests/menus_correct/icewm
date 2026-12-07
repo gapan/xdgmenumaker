@@ -1,5 +1,6 @@
 menu "Applications" _none_ {
   menu "Accessories" _none_ {
+    prog "Brace Test" _none_ brace-test 'a}b' '{c}' 'x\y' end
     prog "Caption Test's App" _none_ caption-test -caption 'Caption Test'\''s App' --title 'Caption Test'\''s App' --end
     prog "Engrampa Archive Manager" _none_ engrampa
     prog "Field Codes Test" _none_ fieldcodes-test --icon utilities-terminal --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d --end

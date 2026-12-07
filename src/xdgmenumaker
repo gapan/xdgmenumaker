@@ -571,6 +571,19 @@ def fluxbox_label(text):
     return text.replace(')', '\\)')
 
 
+def fluxbox_command(command):
+    """Escape a command in a fluxbox or blackbox menu.
+
+    The command is written between { and }, so a } in it must be escaped.
+    fluxbox reads \\} as } and keeps every other backslash. blackbox reads a
+    backslash followed by any character as that character, and drops a {
+    that is not escaped.
+    """
+    if xopts['desktop'] == 'blackbox':
+        return re.sub(r'([\\{}])', r'\\\1', command)
+    return command.replace('}', '\\}')
+
+
 def fvwm_label(text):
     """Escape a menu item label in an fvwm menu.
 
@@ -864,6 +877,7 @@ def fluxbox():
             path = app.path
             if path is not None:
                 command = cd_command(path, command)
+            command = fluxbox_command(command)
             if icon is None:
                 print('{s}  [exec] ({n}) {{{c}}}'.format(s=spacing, n=name,
                                                          c=command))
