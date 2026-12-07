@@ -42,6 +42,7 @@ fluxbox_icons       | en_US.UTF-8 | icons    | -f fluxbox -i
 fluxbox_icons48     | en_US.UTF-8 | icons    | -f fluxbox -i -s 48
 fluxbox_el          | el_GR.UTF-8 | -        | -f fluxbox
 fluxbox_nosubmenu   | en_US.UTF-8 | -        | -f fluxbox -n
+fluxbox_desktop     | en_US.UTF-8 | -        | -f fluxbox --desktop MATE:KDE
 fvwm                | en_US.UTF-8 | -        | -f fvwm
 icewm               | en_US.UTF-8 | -        | -f icewm
 icewm_icons         | en_US.UTF-8 | icons    | -f icewm -i

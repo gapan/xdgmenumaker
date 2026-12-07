@@ -30,7 +30,10 @@ xopts = {
     'pekwmdynamic': False,
     'twmtitles': False,
     'max_icon_size': False,
-    'icontheme': None
+    'icontheme': None,
+    # desktop environments to match OnlyShowIn and NotShowIn against, as
+    # well as the output format
+    'desktops': []
 }
 
 # the following line gets changed by the Makefile. If it is set to
@@ -196,7 +199,8 @@ def main(argv):
                                                      "no-svg",
                                                      "size=",
                                                      "format=",
-                                                     "icon-theme="])
+                                                     "icon-theme=",
+                                                     "desktop="])
     except getopt.GetoptError as e:
         usage(sys.stderr)
         print('ERROR: {}'.format(e), file=sys.stderr)
@@ -248,6 +252,9 @@ def main(argv):
             xopts['nosvg'] = True
         elif opt == "--icon-theme":
             xopts['icontheme'] = arg
+        elif opt == "--desktop":
+            # a list separated with :, like $XDG_CURRENT_DESKTOP
+            xopts['desktops'] += [d for d in arg.split(':') if d]
         elif opt in ("-f", "--format"):
             xopts['desktop'] = arg
     if not xopts['desktop']:
@@ -308,6 +315,10 @@ def usage(out):
     print('        --max-icon-size  restrict the icon sizes to the specified size', file=out)
     print('        --pekwm-dynamic  generate dynamic menus for pekwm', file=out)
     print('        --twm-titles     show menu titles in twm menus', file=out)
+    print('        --desktop        desktop environments (separated with :) to', file=out)
+    print('                         show the entries of that are only meant for', file=out)
+    print('                         them (OnlyShowIn) and hide those that are not', file=out)
+    print('                         (NotShowIn)', file=out)
     print('    -h, --help           show this help message', file=out)
     print('  You have to specify the output format using the -f switch.', file=out)
     print(file=out)
@@ -721,12 +732,16 @@ def get_entry_info(desktopfile, ico_paths=True):
     notshowin = de.getNotShowIn()
     hidden = de.getHidden()
     nodisplay = de.getNoDisplay()
-    # none of the freedesktop registered environments are supported by
-    # OnlyShowIn but it might be worth using some extra logic here.
-    # http://standards.freedesktop.org/menu-spec/latest/apb.html
-    if (onlyshowin != [] and not (xopts['desktop'].lower() in (name.lower() for name in onlyshowin))) \
-        or (xopts['desktop'].lower() in (name.lower() for name in notshowin)) \
-        or hidden or nodisplay:
+    # OnlyShowIn and NotShowIn name desktop environments, like MATE or LXDE.
+    # None of the WMs are registered names, but they are matched against the
+    # output format too, so OnlyShowIn=fluxbox works. The environments are
+    # only the ones that --desktop names, not $XDG_CURRENT_DESKTOP, so that
+    # the menu doesn't depend on where xdgmenumaker runs.
+    # https://specifications.freedesktop.org/menu-spec/latest/apb.html
+    desktops = {d.lower() for d in [xopts['desktop']] + xopts['desktops']}
+    if (onlyshowin and not desktops & {d.lower() for d in onlyshowin}) \
+            or desktops & {d.lower() for d in notshowin} \
+            or hidden or nodisplay:
         return None
 
     # Only applications can be launched from the menu: not links (Type=Link)

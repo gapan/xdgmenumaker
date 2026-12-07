@@ -92,6 +92,17 @@ generated menus for pekwm you have to use this option. Do not use it if
 you want to generate static menus for pekwm. Only works with //pekwm//
 of course.
 
+: **--desktop** //DESKTOP//[://DESKTOP//...]
+the desktop environments that the menu is for, separated with colons,
+like //LXDE// or //MATE:GNOME//. Desktop entries can be meant only for
+certain desktop environments (with //OnlyShowIn//) or for all but
+certain ones (with //NotShowIn//). These are matched against the output
+format given with **-f** and the desktop environments given with this
+option, so that for example //--desktop LXDE// shows the entries that
+are only meant for LXDE and hides those that are not meant for it. The
+current desktop environment ($XDG_CURRENT_DESKTOP) is not used, unless
+you give it with //--desktop "$XDG_CURRENT_DESKTOP"//.
+
 : **--twm-titles**
 display menu titles in TWM menus. Naturally, only has an effect when
 used with //twm//.

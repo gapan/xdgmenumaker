@@ -1,0 +1,132 @@
+[submenu] (Applications)
+  [submenu] (Accessories)
+    [exec] (Brace Test) {brace-test 'a\}b' '{c\}' "x\\y" end}
+    [exec] (Caption Test's App) {caption-test -caption "Caption Test's App" --title "Caption Test's App" --end}
+    [exec] (Dollar Test) {dollar-test '$1' '$[HOME]' '$$' "\$x" end}
+    [exec] (Engrampa Archive Manager) {engrampa }
+    [exec] (Field Codes Test) {fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end}
+    [exec] (Galculator) {galculator}
+    [exec] (GTKMan Manual Page Viewer) {gtkman salix}
+    [exec] (KeePassX) {keepassx }
+    [exec] (Label "Test" & 50% *x* $5 \ (y\) a_b_c) {label-test}
+    [exec] (Leafpad) {leafpad }
+    [exec] (Linked Dir Test) {linked-dir-test}
+    [exec] (No Type Test) {no-type-test}
+    [exec] (Search for Files...) {mate-search-tool}
+    [exec] (Shell Test) {sh -c "echo 'one two'; echo three"}
+    [exec] (String Escape Test) {string-escape-test "a\\b" "c\"d" "e\$f" tab	x C:\\windows\\start.exe}
+    [exec] (Take Screenshot) {mate-screenshot --interactive}
+    [exec] (TryExec Found Test) {tryexec-found-test}
+    [exec] (Xournal) {xournal }
+    [exec] (Zim Desktop Wiki) {zim}
+  [end] # (Accessories)
+  [submenu] (Development)
+    [exec] (CMake) {cmake-gui }
+    [exec] (Geany) {geany }
+    [exec] (Glade) {glade-3 }
+    [exec] (Meld) {meld }
+    [exec] (Poedit) {poedit }
+    [exec] (Qt4 Assistant) {assistant}
+    [exec] (Qt4 Designer) {designer}
+    [exec] (Qt4 Linguist) {linguist}
+    [exec] (RStudio) {/usr/lib64/rstudio/bin/rstudio }
+  [end] # (Development)
+  [submenu] (Education)
+    [exec] (R) {xterm -e R}
+  [end] # (Education)
+  [submenu] (Games)
+    [exec] (KEGS) {xterm -e aoss xkegs}
+    [exec] (Override Test User) {override-test user}
+    [exec] (Path Test) {cd '/opt/Path Test'\''s Dir' ; path-test --run}
+    [exec] (Subdir Test Sub) {subdir-test sub}
+    [exec] (Subdir Test Top) {subdir-test top}
+    [exec] (Tom & Jerry's <Cartoon> Player) {sh -c "echo tom && echo jerry"}
+  [end] # (Games)
+  [submenu] (Graphics)
+    [exec] (Dia Diagram Editor) {dia }
+    [exec] (E-book Viewer) {ebook-viewer }
+    [exec] (Gcolor2) {gcolor2}
+    [exec] (GNU Image Manipulation Program) {gimp-2.8 }
+    [exec] (Icon Quote Test) {icon-quote-test}
+    [exec] (LRF Viewer) {lrfviewer }
+    [exec] (Simple Scan) {simple-scan}
+    [exec] (Viewnior) {viewnior }
+  [end] # (Graphics)
+  [submenu] (Multimedia)
+    [exec] (Asunder CD Ripper) {asunder}
+    [exec] (Audacity) {audacity }
+    [exec] (Exaile) {exaile }
+    [exec] (Ex Falso) {exfalso}
+    [exec] (Gaupol) {gaupol }
+    [exec] (GNOME MPlayer) {gnome-mplayer }
+    [exec] (ISO Master) {isomaster}
+    [exec] (MATE Volume Control) {mate-volume-control}
+    [exec] (Quod Libet) {quodlibet}
+  [end] # (Multimedia)
+  [submenu] (Network)
+    [exec] (Claws Mail) {claws-mail }
+    [exec] (Firefox) {firefox }
+    [exec] (gFTP) {gftp }
+    [exec] (Icon Cwd Test) {icon-cwd-test}
+    [exec] (Icon File Test) {icon-file-test}
+    [exec] (Icon Missing File Test) {icon-missing-file-test}
+    [exec] (Icon Space Test) {icon-space-test}
+    [exec] (ownCloud desktop sync client) {/usr/bin/owncloud}
+    [exec] (Percent Test) {x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY}
+    [exec] (Pidgin Internet Messenger) {pidgin}
+    [exec] (Transmission) {transmission-gtk }
+  [end] # (Network)
+  [submenu] (Office)
+    [exec] (Atril Document Viewer) {atril }
+    [exec] (calibre) {calibre }
+    [exec] (Dictionary) {mate-dictionary}
+    [exec] (Flatpak Test) {/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@}
+    [exec] (HTMLDOC) {htmldoc }
+    [exec] (LibreOffice 4.4 Base) {libreoffice4.4 --base }
+    [exec] (LibreOffice 4.4 Calc) {libreoffice4.4 --calc }
+    [exec] (LibreOffice 4.4 Draw) {libreoffice4.4 --draw }
+    [exec] (LibreOffice 4.4 Impress) {libreoffice4.4 --impress }
+    [exec] (LibreOffice 4.4 Math) {libreoffice4.4 --math }
+    [exec] (LibreOffice 4.4 Writer) {libreoffice4.4 --writer }
+  [end] # (Office)
+  [submenu] (Settings)
+    [exec] (About Me) {mate-about-me}
+    [exec] (Appearance) {mate-appearance-properties }
+    [exec] (Assistive Technologies) {mate-at-properties}
+    [exec] (Bluetooth Manager) {blueman-manager}
+    [exec] (Control Center) {mate-control-center}
+    [exec] (File Management) {caja-file-management-properties}
+    [exec] (Keyboard) {mate-keyboard-properties}
+    [exec] (Keyboard Shortcuts) {mate-keybinding-properties}
+    [exec] (Monitors) {mate-display-properties}
+    [exec] (Mouse) {mate-mouse-properties}
+    [exec] (Network Proxy) {mate-network-properties}
+    [exec] (Pop-Up Notifications) {mate-notification-properties}
+    [exec] (Preferred Applications) {mate-default-applications-properties}
+    [exec] (Qt4 Config) {qtconfig}
+    [exec] (Screensaver) {xscreensaver-demo}
+    [exec] (Startup Applications) {mate-session-properties}
+    [exec] (Windows) {mate-window-properties}
+  [end] # (Settings)
+  [submenu] (System)
+    [exec] (ALSA sound card) {kdesu gtkalsasetup}
+    [exec] (Caja) {caja --no-desktop --browser }
+    [exec] (dconf Editor) {dconf-editor}
+    [exec] (Disk Usage Analyzer) {mate-disk-usage-analyzer}
+    [exec] (Dotnew) {kdesu dotnew-gtk}
+    [exec] (Grsync) {/usr/bin/grsync -i }
+    [exec] (Gslapt Package Manager) {kdesu /usr/sbin/gslapt}
+    [exec] (Hostnames) {kdesu gtkhostsetup}
+    [exec] (Htop) {xterm -e htop}
+    [exec] (Keyboard) {kdesu gtkkeyboardsetup}
+    [exec] (Log File Viewer) {mate-system-log}
+    [exec] (Manage Printing) {/usr/bin/xdg-open http://localhost:631/}
+    [exec] (MATE System Monitor) {mate-system-monitor}
+    [exec] (MATE Terminal) {mate-terminal}
+    [exec] (Sourcery SlackBuild Manager) {kdesu sourcery}
+    [exec] (System clock) {kdesu gtkclocksetup}
+    [exec] (System language) {kdesu gtklocalesetup}
+    [exec] (System services) {kdesu gtkservicesetup}
+    [exec] (Users and groups) {kdesu gtkusersetup}
+  [end] # (System)
+[end] # (Applications)
