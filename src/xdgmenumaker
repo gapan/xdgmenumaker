@@ -970,11 +970,12 @@ def compizboxmenu():
             icon = app.icon
             if icon is not None:
                 icon = xml_escape(icon)
-            command = app.command.replace("'", "'\\''")
+            command = app.command
             path = app.path
             if path is not None:
-                path = path.replace("'", "'\\''")
-                command = 'sh -c \'cd "{p}" ;{c}\''.format(p=path, c=command)
+                # compiz-boxmenu splits the command itself (with
+                # g_shell_parse_argv), without a shell
+                command = sh_cd_command(shell_quote(path), command)
             command = xml_escape(command)
             if xopts['seticon'] and icon is not None:
                 print(('{s}  <item type="launcher"><name>{n}</name>'

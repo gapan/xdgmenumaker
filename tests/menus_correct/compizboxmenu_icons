@@ -7,7 +7,7 @@
     <item type="launcher"><name>KeePassX</name><icon>keepassx</icon><command>keepassx </command></item>
     <item type="launcher"><name>Leafpad</name><icon>leafpad</icon><command>leafpad </command></item>
     <item type="launcher"><name>Search for Files...</name><icon>system-search</icon><command>mate-search-tool</command></item>
-    <item type="launcher"><name>Shell Test</name><icon>utilities-terminal</icon><command>sh -c &quot;echo '\''one two'\''; echo three&quot;</command></item>
+    <item type="launcher"><name>Shell Test</name><icon>utilities-terminal</icon><command>sh -c &quot;echo 'one two'; echo three&quot;</command></item>
     <item type="launcher"><name>Take Screenshot</name><icon>applets-screenshooter</icon><command>mate-screenshot --interactive</command></item>
     <item type="launcher"><name>TryExec Found Test</name><icon>utilities-terminal</icon><command>tryexec-found-test</command></item>
     <item type="launcher"><name>Xournal</name><icon>xournal</icon><command>xournal </command></item>
@@ -30,7 +30,7 @@
   <menu icon="applications-games" name="Games">
     <item type="launcher"><name>KEGS</name><icon>kegs</icon><command>xterm -e aoss xkegs</command></item>
     <item type="launcher"><name>Override Test User</name><icon>folder-open</icon><command>override-test user</command></item>
-    <item type="launcher"><name>Path Test</name><icon>folder-open</icon><command>sh -c 'cd &quot;/opt/Path Test'\''s Dir&quot; ;path-test --run'</command></item>
+    <item type="launcher"><name>Path Test</name><icon>folder-open</icon><command>sh -c 'cd &quot;$0&quot; || true &amp;&amp; exec &quot;$@&quot;' '/opt/Path Test'\''s Dir' path-test --run</command></item>
     <item type="launcher"><name>Subdir Test Sub</name><icon>folder-open</icon><command>subdir-test sub</command></item>
     <item type="launcher"><name>Subdir Test Top</name><icon>folder-open</icon><command>subdir-test top</command></item>
     <item type="launcher"><name>Tom &amp; Jerry's &lt;Cartoon&gt; Player</name><icon>xml-escape-test</icon><command>sh -c &quot;echo tom &amp;&amp; echo jerry&quot;</command></item>

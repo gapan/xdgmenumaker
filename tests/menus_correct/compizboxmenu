@@ -7,7 +7,7 @@
     <item type="launcher"><name>KeePassX</name><command>keepassx </command></item>
     <item type="launcher"><name>Leafpad</name><command>leafpad </command></item>
     <item type="launcher"><name>Search for Files...</name><command>mate-search-tool</command></item>
-    <item type="launcher"><name>Shell Test</name><command>sh -c &quot;echo '\''one two'\''; echo three&quot;</command></item>
+    <item type="launcher"><name>Shell Test</name><command>sh -c &quot;echo 'one two'; echo three&quot;</command></item>
     <item type="launcher"><name>Take Screenshot</name><command>mate-screenshot --interactive</command></item>
     <item type="launcher"><name>TryExec Found Test</name><command>tryexec-found-test</command></item>
     <item type="launcher"><name>Xournal</name><command>xournal </command></item>
@@ -30,7 +30,7 @@
   <menu name="Games">
     <item type="launcher"><name>KEGS</name><command>xterm -e aoss xkegs</command></item>
     <item type="launcher"><name>Override Test User</name><command>override-test user</command></item>
-    <item type="launcher"><name>Path Test</name><command>sh -c 'cd &quot;/opt/Path Test'\''s Dir&quot; ;path-test --run'</command></item>
+    <item type="launcher"><name>Path Test</name><command>sh -c 'cd &quot;$0&quot; || true &amp;&amp; exec &quot;$@&quot;' '/opt/Path Test'\''s Dir' path-test --run</command></item>
     <item type="launcher"><name>Subdir Test Sub</name><command>subdir-test sub</command></item>
     <item type="launcher"><name>Subdir Test Top</name><command>subdir-test top</command></item>
     <item type="launcher"><name>Tom &amp; Jerry's &lt;Cartoon&gt; Player</name><command>sh -c &quot;echo tom &amp;&amp; echo jerry&quot;</command></item>
