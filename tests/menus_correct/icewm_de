@@ -3,16 +3,16 @@ menu "Anwendungen" _none_ {
     prog "R" _none_ xterm -e R
   }
   menu "Büro" _none_ {
-    prog "Atril Dokumentenbetrachter" _none_ atril 
-    prog "calibre" _none_ calibre 
-    prog "Flatpak Test" _none_ /usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@
-    prog "HTMLDOC" _none_ htmldoc 
-    prog "LibreOffice 4.4 Base" _none_ libreoffice4.4 --base 
-    prog "LibreOffice 4.4 Calc" _none_ libreoffice4.4 --calc 
-    prog "LibreOffice 4.4 Draw" _none_ libreoffice4.4 --draw 
-    prog "LibreOffice 4.4 Impress" _none_ libreoffice4.4 --impress 
-    prog "LibreOffice 4.4 Math" _none_ libreoffice4.4 --math 
-    prog "LibreOffice 4.4 Writer" _none_ libreoffice4.4 --writer 
+    prog "Atril Dokumentenbetrachter" _none_ atril
+    prog "calibre" _none_ calibre
+    prog "Flatpak Test" _none_ /usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u @@
+    prog "HTMLDOC" _none_ htmldoc
+    prog "LibreOffice 4.4 Base" _none_ libreoffice4.4 --base
+    prog "LibreOffice 4.4 Calc" _none_ libreoffice4.4 --calc
+    prog "LibreOffice 4.4 Draw" _none_ libreoffice4.4 --draw
+    prog "LibreOffice 4.4 Impress" _none_ libreoffice4.4 --impress
+    prog "LibreOffice 4.4 Math" _none_ libreoffice4.4 --math
+    prog "LibreOffice 4.4 Writer" _none_ libreoffice4.4 --writer
     prog "Wörterbuch" _none_ mate-dictionary
   }
   menu "Einstellungen" _none_ {
@@ -22,45 +22,45 @@ menu "Anwendungen" _none_ {
     prog "Qt4 Config" _none_ qtconfig
   }
   menu "Entwicklung" _none_ {
-    prog "CMake" _none_ cmake-gui 
-    prog "Geany" _none_ geany 
-    prog "Glade" _none_ glade-3 
-    prog "Meld" _none_ meld 
-    prog "Poedit" _none_ poedit 
+    prog "CMake" _none_ cmake-gui
+    prog "Geany" _none_ geany
+    prog "Glade" _none_ glade-3
+    prog "Meld" _none_ meld
+    prog "Poedit" _none_ poedit
     prog "Qt4 Assistant" _none_ assistant
     prog "Qt4 Designer" _none_ designer
     prog "Qt4 Linguist" _none_ linguist
-    prog "RStudio" _none_ /usr/lib64/rstudio/bin/rstudio 
+    prog "RStudio" _none_ /usr/lib64/rstudio/bin/rstudio
   }
   menu "Grafik" _none_ {
-    prog "Dia Diagrammeditor" _none_ dia 
-    prog "E-book Viewer" _none_ ebook-viewer 
+    prog "Dia Diagrammeditor" _none_ dia
+    prog "E-book Viewer" _none_ ebook-viewer
     prog "Gcolor2" _none_ gcolor2
-    prog "GNU Image Manipulation Program" _none_ gimp-2.8 
-    prog "LRF Viewer" _none_ lrfviewer 
+    prog "GNU Image Manipulation Program" _none_ gimp-2.8
+    prog "LRF Viewer" _none_ lrfviewer
     prog "Simple Scan" _none_ simple-scan
-    prog "Viewnior" _none_ viewnior 
+    prog "Viewnior" _none_ viewnior
   }
   menu "Multimedia" _none_ {
     prog "Asunder" _none_ asunder
-    prog "Audacity" _none_ audacity 
-    prog "Exaile" _none_ exaile 
+    prog "Audacity" _none_ audacity
+    prog "Exaile" _none_ exaile
     prog "Ex Falso" _none_ exfalso
-    prog "Gaupol" _none_ gaupol 
-    prog "GNOME MPlayer" _none_ gnome-mplayer 
+    prog "Gaupol" _none_ gaupol
+    prog "GNOME MPlayer" _none_ gnome-mplayer
     prog "ISO Master" _none_ isomaster
     prog "Quod Libet" _none_ quodlibet
   }
   menu "Netzwerk" _none_ {
-    prog "Claws Mail" _none_ claws-mail 
-    prog "Firefox" _none_ firefox 
-    prog "gFTP" _none_ gftp 
+    prog "Claws Mail" _none_ claws-mail
+    prog "Firefox" _none_ firefox
+    prog "gFTP" _none_ gftp
     prog "Icon File Test" _none_ icon-file-test
     prog "Icon Missing File Test" _none_ icon-missing-file-test
     prog "ownCloud desktop sync client" _none_ /usr/bin/owncloud
     prog "Percent Test" _none_ x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY
     prog "Pidgin Internet-Sofortnachrichtendienst" _none_ pidgin
-    prog "Transmission" _none_ transmission-gtk 
+    prog "Transmission" _none_ transmission-gtk
   }
   menu "Spiele" _none_ {
     prog "KEGS" _none_ xterm -e aoss xkegs
@@ -68,7 +68,7 @@ menu "Anwendungen" _none_ {
     prog "Path Test" _none_ sh -c 'cd "$0" || true && exec "$@"' '/opt/Path Test'\''s Dir' path-test --run
     prog "Subdir Test Sub" _none_ subdir-test sub
     prog "Subdir Test Top" _none_ subdir-test top
-    prog "Tom & Jerry's <Cartoon> Player" _none_ sh -c "echo tom && echo jerry"
+    prog "Tom & Jerry's <Cartoon> Player" _none_ sh -c 'echo tom && echo jerry'
   }
   menu "System" _none_ {
     prog "ALSA Soundkarte" _none_ gksu gtkalsasetup
@@ -78,7 +78,7 @@ menu "Anwendungen" _none_ {
     prog "Druckerverwaltung" _none_ /usr/bin/xdg-open http://localhost:631/
     prog "Energiestatistiken" _none_ mate-power-statistics
     prog "Festplattenbelegung analysieren" _none_ mate-disk-usage-analyzer
-    prog "Grsync" _none_ /usr/bin/grsync -i 
+    prog "Grsync" _none_ /usr/bin/grsync -i
     prog "Gslapt-Paketverwaltung" _none_ gksu /usr/sbin/gslapt
     prog "Hostnamen" _none_ gksu gtkhostsetup
     prog "Htop" _none_ xterm -e htop
@@ -93,19 +93,19 @@ menu "Anwendungen" _none_ {
   menu "Zubehör" _none_ {
     prog "Bildschirmfoto aufnehmen" _none_ mate-screenshot --interactive
     prog "Caption $Test's App" _none_ caption-test -caption 'Caption $Test'\''s App' --title 'Caption $Test'\''s App' --end
-    prog "Engrampa-Archivverwaltung" _none_ engrampa 
-    prog "Field Codes Test" _none_ fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end
+    prog "Engrampa-Archivverwaltung" _none_ engrampa
+    prog "Field Codes Test" _none_ fieldcodes-test --icon utilities-terminal --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d --end
     prog "Galculator" _none_ galculator
     prog "GTKMan Handbuchseiten-Betrachter" _none_ gtkman salix
-    prog "KeePassX" _none_ keepassx 
+    prog "KeePassX" _none_ keepassx
     prog "Label \"Test\" & 50% *x* \ (y) a__b_c" _none_ label-test
-    prog "Leafpad" _none_ leafpad 
+    prog "Leafpad" _none_ leafpad
     prog "Nach Dateien suchen …" _none_ mate-search-tool
     prog "No Type Test" _none_ no-type-test
-    prog "Shell Test" _none_ sh -c "echo 'one two'; echo three"
-    prog "String Escape Test" _none_ string-escape-test "a\\b" "c\"d" "e\$f" tab	x C:\\windows\\start.exe
+    prog "Shell Test" _none_ sh -c 'echo '\''one two'\''; echo three'
+    prog "String Escape Test" _none_ string-escape-test 'a\b' 'c"d' 'e$f' tab x 'C:\windows\start.exe'
     prog "TryExec Found Test" _none_ tryexec-found-test
-    prog "Xournal" _none_ xournal 
+    prog "Xournal" _none_ xournal
     prog "Zim Desktop Wiki" _none_ zim
   }
 }

@@ -463,6 +463,66 @@ def sh_cd_command(quoted_path, command):
         p=quoted_path, c=command)
 
 
+def sh_split(command):
+    """Split a command into arguments as /bin/sh does, or return None.
+
+    Handles single quotes, double quotes (where \\ escapes only \\, ", $ and
+    `) and backslashes outside quotes; nothing is expanded. Returns None if a
+    quote is not closed.
+    """
+    args = []
+    arg = None
+    i = 0
+    while i < len(command):
+        c = command[i]
+        if c in ' \t\n':
+            if arg is not None:
+                args.append(arg)
+                arg = None
+        elif c == "'":
+            end = command.find("'", i + 1)
+            if end == -1:
+                return None
+            arg = (arg or '') + command[i + 1:end]
+            i = end
+        elif c == '"':
+            arg = arg or ''
+            i += 1
+            while i < len(command) and command[i] != '"':
+                if command[i] == '\\' and command[i + 1:i + 2] in \
+                        ('\\', '"', '$', '`'):
+                    i += 1
+                arg += command[i]
+                i += 1
+            if i == len(command):
+                return None
+        elif c == '\\' and i + 1 < len(command):
+            i += 1
+            arg = (arg or '') + command[i]
+        else:
+            arg = (arg or '') + c
+        i += 1
+    if arg is not None:
+        args.append(arg)
+    return args
+
+
+def icewm_command(command):
+    """Quote a command for a prog line in an IceWM menu.
+
+    IceWM splits commands into arguments itself, without a shell. Its single
+    quotes work as in sh, but in double quotes only \\" is an escape, so "a\\\\b"
+    and "\\$x" keep their backslashes. Split the command as sh would and quote
+    each argument with single quotes where needed. A command that sh could not
+    split (an unmatched quote) is left as it is.
+    """
+    args = sh_split(command)
+    if args is None:
+        return command
+    return ' '.join(arg if re.fullmatch(r'[\w@%+=:,./-]+', arg)
+                    else shell_quote(arg) for arg in args)
+
+
 def pekwm_escape(command):
     """Escape a command for an Exec action in a pekwm menu.
 
@@ -931,6 +991,7 @@ def icewm():
             command = app.command
             if app.path is not None:
                 command = sh_cd_command(shell_quote(app.path), command)
+            command = icewm_command(command)
             if xopts['seticon'] and icon is not None:
                 print('{s}  prog "{n}" {i} {c}'.format(s=spacing, n=name,
                                                        i=icon, c=command))
