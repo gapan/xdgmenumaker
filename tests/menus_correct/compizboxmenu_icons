@@ -6,10 +6,11 @@
     <item type="launcher"><name>Galculator</name><icon>galculator</icon><command>galculator</command></item>
     <item type="launcher"><name>GTKMan Manual Page Viewer</name><icon>gtkman</icon><command>gtkman salix</command></item>
     <item type="launcher"><name>KeePassX</name><icon>keepassx</icon><command>keepassx </command></item>
-    <item type="launcher"><name>Label &quot;Test&quot; &amp; 50% *x* \\ (y) a__b__c</name><icon>utilities-terminal</icon><command>label-test</command></item>
+    <item type="launcher"><name>Label &quot;Test&quot; &amp; 50% *x* \ (y) a__b__c</name><icon>utilities-terminal</icon><command>label-test</command></item>
     <item type="launcher"><name>Leafpad</name><icon>leafpad</icon><command>leafpad </command></item>
     <item type="launcher"><name>Search for Files...</name><icon>system-search</icon><command>mate-search-tool</command></item>
     <item type="launcher"><name>Shell Test</name><icon>utilities-terminal</icon><command>sh -c &quot;echo 'one two'; echo three&quot;</command></item>
+    <item type="launcher"><name>String Escape Test</name><icon>utilities-terminal</icon><command>string-escape-test &quot;a\\b&quot; &quot;c\&quot;d&quot; &quot;e\$f&quot; tab	x C:\\windows\\start.exe</command></item>
     <item type="launcher"><name>Take Screenshot</name><icon>applets-screenshooter</icon><command>mate-screenshot --interactive</command></item>
     <item type="launcher"><name>TryExec Found Test</name><icon>utilities-terminal</icon><command>tryexec-found-test</command></item>
     <item type="launcher"><name>Xournal</name><icon>xournal</icon><command>xournal </command></item>

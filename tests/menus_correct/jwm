@@ -8,10 +8,11 @@
     <Program label="Galculator">galculator</Program>
     <Program label="GTKMan Manual Page Viewer">gtkman salix</Program>
     <Program label="KeePassX">keepassx </Program>
-    <Program label="Label &quot;Test&quot; &amp; 50% *x* \\ (y) a_b_c">label-test</Program>
+    <Program label="Label &quot;Test&quot; &amp; 50% *x* \ (y) a_b_c">label-test</Program>
     <Program label="Leafpad">leafpad </Program>
     <Program label="Search for Files...">mate-search-tool</Program>
     <Program label="Shell Test">sh -c &quot;echo 'one two'; echo three&quot;</Program>
+    <Program label="String Escape Test">string-escape-test &quot;a\\b&quot; &quot;c\&quot;d&quot; &quot;e\$f&quot; tab	x C:\\windows\\start.exe</Program>
     <Program label="Take Screenshot">mate-screenshot --interactive</Program>
     <Program label="TryExec Found Test">tryexec-found-test</Program>
     <Program label="Xournal">xournal </Program>

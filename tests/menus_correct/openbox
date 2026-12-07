@@ -36,7 +36,7 @@
         <command>keepassx </command>
       </action>
     </item>
-    <item label="Label &quot;Test&quot; &amp; 50% *x* \\ (y) a__b__c">
+    <item label="Label &quot;Test&quot; &amp; 50% *x* \ (y) a__b__c">
       <action name="Execute">
         <command>label-test</command>
       </action>
@@ -54,6 +54,11 @@
     <item label="Shell Test">
       <action name="Execute">
         <command>sh -c &quot;echo 'one two'; echo three&quot;</command>
+      </action>
+    </item>
+    <item label="String Escape Test">
+      <action name="Execute">
+        <command>string-escape-test &quot;a\\b&quot; &quot;c\&quot;d&quot; &quot;e\$f&quot; tab	x C:\\windows\\start.exe</command>
       </action>
     </item>
     <item label="TryExec Found Test">

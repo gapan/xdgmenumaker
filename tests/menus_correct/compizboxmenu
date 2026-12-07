@@ -6,10 +6,11 @@
     <item type="launcher"><name>Galculator</name><command>galculator</command></item>
     <item type="launcher"><name>GTKMan Manual Page Viewer</name><command>gtkman salix</command></item>
     <item type="launcher"><name>KeePassX</name><command>keepassx </command></item>
-    <item type="launcher"><name>Label &quot;Test&quot; &amp; 50% *x* \\ (y) a__b__c</name><command>label-test</command></item>
+    <item type="launcher"><name>Label &quot;Test&quot; &amp; 50% *x* \ (y) a__b__c</name><command>label-test</command></item>
     <item type="launcher"><name>Leafpad</name><command>leafpad </command></item>
     <item type="launcher"><name>Search for Files...</name><command>mate-search-tool</command></item>
     <item type="launcher"><name>Shell Test</name><command>sh -c &quot;echo 'one two'; echo three&quot;</command></item>
+    <item type="launcher"><name>String Escape Test</name><command>string-escape-test &quot;a\\b&quot; &quot;c\&quot;d&quot; &quot;e\$f&quot; tab	x C:\\windows\\start.exe</command></item>
     <item type="launcher"><name>Take Screenshot</name><command>mate-screenshot --interactive</command></item>
     <item type="launcher"><name>TryExec Found Test</name><command>tryexec-found-test</command></item>
     <item type="launcher"><name>Xournal</name><command>xournal </command></item>

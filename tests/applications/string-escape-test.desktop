@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=String\sEscape\nTest
+Comment=Escapes in string values (\s \n \t \r \\) are decoded before the Exec quoting rules apply
+Exec=string-escape-test "a\\\\b" "c\\"d" "e\\$f" tab\tx C:\\\\windows\\\\start.exe
+Icon=utilities-terminal
+Categories=Utility;

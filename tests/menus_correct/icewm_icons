@@ -6,10 +6,11 @@ menu "Applications" ../tests/icons/hicolor/16x16/categories/applications-other.p
     prog "Galculator" ../tests/icons/hicolor/48x48/apps/galculator.png galculator
     prog "GTKMan Manual Page Viewer" ../tests/icons/hicolor/16x16/apps/gtkman.png gtkman salix
     prog "KeePassX" ../tests/icons/keepassx.xpm keepassx 
-    prog "Label \"Test\" & 50% *x* \\ (y) a__b_c" ../tests/icons/hicolor/16x16/apps/utilities-terminal.png label-test
+    prog "Label \"Test\" & 50% *x* \ (y) a__b_c" ../tests/icons/hicolor/16x16/apps/utilities-terminal.png label-test
     prog "Leafpad" ../tests/icons/hicolor/16x16/apps/leafpad.png leafpad 
     prog "Search for Files..." ../tests/icons/hicolor/16x16/apps/system-search.png mate-search-tool
     prog "Shell Test" ../tests/icons/hicolor/16x16/apps/utilities-terminal.png sh -c "echo 'one two'; echo three"
+    prog "String Escape Test" ../tests/icons/hicolor/16x16/apps/utilities-terminal.png string-escape-test "a\\b" "c\"d" "e\$f" tab	x C:\\windows\\start.exe
     prog "Take Screenshot" ../tests/icons/hicolor/16x16/apps/applets-screenshooter.png mate-screenshot --interactive
     prog "TryExec Found Test" ../tests/icons/hicolor/16x16/apps/utilities-terminal.png tryexec-found-test
     prog "Xournal" _none_ xournal 

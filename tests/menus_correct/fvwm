@@ -20,10 +20,11 @@ AddToMenu "Accessories"
 + "Galculator" Exec galculator
 + "GTKMan Manual Page Viewer" Exec gtkman salix
 + "KeePassX" Exec keepassx 
-+ "Label \"Test\" && 50%% **x** \\\\ (y) a_b_c" Exec label-test
++ "Label \"Test\" && 50%% **x** \\ (y) a_b_c" Exec label-test
 + "Leafpad" Exec leafpad 
 + "Search for Files..." Exec mate-search-tool
 + "Shell Test" Exec sh -c "echo 'one two'; echo three"
++ "String Escape Test" Exec string-escape-test "a\\b" "c\"d" "e\$f" tab	x C:\\windows\\start.exe
 + "Take Screenshot" Exec mate-screenshot --interactive
 + "TryExec Found Test" Exec tryexec-found-test
 + "Xournal" Exec xournal 

@@ -88,53 +88,73 @@ class MenuCategory:
         self.applist = applist
 
 
+# A backslash escape in a string value of a desktop entry, as the Desktop Entry
+# Specification defines them. pyxdg returns values without decoding them.
+STRING_ESCAPE = re.compile(r'\\([sntr\\])')
+STRING_ESCAPES = {'s': ' ', 'n': '\n', 't': '\t', 'r': '\r', '\\': '\\'}
+
+
+def unescape(value):
+    """Decode the escapes \\s, \\n, \\t, \\r and \\\\ in a string value.
+
+    Any other backslash is kept, so the quoting rules of an Exec key still
+    apply to the result.
+    """
+    return STRING_ESCAPE.sub(lambda m: STRING_ESCAPES[m.group(1)], value)
+
+
+def one_line(text):
+    """Replace line breaks with spaces, since menu files are line based."""
+    return text.replace('\r\n', ' ').replace('\n', ' ').replace('\r', ' ')
+
+
 de = dentry.DesktopEntry(filename=desktop_dir +
                          'xdgmenumaker-applications.directory')
-applications = de.getName().encode('utf-8')
+applications = unescape(de.getName()).encode('utf-8')
 apps_name = applications.decode()
-applications_icon = de.getIcon()
+applications_icon = unescape(de.getIcon())
 de = dentry.DesktopEntry(filename=desktop_dir +
                          'xdgmenumaker-accessories.directory')
-accessories = de.getName().encode('utf-8')
-accessories_icon = de.getIcon()
+accessories = unescape(de.getName()).encode('utf-8')
+accessories_icon = unescape(de.getIcon())
 de = dentry.DesktopEntry(filename=desktop_dir +
                          'xdgmenumaker-development.directory')
-development = de.getName().encode('utf-8')
-development_icon = de.getIcon()
+development = unescape(de.getName()).encode('utf-8')
+development_icon = unescape(de.getIcon())
 de = dentry.DesktopEntry(filename=desktop_dir +
                          'xdgmenumaker-education.directory')
-education = de.getName().encode('utf-8')
-education_icon = de.getIcon()
+education = unescape(de.getName()).encode('utf-8')
+education_icon = unescape(de.getIcon())
 de = dentry.DesktopEntry(filename=desktop_dir + 'xdgmenumaker-games.directory')
-games = de.getName().encode('utf-8')
-games_icon = de.getIcon()
+games = unescape(de.getName()).encode('utf-8')
+games_icon = unescape(de.getIcon())
 de = dentry.DesktopEntry(filename=desktop_dir +
                          'xdgmenumaker-graphics.directory')
-graphics = de.getName().encode('utf-8')
-graphics_icon = de.getIcon()
+graphics = unescape(de.getName()).encode('utf-8')
+graphics_icon = unescape(de.getIcon())
 de = dentry.DesktopEntry(filename=desktop_dir +
                          'xdgmenumaker-multimedia.directory')
-multimedia = de.getName().encode('utf-8')
-multimedia_icon = de.getIcon()
+multimedia = unescape(de.getName()).encode('utf-8')
+multimedia_icon = unescape(de.getIcon())
 de = dentry.DesktopEntry(filename=desktop_dir +
                          'xdgmenumaker-network.directory')
-network = de.getName().encode('utf-8')
-network_icon = de.getIcon()
+network = unescape(de.getName()).encode('utf-8')
+network_icon = unescape(de.getIcon())
 de = dentry.DesktopEntry(filename=desktop_dir +
                          'xdgmenumaker-office.directory')
-office = de.getName().encode('utf-8')
-office_icon = de.getIcon()
+office = unescape(de.getName()).encode('utf-8')
+office_icon = unescape(de.getIcon())
 de = dentry.DesktopEntry(filename=desktop_dir +
                          'xdgmenumaker-settings.directory')
-settings = de.getName().encode('utf-8')
-settings_icon = de.getIcon()
+settings = unescape(de.getName()).encode('utf-8')
+settings_icon = unescape(de.getIcon())
 de = dentry.DesktopEntry(filename=desktop_dir +
                          'xdgmenumaker-system.directory')
-system = de.getName().encode('utf-8')
-system_icon = de.getIcon()
+system = unescape(de.getName()).encode('utf-8')
+system_icon = unescape(de.getIcon())
 de = dentry.DesktopEntry(filename=desktop_dir + 'xdgmenumaker-other.directory')
-other = de.getName().encode('utf-8')
-other_icon = de.getIcon()
+other = unescape(de.getName()).encode('utf-8')
+other_icon = unescape(de.getIcon())
 # Find out which terminal emulator to use for apps that need to be
 # launched in a terminal.
 # First check if the XDGMENUMAKERTERM environment variable is set and use it if
@@ -576,14 +596,15 @@ def get_entry_info(desktopfile, ico_paths=True):
     # looked up in the $PATH environment variable. If the file is not present
     # or if it is not executable, the entry may be ignored (not be used in
     # menus, for example)."
-    tryexec = de.getTryExec()
+    tryexec = unescape(de.getTryExec())
     if tryexec and shutil.which(tryexec) is None:
         return None
 
-    name = de.getName().encode('utf-8')
+    name = one_line(unescape(de.getName()))
+    icon_key = unescape(de.getIcon())
 
     if xopts['seticon']:
-        icon = de.getIcon()
+        icon = icon_key
         if ico_paths:
             icon = icon_full_path(icon)
         elif not icon_is_file(icon):
@@ -591,23 +612,22 @@ def get_entry_info(desktopfile, ico_paths=True):
     else:
         icon = None
 
-    command = de.getExec()
+    command = one_line(unescape(de.getExec()))
     # %i is the Icon key as it is written, not the icon used in the menu
-    command = remove_command_keys(command, desktopfile, de.getIcon(),
-                                  de.getName())
+    command = remove_command_keys(command, desktopfile, icon_key, name)
 
     terminal = de.getTerminal()
     if terminal:
         command = '{term} -e {cmd}'.format(term=terminal_app, cmd=command)
 
-    path = de.getPath()
+    path = unescape(de.getPath())
     if not path:
         path = None
 
     categories = de.getCategories()
     category = clean_up_categories(categories)
 
-    app = App(name, icon, command, path)
+    app = App(name.encode('utf-8'), icon, command, path)
     mentry = MenuEntry(category, app)
     return mentry
 

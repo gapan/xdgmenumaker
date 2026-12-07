@@ -14,9 +14,10 @@
     [exec] (Field Codes Test) {fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end}
     [exec] (Galculator) {galculator}
     [exec] (KeePassX) {keepassx }
-    [exec] (Label "Test" & 50% *x* \\ (y\) a_b_c) {label-test}
+    [exec] (Label "Test" & 50% *x* \ (y\) a_b_c) {label-test}
     [exec] (Leafpad) {leafpad }
     [exec] (Shell Test) {sh -c "echo 'one two'; echo three"}
+    [exec] (String Escape Test) {string-escape-test "a\\b" "c\"d" "e\$f" tab	x C:\\windows\\start.exe}
     [exec] (TryExec Found Test) {tryexec-found-test}
     [exec] (Xournal) {xournal }
     [exec] (Zim Desktop Wiki) {zim}
