@@ -28,7 +28,10 @@ ToolItem "Education" {
 }
 ToolItem "Games" {
   ToolItem "KEGS" "xterm -e aoss xkegs" ""
+  ToolItem "Override Test User" "override-test user" ""
   ToolItem "Path Test" "cd '/opt/Path Test'\\''s Dir' ; path-test --run" ""
+  ToolItem "Subdir Test Sub" "subdir-test sub" ""
+  ToolItem "Subdir Test Top" "subdir-test top" ""
   ToolItem "Tom & Jerry's <Cartoon> Player" "sh -c \"echo tom && echo jerry\"" ""
 }
 ToolItem "Graphics" {

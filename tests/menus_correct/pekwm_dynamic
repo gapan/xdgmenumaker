@@ -30,7 +30,10 @@ Dynamic {
     }
     Submenu = "Games" {
       Entry = "KEGS" { Actions = "Exec xterm -e aoss xkegs" }
+      Entry = "Override Test User" { Actions = "Exec override-test user" }
       Entry = "Path Test" { Actions = "Exec sh -c 'cd \"$0\" || true && exec \"$@\"' \"/opt/Path Test's Dir\" path-test --run" }
+      Entry = "Subdir Test Sub" { Actions = "Exec subdir-test sub" }
+      Entry = "Subdir Test Top" { Actions = "Exec subdir-test top" }
       Entry = "Tom & Jerry's <Cartoon> Player" { Actions = "Exec sh -c \"echo tom && echo jerry\"" }
     }
     Submenu = "Graphics" {

@@ -29,7 +29,10 @@ Submenu = "Applications" { Icon = "../tests/icons/hicolor/16x16/categories/appli
   }
   Submenu = "Games" { Icon = "../tests/icons/hicolor/16x16/categories/applications-games.png"
     Entry = "KEGS" { Actions = "Exec xterm -e aoss xkegs" }
+    Entry = "Override Test User" { Icon = "../tests/icons/hicolor/16x16/apps/folder-open.png"; Actions = "Exec override-test user" }
     Entry = "Path Test" { Icon = "../tests/icons/hicolor/16x16/apps/folder-open.png"; Actions = "Exec sh -c 'cd \"$0\" || true && exec \"$@\"' \"/opt/Path Test's Dir\" path-test --run" }
+    Entry = "Subdir Test Sub" { Icon = "../tests/icons/hicolor/16x16/apps/folder-open.png"; Actions = "Exec subdir-test sub" }
+    Entry = "Subdir Test Top" { Icon = "../tests/icons/hicolor/16x16/apps/folder-open.png"; Actions = "Exec subdir-test top" }
     Entry = "Tom & Jerry's <Cartoon> Player" { Icon = "../tests/icons/hicolor/16x16/apps/xml-escape-test.png"; Actions = "Exec sh -c \"echo tom && echo jerry\"" }
   }
   Submenu = "Graphics" { Icon = "../tests/icons/hicolor/16x16/categories/applications-graphics.png"

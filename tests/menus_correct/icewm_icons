@@ -29,7 +29,10 @@ menu "Applications" ../tests/icons/hicolor/16x16/categories/applications-other.p
   }
   menu "Games" ../tests/icons/hicolor/16x16/categories/applications-games.png {
     prog "KEGS" _none_ xterm -e aoss xkegs
+    prog "Override Test User" ../tests/icons/hicolor/16x16/apps/folder-open.png override-test user
     prog "Path Test" ../tests/icons/hicolor/16x16/apps/folder-open.png sh -c 'cd "$0" || true && exec "$@"' '/opt/Path Test'\''s Dir' path-test --run
+    prog "Subdir Test Sub" ../tests/icons/hicolor/16x16/apps/folder-open.png subdir-test sub
+    prog "Subdir Test Top" ../tests/icons/hicolor/16x16/apps/folder-open.png subdir-test top
     prog "Tom & Jerry's <Cartoon> Player" ../tests/icons/hicolor/16x16/apps/xml-escape-test.png sh -c "echo tom && echo jerry"
   }
   menu "Graphics" ../tests/icons/hicolor/16x16/categories/applications-graphics.png {

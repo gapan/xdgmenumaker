@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Subdir Test Top
+Comment=Shares its file name with sub/subdir-test.desktop, but has a different desktop file ID, so both are shown
+Exec=subdir-test top
+Icon=folder-open
+Categories=Game;

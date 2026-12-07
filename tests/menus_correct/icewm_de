@@ -62,7 +62,10 @@ menu "Anwendungen" _none_ {
   }
   menu "Spiele" _none_ {
     prog "KEGS" _none_ xterm -e aoss xkegs
+    prog "Override Test User" _none_ override-test user
     prog "Path Test" _none_ sh -c 'cd "$0" || true && exec "$@"' '/opt/Path Test'\''s Dir' path-test --run
+    prog "Subdir Test Sub" _none_ subdir-test sub
+    prog "Subdir Test Top" _none_ subdir-test top
     prog "Tom & Jerry's <Cartoon> Player" _none_ sh -c "echo tom && echo jerry"
   }
   menu "System" _none_ {

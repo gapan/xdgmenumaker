@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Override Test User
+Comment=Overrides system/applications/override/override-test.desktop, which has the same desktop file ID
+Exec=override-test user
+Icon=folder-open
+Categories=Game;

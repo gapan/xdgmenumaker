@@ -29,7 +29,10 @@
   </menu>
   <menu icon="applications-games" name="Games">
     <item type="launcher"><name>KEGS</name><icon>kegs</icon><command>xterm -e aoss xkegs</command></item>
+    <item type="launcher"><name>Override Test User</name><icon>folder-open</icon><command>override-test user</command></item>
     <item type="launcher"><name>Path Test</name><icon>folder-open</icon><command>sh -c 'cd &quot;/opt/Path Test'\''s Dir&quot; ;path-test --run'</command></item>
+    <item type="launcher"><name>Subdir Test Sub</name><icon>folder-open</icon><command>subdir-test sub</command></item>
+    <item type="launcher"><name>Subdir Test Top</name><icon>folder-open</icon><command>subdir-test top</command></item>
     <item type="launcher"><name>Tom &amp; Jerry's &lt;Cartoon&gt; Player</name><icon>xml-escape-test</icon><command>sh -c &quot;echo tom &amp;&amp; echo jerry&quot;</command></item>
   </menu>
   <menu icon="applications-graphics" name="Graphics">

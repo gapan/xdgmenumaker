@@ -49,7 +49,10 @@ DestroyMenu "Games"
 AddToMenu "Games"
 + "Games" Title
 + "KEGS" Exec xterm -e aoss xkegs
++ "Override Test User" Exec override-test user
 + "Path Test" Exec cd '/opt/Path Test'\''s Dir' ; path-test --run
++ "Subdir Test Sub" Exec subdir-test sub
++ "Subdir Test Top" Exec subdir-test top
 + "Tom & Jerry's <Cartoon> Player" Exec sh -c "echo tom && echo jerry"
 
 DestroyMenu "Graphics"

@@ -253,9 +253,24 @@
         <command>xterm -e aoss xkegs</command>
       </action>
     </item>
+    <item label="Override Test User">
+      <action name="Execute">
+        <command>override-test user</command>
+      </action>
+    </item>
     <item label="Path Test">
       <action name="Execute">
         <command>sh -c 'cd &quot;$0&quot; || true &amp;&amp; exec &quot;$@&quot;' '/opt/Path Test'\''s Dir' path-test --run</command>
+      </action>
+    </item>
+    <item label="Subdir Test Sub">
+      <action name="Execute">
+        <command>subdir-test sub</command>
+      </action>
+    </item>
+    <item label="Subdir Test Top">
+      <action name="Execute">
+        <command>subdir-test top</command>
       </action>
     </item>
     <item label="Tom &amp; Jerry's &lt;Cartoon&gt; Player">

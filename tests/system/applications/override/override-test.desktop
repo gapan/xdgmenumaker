@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Override Test System
+Comment=Overridden by applications/override-override-test.desktop, so never shown
+Exec=override-test system
+Icon=folder-open
+Categories=Game;

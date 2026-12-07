@@ -29,7 +29,10 @@
  "Education" END
  "Games" MENU
   "KEGS" EXEC xterm -e aoss xkegs
+  "Override Test User" EXEC override-test user
   "Path Test" EXEC sh -c \'cd \"$0\" || true && exec \"$@\"\' \'/opt/Path Test\'\\\\\'\'s Dir\' path-test --run
+  "Subdir Test Sub" EXEC subdir-test sub
+  "Subdir Test Top" EXEC subdir-test top
   "Tom & Jerry's <Cartoon> Player" EXEC sh -c \"echo tom && echo jerry\"
  "Games" END
  "Graphics" MENU

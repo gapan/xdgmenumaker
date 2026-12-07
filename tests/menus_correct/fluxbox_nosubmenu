@@ -28,7 +28,10 @@
 [end] # (Education)
 [submenu] (Games)
   [exec] (KEGS) {xterm -e aoss xkegs}
+  [exec] (Override Test User) {override-test user}
   [exec] (Path Test) {cd '/opt/Path Test'\''s Dir' ; path-test --run}
+  [exec] (Subdir Test Sub) {subdir-test sub}
+  [exec] (Subdir Test Top) {subdir-test top}
   [exec] (Tom & Jerry's <Cartoon> Player) {sh -c "echo tom && echo jerry"}
 [end] # (Games)
 [submenu] (Graphics)

@@ -29,7 +29,10 @@
   [end] # (Education)
   [submenu] (Games) <../tests/icons/hicolor/48x48/categories/applications-games.png>
     [exec] (KEGS) {xterm -e aoss xkegs}
+    [exec] (Override Test User) {override-test user} <../tests/icons/hicolor/48x48/apps/folder-open.png>
     [exec] (Path Test) {cd '/opt/Path Test'\''s Dir' ; path-test --run} <../tests/icons/hicolor/48x48/apps/folder-open.png>
+    [exec] (Subdir Test Sub) {subdir-test sub} <../tests/icons/hicolor/48x48/apps/folder-open.png>
+    [exec] (Subdir Test Top) {subdir-test top} <../tests/icons/hicolor/48x48/apps/folder-open.png>
     [exec] (Tom & Jerry's <Cartoon> Player) {sh -c "echo tom && echo jerry"} <../tests/icons/hicolor/48x48/apps/xml-escape-test.png>
   [end] # (Games)
   [submenu] (Graphics) <../tests/icons/hicolor/48x48/categories/applications-graphics.png>

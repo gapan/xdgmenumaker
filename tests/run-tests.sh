@@ -4,8 +4,9 @@
 #
 # The environment is pinned so results don't depend on the host:
 #  - XDGMENUMAKER_TEST=1 reads .desktop files only from tests/applications
-#    and looks icons up only in the fixture theme under tests/icons
-#    (which also works without an X session)
+#    and (lower priority) tests/system/applications, and looks icons up
+#    only in the fixture theme under tests/icons (which also works
+#    without an X session)
 #  - LC_ALL overrides any LANG/LC_* the user has set
 #  - XDGMENUMAKERTERM fixes the terminal emulator
 #  - PATH is only tests/bin, which holds an empty executable for each

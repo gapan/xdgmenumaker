@@ -87,7 +87,10 @@ menu "Παιχνίδια"
 {
     "Παιχνίδια" f.title
     "KEGS" f.exec "xterm -e aoss xkegs &"
+    "Override Test User" f.exec "override-test user &"
     "Path Test" f.exec "cd '/opt/Path Test'\\''s Dir' ; path-test --run &"
+    "Subdir Test Sub" f.exec "subdir-test sub &"
+    "Subdir Test Top" f.exec "subdir-test top &"
     "Tom & Jerry's <Cartoon> Player" f.exec "sh -c \"echo tom && echo jerry\" &"
 }
 menu "Πολυμέσα"

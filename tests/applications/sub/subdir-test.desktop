@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Subdir Test Sub
+Comment=Desktop file ID sub-subdir-test.desktop, so it is shown next to subdir-test.desktop
+Exec=subdir-test sub
+Icon=folder-open
+Categories=Game;

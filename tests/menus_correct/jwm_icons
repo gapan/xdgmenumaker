@@ -31,7 +31,10 @@
   </Menu>
   <Menu icon="../tests/icons/hicolor/16x16/categories/applications-games.png" label="Games">
     <Program label="KEGS">xterm -e aoss xkegs</Program>
+    <Program icon="../tests/icons/hicolor/16x16/apps/folder-open.png" label="Override Test User">override-test user</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/folder-open.png" label="Path Test">cd '/opt/Path Test'\''s Dir' ; path-test --run</Program>
+    <Program icon="../tests/icons/hicolor/16x16/apps/folder-open.png" label="Subdir Test Sub">subdir-test sub</Program>
+    <Program icon="../tests/icons/hicolor/16x16/apps/folder-open.png" label="Subdir Test Top">subdir-test top</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/xml-escape-test.png" label="Tom &amp; Jerry's &lt;Cartoon&gt; Player">sh -c &quot;echo tom &amp;&amp; echo jerry&quot;</Program>
   </Menu>
   <Menu icon="../tests/icons/hicolor/16x16/categories/applications-graphics.png" label="Graphics">

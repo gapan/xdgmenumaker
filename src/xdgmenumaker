@@ -567,7 +567,8 @@ def desktopfilelist():
     # files to compare against for testing.
     testing = os.getenv('XDGMENUMAKER_TEST')
     if testing == "1":
-        dirs = ['../tests']
+        # tests/system stands in for a lower priority system directory
+        dirs = ['../tests', '../tests/system']
     else:
         dirs = []
         # some directories are mentioned twice in bd.xdg_data_dirs, once
@@ -577,20 +578,28 @@ def desktopfilelist():
             if i not in dirs:
                 dirs.append(i)
     filelist = []
-    df_temp = []
+    seen_ids = set()
     for d in dirs:
         xdgdir = '{}/applications'.format(d)
         if os.path.isdir(xdgdir):
             for root, dirnames, filenames in os.walk(xdgdir):
-                    for i in fnmatch.filter(filenames, '*.desktop'):
-                        # for duplicate .desktop files that exist in more
-                        # than one locations, only keep the first occurence.
-                        # That one should have precedence anyway (e.g.
-                        # ~/.local/share/applications has precedence over
-                        # /usr/share/applications
-                        if i not in df_temp:
-                            df_temp.append(i)
-                            filelist.append(os.path.join(root, i))
+                # walk in a fixed order, so results don't depend on the
+                # file system
+                dirnames.sort()
+                for i in sorted(fnmatch.filter(filenames, '*.desktop')):
+                    path = os.path.join(root, i)
+                    # The desktop file ID is the path relative to the
+                    # applications directory, with / replaced by -, so
+                    # kde4/kate.desktop is kde4-kate.desktop. When the same
+                    # ID exists in more than one directory, only keep the
+                    # first occurrence. That one has precedence (e.g.
+                    # ~/.local/share/applications has precedence over
+                    # /usr/share/applications).
+                    desktop_id = os.path.relpath(path, xdgdir).replace(
+                        os.sep, '-')
+                    if desktop_id not in seen_ids:
+                        seen_ids.add(desktop_id)
+                        filelist.append(path)
     return filelist
 
 
