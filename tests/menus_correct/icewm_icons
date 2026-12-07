@@ -1,6 +1,7 @@
 menu "Applications" ../tests/icons/hicolor/16x16/categories/applications-other.png {
   menu "Accessories" ../tests/icons/hicolor/16x16/categories/applications-accessories.png {
     prog "Engrampa Archive Manager" ../tests/icons/hicolor/16x16/apps/engrampa.png engrampa 
+    prog "Field Codes Test" ../tests/icons/hicolor/16x16/apps/utilities-terminal.png fieldcodes-test --icon ../tests/icons/hicolor/16x16/apps/utilities-terminal.png --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end
     prog "Galculator" ../tests/icons/hicolor/48x48/apps/galculator.png galculator
     prog "GTKMan Manual Page Viewer" ../tests/icons/hicolor/16x16/apps/gtkman.png gtkman salix
     prog "KeePassX" ../tests/icons/keepassx.xpm keepassx 
@@ -52,6 +53,7 @@ menu "Applications" ../tests/icons/hicolor/16x16/categories/applications-other.p
     prog "Firefox" ../tests/icons/hicolor/scalable/apps/firefox.svg firefox 
     prog "gFTP" ../tests/icons/gftp.png gftp 
     prog "ownCloud desktop sync client" ../tests/icons/hicolor/16x16/apps/owncloud.png /usr/bin/owncloud
+    prog "Percent Test" ../tests/icons/hicolor/16x16/apps/network-workgroup.png x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY
     prog "Pidgin Internet Messenger" ../tests/icons/hicolor/16x16/apps/pidgin.png pidgin
     prog "Transmission" ../tests/icons/hicolor/16x16/apps/transmission.png transmission-gtk 
   }
@@ -59,6 +61,7 @@ menu "Applications" ../tests/icons/hicolor/16x16/categories/applications-other.p
     prog "Atril Document Viewer" ../tests/icons/hicolor/16x16/apps/atril.png atril 
     prog "calibre" ../tests/icons/hicolor/16x16/apps/calibre-gui.png calibre 
     prog "Dictionary" ../tests/icons/hicolor/16x16/apps/accessories-dictionary.png mate-dictionary
+    prog "Flatpak Test" ../tests/icons/hicolor/16x16/apps/libreoffice4.4-writer.png /usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@
     prog "HTMLDOC" ../tests/icons/htmldoc.png htmldoc 
     prog "LibreOffice 4.4 Base" ../tests/icons/hicolor/16x16/apps/libreoffice4.4-base.png libreoffice4.4 --base 
     prog "LibreOffice 4.4 Calc" ../tests/icons/hicolor/16x16/apps/libreoffice4.4-calc.png libreoffice4.4 --calc 

@@ -3,6 +3,7 @@
 <Menu icon="../tests/icons/hicolor/16x16/categories/applications-other.png" label="Applications">
   <Menu icon="../tests/icons/hicolor/16x16/categories/applications-accessories.png" label="Accessories">
     <Program icon="../tests/icons/hicolor/16x16/apps/engrampa.png" label="Engrampa Archive Manager">engrampa </Program>
+    <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Field Codes Test">fieldcodes-test --icon ../tests/icons/hicolor/16x16/apps/utilities-terminal.png --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end</Program>
     <Program label="Galculator">galculator</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/gtkman.png" label="GTKMan Manual Page Viewer">gtkman salix</Program>
     <Program icon="../tests/icons/keepassx.xpm" label="KeePassX">keepassx </Program>
@@ -54,6 +55,7 @@
     <Program icon="../tests/icons/hicolor/scalable/apps/firefox.svg" label="Firefox">firefox </Program>
     <Program label="gFTP">gftp </Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/owncloud.png" label="ownCloud desktop sync client">/usr/bin/owncloud</Program>
+    <Program icon="../tests/icons/hicolor/16x16/apps/network-workgroup.png" label="Percent Test">x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/pidgin.png" label="Pidgin Internet Messenger">pidgin</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/transmission.png" label="Transmission">transmission-gtk </Program>
   </Menu>
@@ -61,6 +63,7 @@
     <Program icon="../tests/icons/hicolor/16x16/apps/atril.png" label="Atril Document Viewer">atril </Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/calibre-gui.png" label="calibre">calibre </Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/accessories-dictionary.png" label="Dictionary">mate-dictionary</Program>
+    <Program icon="../tests/icons/hicolor/16x16/apps/libreoffice4.4-writer.png" label="Flatpak Test">/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@</Program>
     <Program label="HTMLDOC">htmldoc </Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/libreoffice4.4-base.png" label="LibreOffice 4.4 Base">libreoffice4.4 --base </Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/libreoffice4.4-calc.png" label="LibreOffice 4.4 Calc">libreoffice4.4 --calc </Program>

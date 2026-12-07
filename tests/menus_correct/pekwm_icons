@@ -1,6 +1,7 @@
 Submenu = "Applications" { Icon = "../tests/icons/hicolor/16x16/categories/applications-other.png"
   Submenu = "Accessories" { Icon = "../tests/icons/hicolor/16x16/categories/applications-accessories.png"
     Entry = "Engrampa Archive Manager" { Icon = "../tests/icons/hicolor/16x16/apps/engrampa.png"; Actions = "Exec engrampa " }
+    Entry = "Field Codes Test" { Icon = "../tests/icons/hicolor/16x16/apps/utilities-terminal.png"; Actions = "Exec fieldcodes-test --icon ../tests/icons/hicolor/16x16/apps/utilities-terminal.png --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end" }
     Entry = "Galculator" { Icon = "../tests/icons/hicolor/48x48/apps/galculator.png"; Actions = "Exec galculator" }
     Entry = "GTKMan Manual Page Viewer" { Icon = "../tests/icons/hicolor/16x16/apps/gtkman.png"; Actions = "Exec gtkman salix" }
     Entry = "KeePassX" { Icon = "../tests/icons/keepassx.xpm"; Actions = "Exec keepassx " }
@@ -52,6 +53,7 @@ Submenu = "Applications" { Icon = "../tests/icons/hicolor/16x16/categories/appli
     Entry = "Firefox" { Actions = "Exec firefox " }
     Entry = "gFTP" { Icon = "../tests/icons/gftp.png"; Actions = "Exec gftp " }
     Entry = "ownCloud desktop sync client" { Icon = "../tests/icons/hicolor/16x16/apps/owncloud.png"; Actions = "Exec /usr/bin/owncloud" }
+    Entry = "Percent Test" { Icon = "../tests/icons/hicolor/16x16/apps/network-workgroup.png"; Actions = "Exec x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY" }
     Entry = "Pidgin Internet Messenger" { Icon = "../tests/icons/hicolor/16x16/apps/pidgin.png"; Actions = "Exec pidgin" }
     Entry = "Transmission" { Icon = "../tests/icons/hicolor/16x16/apps/transmission.png"; Actions = "Exec transmission-gtk " }
   }
@@ -59,6 +61,7 @@ Submenu = "Applications" { Icon = "../tests/icons/hicolor/16x16/categories/appli
     Entry = "Atril Document Viewer" { Icon = "../tests/icons/hicolor/16x16/apps/atril.png"; Actions = "Exec atril " }
     Entry = "calibre" { Icon = "../tests/icons/hicolor/16x16/apps/calibre-gui.png"; Actions = "Exec calibre " }
     Entry = "Dictionary" { Icon = "../tests/icons/hicolor/16x16/apps/accessories-dictionary.png"; Actions = "Exec mate-dictionary" }
+    Entry = "Flatpak Test" { Icon = "../tests/icons/hicolor/16x16/apps/libreoffice4.4-writer.png"; Actions = "Exec /usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@" }
     Entry = "HTMLDOC" { Icon = "../tests/icons/htmldoc.png"; Actions = "Exec htmldoc " }
     Entry = "LibreOffice 4.4 Base" { Icon = "../tests/icons/hicolor/16x16/apps/libreoffice4.4-base.png"; Actions = "Exec libreoffice4.4 --base " }
     Entry = "LibreOffice 4.4 Calc" { Icon = "../tests/icons/hicolor/16x16/apps/libreoffice4.4-calc.png"; Actions = "Exec libreoffice4.4 --calc " }

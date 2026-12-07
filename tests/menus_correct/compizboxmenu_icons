@@ -1,6 +1,7 @@
 <menu icon="applications-other" name="Applications">
   <menu icon="applications-accessories" name="Accessories">
     <item type="launcher"><name>Engrampa Archive Manager</name><icon>engrampa</icon><command>engrampa </command></item>
+    <item type="launcher"><name>Field Codes Test</name><icon>utilities-terminal</icon><command>fieldcodes-test --icon utilities-terminal --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end</command></item>
     <item type="launcher"><name>Galculator</name><icon>galculator</icon><command>galculator</command></item>
     <item type="launcher"><name>GTKMan Manual Page Viewer</name><icon>gtkman</icon><command>gtkman salix</command></item>
     <item type="launcher"><name>KeePassX</name><icon>keepassx</icon><command>keepassx </command></item>
@@ -52,6 +53,7 @@
     <item type="launcher"><name>Firefox</name><icon>firefox</icon><command>firefox </command></item>
     <item type="launcher"><name>gFTP</name><icon>gftp</icon><command>gftp </command></item>
     <item type="launcher"><name>ownCloud desktop sync client</name><icon>owncloud</icon><command>/usr/bin/owncloud</command></item>
+    <item type="launcher"><name>Percent Test</name><icon>network-workgroup</icon><command>x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY</command></item>
     <item type="launcher"><name>Pidgin Internet Messenger</name><icon>pidgin</icon><command>pidgin</command></item>
     <item type="launcher"><name>Transmission</name><icon>transmission</icon><command>transmission-gtk </command></item>
   </menu>
@@ -59,6 +61,7 @@
     <item type="launcher"><name>Atril Document Viewer</name><icon>atril</icon><command>atril </command></item>
     <item type="launcher"><name>calibre</name><icon>calibre-gui</icon><command>calibre </command></item>
     <item type="launcher"><name>Dictionary</name><icon>accessories-dictionary</icon><command>mate-dictionary</command></item>
+    <item type="launcher"><name>Flatpak Test</name><icon>libreoffice4.4-writer</icon><command>/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@</command></item>
     <item type="launcher"><name>HTMLDOC</name><icon>htmldoc</icon><command>htmldoc </command></item>
     <item type="launcher"><name>LibreOffice 4.4 Base</name><icon>libreoffice4.4-base</icon><command>libreoffice4.4 --base </command></item>
     <item type="launcher"><name>LibreOffice 4.4 Calc</name><icon>libreoffice4.4-calc</icon><command>libreoffice4.4 --calc </command></item>

@@ -1,6 +1,7 @@
 "Applications" MENU
  "Accessories" MENU
   "Engrampa Archive Manager" EXEC engrampa 
+  "Field Codes Test" EXEC fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +\\%Y-\\%m-\\%d  --end
   "Galculator" EXEC galculator
   "GTKMan Manual Page Viewer" EXEC gtkman salix
   "KeePassX" EXEC keepassx 
@@ -52,6 +53,7 @@
   "Firefox" EXEC firefox 
   "gFTP" EXEC gftp 
   "ownCloud desktop sync client" EXEC /usr/bin/owncloud
+  "Percent Test" EXEC x11vnc -gui tray=setpass -rfbport PROMPT -bg -o \\%HOME/.x11vnc.log.\\%VNCDISPLAY
   "Pidgin Internet Messenger" EXEC pidgin
   "Transmission" EXEC transmission-gtk 
  "Network" END
@@ -59,6 +61,7 @@
   "Atril Document Viewer" EXEC atril 
   "calibre" EXEC calibre 
   "Dictionary" EXEC mate-dictionary
+  "Flatpak Test" EXEC /usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@
   "HTMLDOC" EXEC htmldoc 
   "LibreOffice 4.4 Base" EXEC libreoffice4.4 --base 
   "LibreOffice 4.4 Calc" EXEC libreoffice4.4 --calc 

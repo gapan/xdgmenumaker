@@ -7,6 +7,7 @@ import sys
 import getopt
 import fnmatch
 import locale
+import re
 import xdg.DesktopEntry as dentry
 import xdg.Exceptions as exc
 import xdg.BaseDirectory as bd
@@ -350,15 +351,13 @@ def icon_full_path(icon):
             icon = icon_max_size(icon)
     return icon
 
+# A field code in an Exec key, optionally enclosed in matching quotes, e.g.
+# %f or "%i". %% (a literal percent sign) also matches, so that it is
+# consumed as a unit when scanning from left to right.
+FIELD_CODE = re.compile(r"""(["']?)%([a-zA-Z%])\1""")
+
+
 def remove_command_keys(command, desktopfile, icon):
-    # replace the %i (icon key) if it's there. This is what freedesktop has to
-    # say about it: "The Icon key of the desktop entry expanded as two
-    # arguments, first --icon and then the value of the Icon key. Should not
-    # expand to any arguments if the Icon key is empty or missing."
-    if icon:
-        command = command.replace('"%i"', '--icon {}'.format(icon))
-        command = command.replace("'%i'", '--icon {}'.format(icon))
-        command = command.replace('%i', '--icon {}'.format(icon))
     # some KDE apps have this "-caption %c" in a few variations. %c is "The
     # translated name of the application as listed in the appropriate Name key
     # in the desktop entry" according to freedesktop. All apps launch without a
@@ -367,24 +366,38 @@ def remove_command_keys(command, desktopfile, icon):
     # each WM. This is not 100% failure-proof. There might be other variations
     # of this out there, but we can't account for every single one. If someone
     # finds another one, I can always add it later.
-    command = command.replace('-caption "%c"', '')
-    command = command.replace("-caption '%c'", '')
-    command = command.replace('-caption %c', '')
-    # same as before, although with -qwindowtitle (typical for Qt 5 apps).
-    command = command.replace('-qwindowtitle "%c"', '')
-    command = command.replace("-qwindowtitle '%c'", '')
-    command = command.replace('-qwindowtitle %c', '')
-    # replace the %k key. This is what freedesktop says about it: "The
-    # location of the desktop file as either a URI (if for example gotten from
-    # the vfolder system) or a local filename or empty if no location is
-    # known."
-    command = command.replace('"%k"', desktopfile)
-    command = command.replace("'%k'", desktopfile)
-    command = command.replace('%k', desktopfile)
-    # removing any remaining keys from the command. That can potentially remove
-    # any other trailing options after the keys,
-    command = command.partition('%')[0]
-    return command
+    for option in ('-caption', '-qwindowtitle'):
+        command = command.replace(option + ' "%c"', '')
+        command = command.replace(option + " '%c'", '')
+        command = command.replace(option + ' %c', '')
+
+    def expand(match):
+        quote, code = match.groups()
+        if code == '%':
+            # %% is a literal percent sign
+            return quote + '%' + quote
+        if code == 'i':
+            # "The Icon key of the desktop entry expanded as two arguments,
+            # first --icon and then the value of the Icon key. Should not
+            # expand to any arguments if the Icon key is empty or missing."
+            if icon:
+                return '--icon {}'.format(icon)
+            return ''
+        if code == 'k':
+            # "The location of the desktop file as either a URI (if for
+            # example gotten from the vfolder system) or a local filename or
+            # empty if no location is known."
+            return desktopfile
+        # Everything else is removed: the file and URL codes (%f, %F, %u,
+        # %U), since the menu opens no files, any remaining %c, the
+        # deprecated codes and invalid ones. The rest of the command is kept.
+        return ''
+
+    # A single pass, so that %% is not mistaken for the start of a field code
+    # and percent signs in the expanded values are left alone. A % that is not
+    # followed by a letter is left as it is.
+    return FIELD_CODE.sub(expand, command)
+
 
 def clean_up_categories(categories):
     # cleaning up categories and keeping only registered freedesktop.org main
@@ -687,7 +700,11 @@ def windowmaker():
         print(' "{}" MENU'.format(cat_name))
         for app in menu_category.applist:
             name = app.name.decode()
-            command = app.command
+            # Window Maker substitutes %s, %a(...), %w and %W in commands, and
+            # does not run commands that contain %d. Escape every % so that it
+            # is passed on literally. The menu file parser turns \\ into \,
+            # and Window Maker then treats \% as a literal %.
+            command = app.command.replace('%', '\\\\%')
             print('  "{n}" EXEC {c}'.format(n=name, c=command))
         print(' "{}" END'.format(cat_name))
     print('"{}" END'.format(apps_name))

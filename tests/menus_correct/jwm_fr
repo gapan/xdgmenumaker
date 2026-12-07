@@ -3,6 +3,7 @@
 <Menu label="Logiciels">
   <Menu label="Accessoires">
     <Program label="Capture d'écran">mate-screenshot --interactive</Program>
+    <Program label="Field Codes Test">fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end</Program>
     <Program label="Galculator">galculator</Program>
     <Program label="Gestionnaire d'archives Engrampa">engrampa </Program>
     <Program label="GTKMan - visionneuse de pages de manuel">gtkman salix</Program>
@@ -15,6 +16,7 @@
   <Menu label="Bureautique">
     <Program label="calibre">calibre </Program>
     <Program label="Dictionnaire">mate-dictionary</Program>
+    <Program label="Flatpak Test">/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@</Program>
     <Program label="HTMLDOC">htmldoc </Program>
     <Program label="LibreOffice 4.4 Base">libreoffice4.4 --base </Program>
     <Program label="LibreOffice 4.4 Calc">libreoffice4.4 --calc </Program>
@@ -53,6 +55,7 @@
     <Program label="gFTP">gftp </Program>
     <Program label="Messagerie internet Pidgin">pidgin</Program>
     <Program label="ownCloud desktop sync client">/usr/bin/owncloud</Program>
+    <Program label="Percent Test">x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY</Program>
     <Program label="Transmission">transmission-gtk </Program>
   </Menu>
   <Menu label="Jeux">

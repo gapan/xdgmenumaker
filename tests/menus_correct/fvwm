@@ -15,6 +15,7 @@ DestroyMenu "Accessories"
 AddToMenu "Accessories"
 + "Accessories" Title
 + "Engrampa Archive Manager" Exec engrampa 
++ "Field Codes Test" Exec fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end
 + "Galculator" Exec galculator
 + "GTKMan Manual Page Viewer" Exec gtkman salix
 + "KeePassX" Exec keepassx 
@@ -78,6 +79,7 @@ AddToMenu "Network"
 + "Firefox" Exec firefox 
 + "gFTP" Exec gftp 
 + "ownCloud desktop sync client" Exec /usr/bin/owncloud
++ "Percent Test" Exec x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY
 + "Pidgin Internet Messenger" Exec pidgin
 + "Transmission" Exec transmission-gtk 
 
@@ -87,6 +89,7 @@ AddToMenu "Office"
 + "Atril Document Viewer" Exec atril 
 + "calibre" Exec calibre 
 + "Dictionary" Exec mate-dictionary
++ "Flatpak Test" Exec /usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@
 + "HTMLDOC" Exec htmldoc 
 + "LibreOffice 4.4 Base" Exec libreoffice4.4 --base 
 + "LibreOffice 4.4 Calc" Exec libreoffice4.4 --calc 

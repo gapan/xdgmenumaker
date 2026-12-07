@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Percent Test
+Comment=Tests %% (a literal percent sign) in Exec, like x11vnc
+Exec=x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %%HOME/.x11vnc.log.%%VNCDISPLAY
+Icon=network-workgroup
+Categories=Network;

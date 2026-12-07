@@ -1,6 +1,7 @@
 [submenu] (Applications) <../tests/icons/hicolor/48x48/categories/applications-other.png>
   [submenu] (Accessories) <../tests/icons/hicolor/48x48/categories/applications-accessories.png>
     [exec] (Engrampa Archive Manager) {engrampa } <../tests/icons/hicolor/48x48/apps/engrampa.png>
+    [exec] (Field Codes Test) {fieldcodes-test --icon ../tests/icons/hicolor/48x48/apps/utilities-terminal.png --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end} <../tests/icons/hicolor/48x48/apps/utilities-terminal.png>
     [exec] (Galculator) {galculator} <../tests/icons/hicolor/48x48/apps/galculator.png>
     [exec] (GTKMan Manual Page Viewer) {gtkman salix} <../tests/icons/hicolor/48x48/apps/gtkman.png>
     [exec] (KeePassX) {keepassx } <../tests/icons/keepassx.xpm>
@@ -52,6 +53,7 @@
     [exec] (Firefox) {firefox }
     [exec] (gFTP) {gftp } <../tests/icons/gftp.png>
     [exec] (ownCloud desktop sync client) {/usr/bin/owncloud} <../tests/icons/hicolor/48x48/apps/owncloud.png>
+    [exec] (Percent Test) {x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY} <../tests/icons/hicolor/48x48/apps/network-workgroup.png>
     [exec] (Pidgin Internet Messenger) {pidgin} <../tests/icons/hicolor/48x48/apps/pidgin.png>
     [exec] (Transmission) {transmission-gtk } <../tests/icons/hicolor/48x48/apps/transmission.png>
   [end] # (Network)
@@ -59,6 +61,7 @@
     [exec] (Atril Document Viewer) {atril } <../tests/icons/hicolor/48x48/apps/atril.png>
     [exec] (calibre) {calibre } <../tests/icons/hicolor/48x48/apps/calibre-gui.png>
     [exec] (Dictionary) {mate-dictionary} <../tests/icons/hicolor/48x48/apps/accessories-dictionary.png>
+    [exec] (Flatpak Test) {/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@} <../tests/icons/hicolor/48x48/apps/libreoffice4.4-writer.png>
     [exec] (HTMLDOC) {htmldoc } <../tests/icons/htmldoc.png>
     [exec] (LibreOffice 4.4 Base) {libreoffice4.4 --base } <../tests/icons/hicolor/48x48/apps/libreoffice4.4-base.png>
     [exec] (LibreOffice 4.4 Calc) {libreoffice4.4 --calc } <../tests/icons/hicolor/48x48/apps/libreoffice4.4-calc.png>

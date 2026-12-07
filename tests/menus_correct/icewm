@@ -1,6 +1,7 @@
 menu "Applications" _none_ {
   menu "Accessories" _none_ {
     prog "Engrampa Archive Manager" _none_ engrampa 
+    prog "Field Codes Test" _none_ fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end
     prog "Galculator" _none_ galculator
     prog "GTKMan Manual Page Viewer" _none_ gtkman salix
     prog "KeePassX" _none_ keepassx 
@@ -52,6 +53,7 @@ menu "Applications" _none_ {
     prog "Firefox" _none_ firefox 
     prog "gFTP" _none_ gftp 
     prog "ownCloud desktop sync client" _none_ /usr/bin/owncloud
+    prog "Percent Test" _none_ x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY
     prog "Pidgin Internet Messenger" _none_ pidgin
     prog "Transmission" _none_ transmission-gtk 
   }
@@ -59,6 +61,7 @@ menu "Applications" _none_ {
     prog "Atril Document Viewer" _none_ atril 
     prog "calibre" _none_ calibre 
     prog "Dictionary" _none_ mate-dictionary
+    prog "Flatpak Test" _none_ /usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@
     prog "HTMLDOC" _none_ htmldoc 
     prog "LibreOffice 4.4 Base" _none_ libreoffice4.4 --base 
     prog "LibreOffice 4.4 Calc" _none_ libreoffice4.4 --calc 

@@ -2,6 +2,7 @@ Dynamic {
   Submenu = "Applications" {
     Submenu = "Accessories" {
       Entry = "Engrampa Archive Manager" { Actions = "Exec engrampa " }
+      Entry = "Field Codes Test" { Actions = "Exec fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end" }
       Entry = "Galculator" { Actions = "Exec galculator" }
       Entry = "GTKMan Manual Page Viewer" { Actions = "Exec gtkman salix" }
       Entry = "KeePassX" { Actions = "Exec keepassx " }
@@ -53,6 +54,7 @@ Dynamic {
       Entry = "Firefox" { Actions = "Exec firefox " }
       Entry = "gFTP" { Actions = "Exec gftp " }
       Entry = "ownCloud desktop sync client" { Actions = "Exec /usr/bin/owncloud" }
+      Entry = "Percent Test" { Actions = "Exec x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY" }
       Entry = "Pidgin Internet Messenger" { Actions = "Exec pidgin" }
       Entry = "Transmission" { Actions = "Exec transmission-gtk " }
     }
@@ -60,6 +62,7 @@ Dynamic {
       Entry = "Atril Document Viewer" { Actions = "Exec atril " }
       Entry = "calibre" { Actions = "Exec calibre " }
       Entry = "Dictionary" { Actions = "Exec mate-dictionary" }
+      Entry = "Flatpak Test" { Actions = "Exec /usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@" }
       Entry = "HTMLDOC" { Actions = "Exec htmldoc " }
       Entry = "LibreOffice 4.4 Base" { Actions = "Exec libreoffice4.4 --base " }
       Entry = "LibreOffice 4.4 Calc" { Actions = "Exec libreoffice4.4 --calc " }

@@ -3,6 +3,7 @@
 <Menu label="Applications">
   <Menu label="Accessories">
     <Program label="Engrampa Archive Manager">engrampa </Program>
+    <Program label="Field Codes Test">fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end</Program>
     <Program label="Galculator">galculator</Program>
     <Program label="GTKMan Manual Page Viewer">gtkman salix</Program>
     <Program label="KeePassX">keepassx </Program>
@@ -54,6 +55,7 @@
     <Program label="Firefox">firefox </Program>
     <Program label="gFTP">gftp </Program>
     <Program label="ownCloud desktop sync client">/usr/bin/owncloud</Program>
+    <Program label="Percent Test">x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY</Program>
     <Program label="Pidgin Internet Messenger">pidgin</Program>
     <Program label="Transmission">transmission-gtk </Program>
   </Menu>
@@ -61,6 +63,7 @@
     <Program label="Atril Document Viewer">atril </Program>
     <Program label="calibre">calibre </Program>
     <Program label="Dictionary">mate-dictionary</Program>
+    <Program label="Flatpak Test">/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@</Program>
     <Program label="HTMLDOC">htmldoc </Program>
     <Program label="LibreOffice 4.4 Base">libreoffice4.4 --base </Program>
     <Program label="LibreOffice 4.4 Calc">libreoffice4.4 --calc </Program>

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Flatpak Test
+Comment=Tests that arguments after a field code are kept, like in Flatpak apps
+Exec=/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u %U @@
+Icon=libreoffice4.4-writer
+Categories=Office;

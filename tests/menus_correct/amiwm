@@ -1,5 +1,6 @@
 ToolItem "Accessories" {
   ToolItem "Engrampa Archive Manager" "engrampa " ""
+  ToolItem "Field Codes Test" "fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end" ""
   ToolItem "Galculator" "galculator" ""
   ToolItem "GTKMan Manual Page Viewer" "gtkman salix" ""
   ToolItem "KeePassX" "keepassx " ""
@@ -51,6 +52,7 @@ ToolItem "Network" {
   ToolItem "Firefox" "firefox " ""
   ToolItem "gFTP" "gftp " ""
   ToolItem "ownCloud desktop sync client" "/usr/bin/owncloud" ""
+  ToolItem "Percent Test" "x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY" ""
   ToolItem "Pidgin Internet Messenger" "pidgin" ""
   ToolItem "Transmission" "transmission-gtk " ""
 }
@@ -58,6 +60,7 @@ ToolItem "Office" {
   ToolItem "Atril Document Viewer" "atril " ""
   ToolItem "calibre" "calibre " ""
   ToolItem "Dictionary" "mate-dictionary" ""
+  ToolItem "Flatpak Test" "/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@" ""
   ToolItem "HTMLDOC" "htmldoc " ""
   ToolItem "LibreOffice 4.4 Base" "libreoffice4.4 --base " ""
   ToolItem "LibreOffice 4.4 Calc" "libreoffice4.4 --calc " ""

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Field Codes Test
+Comment=Tests field codes in the middle of Exec
+Exec=fieldcodes-test %i --file %k --date +%%Y-%%m-%%d %u --end
+Icon=utilities-terminal
+Categories=Utility;

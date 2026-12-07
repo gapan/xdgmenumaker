@@ -6,6 +6,11 @@
         <command>mate-screenshot --interactive</command>
       </action>
     </item>
+    <item label="Field Codes Test">
+      <action name="Execute">
+        <command>fieldcodes-test  --file ../tests/applications/fieldcodes-test.desktop --date +%Y-%m-%d  --end</command>
+      </action>
+    </item>
     <item label="Galculator">
       <action name="Execute">
         <command>galculator</command>
@@ -56,6 +61,11 @@
     <item label="Dictionnaire">
       <action name="Execute">
         <command>mate-dictionary</command>
+      </action>
+    </item>
+    <item label="Flatpak Test">
+      <action name="Execute">
+        <command>/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@</command>
       </action>
     </item>
     <item label="HTMLDOC">
@@ -214,6 +224,11 @@
     <item label="ownCloud desktop sync client">
       <action name="Execute">
         <command>/usr/bin/owncloud</command>
+      </action>
+    </item>
+    <item label="Percent Test">
+      <action name="Execute">
+        <command>x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY</command>
       </action>
     </item>
     <item label="Transmission">
