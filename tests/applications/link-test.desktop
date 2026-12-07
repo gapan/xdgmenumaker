@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Link
+Name=Link Test
+Comment=A link, not an application, so it is not shown
+URL=https://example.com/
+Icon=utilities-terminal
+Categories=Utility;

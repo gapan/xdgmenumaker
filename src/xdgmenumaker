@@ -591,6 +591,12 @@ def get_entry_info(desktopfile, ico_paths=True):
         or hidden or nodisplay:
         return None
 
+    # Only applications can be launched from the menu: not links (Type=Link)
+    # or directories. A missing Type is accepted, as many files lack it. An
+    # entry without a command can't be launched either.
+    if de.getType() not in ('Application', '') or not de.getExec().strip():
+        return None
+
     # "Path to an executable file on disk used to determine if the program is
     # actually installed. If the path is not an absolute path, the file is
     # looked up in the $PATH environment variable. If the file is not present

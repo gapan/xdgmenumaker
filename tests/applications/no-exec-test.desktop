@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=No Exec Test
+Comment=Has no Exec key, so there is nothing to launch and it is not shown
+Icon=utilities-terminal
+Categories=Utility;

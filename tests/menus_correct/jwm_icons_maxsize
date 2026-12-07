@@ -10,6 +10,7 @@
     <Program icon="../tests/icons/keepassx.xpm" label="KeePassX">keepassx </Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Label &quot;Test&quot; &amp; 50% *x* \ (y) a_b_c">label-test</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/leafpad.png" label="Leafpad">leafpad </Program>
+    <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="No Type Test">no-type-test</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/system-search.png" label="Search for Files...">mate-search-tool</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="Shell Test">sh -c &quot;echo 'one two'; echo three&quot;</Program>
     <Program icon="../tests/icons/hicolor/16x16/apps/utilities-terminal.png" label="String Escape Test">string-escape-test &quot;a\\b&quot; &quot;c\&quot;d&quot; &quot;e\$f&quot; tab	x C:\\windows\\start.exe</Program>

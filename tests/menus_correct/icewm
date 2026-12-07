@@ -8,6 +8,7 @@ menu "Applications" _none_ {
     prog "KeePassX" _none_ keepassx 
     prog "Label \"Test\" & 50% *x* \ (y) a__b_c" _none_ label-test
     prog "Leafpad" _none_ leafpad 
+    prog "No Type Test" _none_ no-type-test
     prog "Search for Files..." _none_ mate-search-tool
     prog "Shell Test" _none_ sh -c "echo 'one two'; echo three"
     prog "String Escape Test" _none_ string-escape-test "a\\b" "c\"d" "e\$f" tab	x C:\\windows\\start.exe

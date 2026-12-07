@@ -8,6 +8,7 @@
     [exec] (KeePassX) {keepassx } <../tests/icons/keepassx.xpm>
     [exec] (Label "Test" & 50% *x* \ (y\) a_b_c) {label-test} <../tests/icons/hicolor/16x16/apps/utilities-terminal.png>
     [exec] (Leafpad) {leafpad } <../tests/icons/hicolor/16x16/apps/leafpad.png>
+    [exec] (No Type Test) {no-type-test} <../tests/icons/hicolor/16x16/apps/utilities-terminal.png>
     [exec] (Search for Files...) {mate-search-tool} <../tests/icons/hicolor/16x16/apps/system-search.png>
     [exec] (Shell Test) {sh -c "echo 'one two'; echo three"} <../tests/icons/hicolor/16x16/apps/utilities-terminal.png>
     [exec] (String Escape Test) {string-escape-test "a\\b" "c\"d" "e\$f" tab	x C:\\windows\\start.exe} <../tests/icons/hicolor/16x16/apps/utilities-terminal.png>

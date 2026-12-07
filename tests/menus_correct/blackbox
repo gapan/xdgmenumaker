@@ -8,6 +8,7 @@
     [exec] (KeePassX) {keepassx }
     [exec] (Label "Test" & 50% *x* \\ \(y\) a_b_c) {label-test}
     [exec] (Leafpad) {leafpad }
+    [exec] (No Type Test) {no-type-test}
     [exec] (Search for Files...) {mate-search-tool}
     [exec] (Shell Test) {sh -c "echo 'one two'; echo three"}
     [exec] (String Escape Test) {string-escape-test "a\\b" "c\"d" "e\$f" tab	x C:\\windows\\start.exe}

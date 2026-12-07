@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=No Type Test
+Comment=Has no Type key, which many files lack, so it is shown as an application
+Exec=no-type-test
+Icon=utilities-terminal
+Categories=Utility;

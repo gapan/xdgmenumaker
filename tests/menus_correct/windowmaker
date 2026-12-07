@@ -8,6 +8,7 @@
   "KeePassX" EXEC keepassx 
   "Label \"Test\" & 50% *x* \\ (y) a_b_c" EXEC label-test
   "Leafpad" EXEC leafpad 
+  "No Type Test" EXEC no-type-test
   "Search for Files..." EXEC mate-search-tool
   "Shell Test" EXEC sh -c \"echo \'one two\'; echo three\"
   "String Escape Test" EXEC string-escape-test \"a\\\\\\\\b\" \"c\\\\\"d\" \"e\\\\$f\" tab	x C:\\\\\\\\windows\\\\\\\\start.exe

@@ -46,6 +46,11 @@
         <command>leafpad </command>
       </action>
     </item>
+    <item label="No Type Test">
+      <action name="Execute">
+        <command>no-type-test</command>
+      </action>
+    </item>
     <item label="Rechercher des fichiers...">
       <action name="Execute">
         <command>mate-search-tool</command>

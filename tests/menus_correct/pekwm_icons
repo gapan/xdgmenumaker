@@ -8,6 +8,7 @@ Submenu = "Applications" { Icon = "../tests/icons/hicolor/16x16/categories/appli
     Entry = "KeePassX" { Icon = "../tests/icons/keepassx.xpm"; Actions = "Exec keepassx " }
     Entry = "Label \"Test\" & 50% *x* \\ (y) a__b_c" { Icon = "../tests/icons/hicolor/16x16/apps/utilities-terminal.png"; Actions = "Exec label-test" }
     Entry = "Leafpad" { Icon = "../tests/icons/hicolor/16x16/apps/leafpad.png"; Actions = "Exec leafpad " }
+    Entry = "No Type Test" { Icon = "../tests/icons/hicolor/16x16/apps/utilities-terminal.png"; Actions = "Exec no-type-test" }
     Entry = "Search for Files..." { Icon = "../tests/icons/hicolor/16x16/apps/system-search.png"; Actions = "Exec mate-search-tool" }
     Entry = "Shell Test" { Icon = "../tests/icons/hicolor/16x16/apps/utilities-terminal.png"; Actions = "Exec sh -c \"echo 'one two'\\; echo three\"" }
     Entry = "String Escape Test" { Icon = "../tests/icons/hicolor/16x16/apps/utilities-terminal.png"; Actions = "Exec string-escape-test \"a\\\\b\" \"c\\\"d\" \"e\\$f\" tab	x C:\\\\windows\\\\start.exe" }
