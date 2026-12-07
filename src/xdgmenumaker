@@ -709,6 +709,7 @@ def fluxbox():
 
 
 def fvwm():
+    menu_categories = menu()
     if xopts['submenu']:
         print('DestroyMenu "xdgmenu"')
         print('AddToMenu "xdgmenu"')
@@ -718,8 +719,7 @@ def fvwm():
                 print('+ "{a}%{i}% " Title'.format(a=apps_name, i=app_icon))
             else:
                 print('+ "{a}" Title'.format(a=apps_name))
-            app_icon = icon_full_path(applications_icon)
-            for menu_category in menu():
+            for menu_category in menu_categories:
                 category = menu_category.category
                 cat_name = category.decode()
                 cat_icon = category_icon(category)
@@ -730,12 +730,12 @@ def fvwm():
                 else:
                     print('+ "{c}" Popup "{c}"'.format(c=cat_name))
         else:
-            for menu_category in menu():
+            for menu_category in menu_categories:
                 category = menu_category.category
                 cat_name = category.decode()
                 print('+ "{c}" Popup "{c}"'.format(c=cat_name))
         print()
-    for menu_category in menu():
+    for menu_category in menu_categories:
         category = menu_category.category
         cat_name = category.decode()
         print('DestroyMenu "{}"'.format(cat_name))
@@ -983,17 +983,18 @@ def compizboxmenu():
         print('</menu>')
 
 def twm():
+    menu_categories = menu()
     if xopts['submenu']:
         print('menu "xdgmenu"')
         print("{")
         if xopts['twmtitles']:
             print('    "{a}" f.title'.format(a=apps_name))
-        for menu_category in menu():
+        for menu_category in menu_categories:
             category = menu_category.category
             cat_name = category.decode()
             print('    "{c}" f.menu "{c}"'.format(c=cat_name))
         print("}")
-    for menu_category in menu():
+    for menu_category in menu_categories:
         category = menu_category.category
         cat_name = category.decode()
         print('menu "{}"'.format(cat_name))
