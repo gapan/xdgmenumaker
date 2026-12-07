@@ -342,8 +342,11 @@ def icon_full_path(icon):
         sys.exit('ERROR: You need to run xdgmenumaker inside an X session.')
     if icon:
         icon = icon.get_filename()
-        # icon size only matters for non-SVG icons
-        if icon and xopts['max_icon_size'] and (ext != ".svg" or ext != ".svgz"):
+        # icon size only matters for non-SVG icons. Check the extension of
+        # the file that was found, not of the Icon= value, which usually has
+        # none.
+        if icon and xopts['max_icon_size'] and \
+                os.path.splitext(icon)[1].lower() not in ('.svg', '.svgz'):
             icon = icon_max_size(icon)
     return icon
 

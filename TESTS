@@ -9,6 +9,8 @@ results don't depend on the host system:
 * .desktop files are read only from tests/applications/
 * icons are looked up only in the fixture icon theme in tests/icons/,
   which also works without an X session
+* cases that need Pillow (--max-icon-size) are reported as SKIP when
+  it is not installed
 * the locale is forced with LC_ALL. Cases whose locale (en_US, el_GR,
   de_DE, fr_FR) is not installed are reported as SKIP.
 

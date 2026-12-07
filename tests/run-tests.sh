@@ -34,6 +34,7 @@ icewm_icons         | en_US.UTF-8 | -f icewm -i
 icewm_de            | de_DE.UTF-8 | -f icewm
 jwm                 | en_US.UTF-8 | -f jwm
 jwm_icons           | en_US.UTF-8 | -f jwm -i
+jwm_icons_maxsize   | en_US.UTF-8 | -f jwm -i --max-icon-size
 jwm_fr              | fr_FR.UTF-8 | -f jwm
 openbox             | fr_FR.UTF-8 | -f openbox
 pekwm               | en_US.UTF-8 | -f pekwm
@@ -64,6 +65,14 @@ echo "$CASES" | while IFS='|' read -r name loc args; do
         echo "SKIP: $name (locale $loc not installed)"
         continue
     fi
+    case "$args" in
+        *--max-icon-size*)
+            if ! "$PYTHON" -c 'import PIL' 2>/dev/null; then
+                echo "SKIP: $name (Pillow not installed)"
+                continue
+            fi
+            ;;
+    esac
     # shellcheck disable=SC2086
     if ! env -u LANGUAGE XDGMENUMAKER_TEST=1 XDGMENUMAKERTERM=xterm \
             LC_ALL="$loc" "$PYTHON" "$MM" $args \
