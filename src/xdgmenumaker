@@ -408,6 +408,20 @@ def shell_quote(text):
     return "'{}'".format(text.replace("'", "'\\''"))
 
 
+def sh_cd_command(quoted_path, command):
+    """Run command in the working directory of the Path key, using sh.
+
+    For window managers that split commands into arguments themselves and run
+    them without a shell (openbox, icewm, pekwm), or that prefix them with
+    "exec" (Window Maker), so that a plain "cd path ; command" does not work.
+    quoted_path is the path quoted as one argument for the window manager;
+    sh gets it as $0. "|| true &&" still launches the command if the path
+    does not exist (";" separates actions in pekwm).
+    """
+    return 'sh -c \'cd "$0" || true && exec "$@"\' {p} {c}'.format(
+        p=quoted_path, c=command)
+
+
 def pekwm_escape(command):
     """Escape a command for an Exec action in a pekwm menu.
 
@@ -750,7 +764,10 @@ def windowmaker():
         print(' "{}" MENU'.format(cat_name))
         for app in menu_category.applist:
             name = app.name.decode()
-            command = wmaker_escape(app.command)
+            command = app.command
+            if app.path is not None:
+                command = sh_cd_command(shell_quote(app.path), command)
+            command = wmaker_escape(command)
             print('  "{n}" EXEC {c}'.format(n=name, c=command))
         print(' "{}" END'.format(cat_name))
     print('"{}" END'.format(apps_name))
@@ -785,6 +802,8 @@ def icewm():
             name = app.name.decode()
             icon = app.icon
             command = app.command
+            if app.path is not None:
+                command = sh_cd_command(shell_quote(app.path), command)
             if xopts['seticon'] and icon is not None:
                 print('{s}  prog "{n}" {i} {c}'.format(s=spacing, n=name,
                                                        i=icon, c=command))
@@ -837,12 +856,9 @@ def pekwmmenu():
             command = app.command
             path = app.path
             if path is not None:
-                # pekwm splits the command into arguments itself and runs it
-                # without a shell, so "cd" has to be run by sh. "|| true &&"
-                # still launches the command if the path does not exist. The
-                # path is passed to sh as $0, so it needs no shell quoting.
-                command = ('sh -c \'cd "$0" || true && exec "$@"\' '
-                           '"{p}" {c}').format(p=path, c=command)
+                # pekwm drops backslashes, so '\'' cannot be used to quote a
+                # path with a single quote in it
+                command = sh_cd_command('"{}"'.format(path), command)
             command = pekwm_escape(command)
             if xopts['seticon'] and icon is not None:
                 print('{d}{s}  Entry = "{n}" {{ Icon = "{i}"; Actions = "Exec {c}" }}'
@@ -1027,7 +1043,10 @@ def openbox():
                   .format(s=spacing, d=cat_id, c=cat_name))
         for app in menu_category.applist:
             name = xml_escape(app.name.decode())
-            command = xml_escape(app.command)
+            command = app.command
+            if app.path is not None:
+                command = sh_cd_command(shell_quote(app.path), command)
+            command = xml_escape(command)
             icon = app.icon
             if xopts['seticon'] and icon is not None:
                 print('{s}{s}<item label="{n}" icon="{i}">'
