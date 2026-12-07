@@ -298,15 +298,18 @@ _icon_theme = None
 
 
 def get_icon_theme():
-    # When testing, use the fixture icon theme shipped in tests/icons instead
-    # of the system one, so that results don't depend on the installed icon
-    # themes. Gtk.IconTheme.new() also works without an X session, which
-    # get_default() does not.
+    # When testing, use the fixture icon theme in the directory that this
+    # variable names (tests/icons) instead of the system one, so that results
+    # don't depend on the installed icon themes. Gtk.IconTheme.new() also
+    # works without an X session, which get_default() does not. The tests
+    # set it only for cases with icons enabled, so an icon lookup in another
+    # case fails as it would outside an X session.
     global _icon_theme
     if _icon_theme is None:
-        if os.getenv('XDGMENUMAKER_TEST') == "1":
+        test_icons = os.getenv('XDGMENUMAKER_TEST_ICONS')
+        if test_icons:
             _icon_theme = Gtk.IconTheme.new()
-            _icon_theme.set_search_path(['../tests/icons'])
+            _icon_theme.set_search_path([test_icons])
             _icon_theme.set_custom_theme('hicolor')
         else:
             _icon_theme = Gtk.IconTheme.get_default()

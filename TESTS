@@ -10,7 +10,11 @@ results don't depend on the host system:
   priority, tests/system/applications/, to test desktop file IDs in
   subdirectories and the override of a system entry by a user entry
 * icons are looked up only in the fixture icon theme in tests/icons/,
-  which also works without an X session
+  which also works without an X session. Each case in CASES names the
+  icon theme it uses: only cases with icons enabled get one, and DISPLAY
+  is unset, so a case without icons that looks an icon up fails, as it
+  would outside an X session. pekwm_icons_missing uses a theme
+  directory that doesn't exist, so no icon is found.
 * PATH contains only tests/bin/, which holds an empty executable for
   each TryExec program that the fixtures expect to be installed. A new
   test .desktop file with TryExec needs a matching file there.

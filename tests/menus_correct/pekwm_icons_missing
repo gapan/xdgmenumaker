@@ -1,0 +1,106 @@
+Submenu = "Applications" {
+  Submenu = "Accessories" {
+    Entry = "Caption Test's App" { Actions = "Exec caption-test -caption \"Caption Test's App\" --title \"Caption Test's App\" --end" }
+    Entry = "Engrampa Archive Manager" { Actions = "Exec engrampa " }
+    Entry = "Field Codes Test" { Actions = "Exec fieldcodes-test --icon 'utilities-terminal' --file '../tests/applications/fieldcodes-test.desktop' --date +%Y-%m-%d  --end" }
+    Entry = "Galculator" { Actions = "Exec galculator" }
+    Entry = "GTKMan Manual Page Viewer" { Actions = "Exec gtkman salix" }
+    Entry = "KeePassX" { Actions = "Exec keepassx " }
+    Entry = "Leafpad" { Actions = "Exec leafpad " }
+    Entry = "Search for Files..." { Actions = "Exec mate-search-tool" }
+    Entry = "Shell Test" { Actions = "Exec sh -c \"echo 'one two'\\; echo three\"" }
+    Entry = "Take Screenshot" { Actions = "Exec mate-screenshot --interactive" }
+    Entry = "TryExec Found Test" { Actions = "Exec tryexec-found-test" }
+    Entry = "Xournal" { Actions = "Exec xournal " }
+    Entry = "Zim Desktop Wiki" { Actions = "Exec zim" }
+  }
+  Submenu = "Development" {
+    Entry = "CMake" { Actions = "Exec cmake-gui " }
+    Entry = "Geany" { Actions = "Exec geany " }
+    Entry = "Glade" { Actions = "Exec glade-3 " }
+    Entry = "Meld" { Actions = "Exec meld " }
+    Entry = "Poedit" { Actions = "Exec poedit " }
+    Entry = "Qt4 Assistant" { Actions = "Exec assistant" }
+    Entry = "Qt4 Designer" { Actions = "Exec designer" }
+    Entry = "Qt4 Linguist" { Actions = "Exec linguist" }
+    Entry = "RStudio" { Actions = "Exec /usr/lib64/rstudio/bin/rstudio " }
+  }
+  Submenu = "Education" {
+    Entry = "R" { Actions = "Exec xterm -e R" }
+  }
+  Submenu = "Games" {
+    Entry = "KEGS" { Actions = "Exec xterm -e aoss xkegs" }
+    Entry = "Override Test User" { Actions = "Exec override-test user" }
+    Entry = "Path Test" { Actions = "Exec sh -c 'cd \"$0\" || true && exec \"$@\"' \"/opt/Path Test's Dir\" path-test --run" }
+    Entry = "Subdir Test Sub" { Actions = "Exec subdir-test sub" }
+    Entry = "Subdir Test Top" { Actions = "Exec subdir-test top" }
+    Entry = "Tom & Jerry's <Cartoon> Player" { Actions = "Exec sh -c \"echo tom && echo jerry\"" }
+  }
+  Submenu = "Graphics" {
+    Entry = "Dia Diagram Editor" { Actions = "Exec dia " }
+    Entry = "E-book Viewer" { Actions = "Exec ebook-viewer " }
+    Entry = "Gcolor2" { Actions = "Exec gcolor2" }
+    Entry = "GNU Image Manipulation Program" { Actions = "Exec gimp-2.8 " }
+    Entry = "LRF Viewer" { Actions = "Exec lrfviewer " }
+    Entry = "Simple Scan" { Actions = "Exec simple-scan" }
+    Entry = "Viewnior" { Actions = "Exec viewnior " }
+  }
+  Submenu = "Multimedia" {
+    Entry = "Asunder CD Ripper" { Actions = "Exec asunder" }
+    Entry = "Audacity" { Actions = "Exec audacity " }
+    Entry = "Exaile" { Actions = "Exec exaile " }
+    Entry = "Ex Falso" { Actions = "Exec exfalso" }
+    Entry = "Gaupol" { Actions = "Exec gaupol " }
+    Entry = "GNOME MPlayer" { Actions = "Exec gnome-mplayer " }
+    Entry = "ISO Master" { Actions = "Exec isomaster" }
+    Entry = "Quod Libet" { Actions = "Exec quodlibet" }
+  }
+  Submenu = "Network" {
+    Entry = "Claws Mail" { Actions = "Exec claws-mail " }
+    Entry = "Firefox" { Actions = "Exec firefox " }
+    Entry = "gFTP" { Actions = "Exec gftp " }
+    Entry = "ownCloud desktop sync client" { Actions = "Exec /usr/bin/owncloud" }
+    Entry = "Percent Test" { Actions = "Exec x11vnc -gui tray=setpass -rfbport PROMPT -bg -o %HOME/.x11vnc.log.%VNCDISPLAY" }
+    Entry = "Pidgin Internet Messenger" { Actions = "Exec pidgin" }
+    Entry = "Transmission" { Actions = "Exec transmission-gtk " }
+  }
+  Submenu = "Office" {
+    Entry = "Atril Document Viewer" { Actions = "Exec atril " }
+    Entry = "calibre" { Actions = "Exec calibre " }
+    Entry = "Dictionary" { Actions = "Exec mate-dictionary" }
+    Entry = "Flatpak Test" { Actions = "Exec /usr/bin/flatpak run --branch=stable --arch=x86_64 --command=testapp --file-forwarding org.example.TestApp @@u  @@" }
+    Entry = "HTMLDOC" { Actions = "Exec htmldoc " }
+    Entry = "LibreOffice 4.4 Base" { Actions = "Exec libreoffice4.4 --base " }
+    Entry = "LibreOffice 4.4 Calc" { Actions = "Exec libreoffice4.4 --calc " }
+    Entry = "LibreOffice 4.4 Draw" { Actions = "Exec libreoffice4.4 --draw " }
+    Entry = "LibreOffice 4.4 Impress" { Actions = "Exec libreoffice4.4 --impress " }
+    Entry = "LibreOffice 4.4 Math" { Actions = "Exec libreoffice4.4 --math " }
+    Entry = "LibreOffice 4.4 Writer" { Actions = "Exec libreoffice4.4 --writer " }
+  }
+  Submenu = "Settings" {
+    Entry = "Bluetooth Manager" { Actions = "Exec blueman-manager" }
+    Entry = "Power Management" { Actions = "Exec mate-power-preferences" }
+    Entry = "Qt4 Config" { Actions = "Exec qtconfig" }
+    Entry = "Screensaver" { Actions = "Exec xscreensaver-demo" }
+  }
+  Submenu = "System" {
+    Entry = "ALSA sound card" { Actions = "Exec gksu gtkalsasetup" }
+    Entry = "dconf Editor" { Actions = "Exec dconf-editor" }
+    Entry = "Disk Usage Analyzer" { Actions = "Exec mate-disk-usage-analyzer" }
+    Entry = "Dotnew" { Actions = "Exec gksu dotnew-gtk" }
+    Entry = "Grsync" { Actions = "Exec /usr/bin/grsync -i " }
+    Entry = "Gslapt Package Manager" { Actions = "Exec gksu /usr/sbin/gslapt" }
+    Entry = "Hostnames" { Actions = "Exec gksu gtkhostsetup" }
+    Entry = "Htop" { Actions = "Exec xterm -e htop" }
+    Entry = "Keyboard" { Actions = "Exec gksu gtkkeyboardsetup" }
+    Entry = "Log File Viewer" { Actions = "Exec mate-system-log" }
+    Entry = "Manage Printing" { Actions = "Exec /usr/bin/xdg-open http://localhost:631/" }
+    Entry = "MATE Terminal" { Actions = "Exec mate-terminal" }
+    Entry = "Power Statistics" { Actions = "Exec mate-power-statistics" }
+    Entry = "Sourcery SlackBuild Manager" { Actions = "Exec gksu sourcery" }
+    Entry = "System clock" { Actions = "Exec gksu gtkclocksetup" }
+    Entry = "System language" { Actions = "Exec gksu gtklocalesetup" }
+    Entry = "System services" { Actions = "Exec gksu gtkservicesetup" }
+    Entry = "Users and groups" { Actions = "Exec gksu gtkusersetup" }
+  }
+}
