@@ -14,7 +14,8 @@
 #  - PATH is only tests/bin, which holds an empty executable for each
 #    TryExec program that the fixtures expect to be installed
 #
-# Usage: ./run-tests.sh [name...]   (run only the named cases)
+# Usage: ./run-tests.sh [name...]   (run only the named cases; "errors"
+#                                   runs the checks of error messages)
 #        REGENERATE=1 ./run-tests.sh   (overwrite menus_correct/ with output)
 
 cd "$(dirname "$0")" || exit 2
@@ -129,6 +130,34 @@ echo "$CASES" | while IFS='|' read -r name loc icons args; do
         echo "$name" >> menus_test/.failed
     fi
 done
+
+# Errors must be reported on stderr with a non-zero exit status, and must
+# not write anything to stdout, where the menu goes (a menu file, or a
+# pipe menu in openbox and pekwm)
+ERROR_CASES='
+-f bogus
+-f openbox -s x
+-f openbox --bogus
+-i
+'
+if [ $# -eq 0 ] || case " $* " in *" errors "*) true ;; *) false ;; esac; then
+    echo "$ERROR_CASES" | while read -r args; do
+        [ -z "$args" ] && continue
+        # shellcheck disable=SC2086
+        env -u LANGUAGE -u DISPLAY -u WAYLAND_DISPLAY XDGMENUMAKER_TEST=1 \
+            LC_ALL=C PATH="$PWD/bin" "$PYTHON" "$MM" $args \
+            > menus_test/errors.out 2> menus_test/errors.err
+        status=$?
+        if [ $status -eq 0 ] || [ -s menus_test/errors.out ] || \
+                ! grep -q '^ERROR: ' menus_test/errors.err; then
+            echo "FAIL: errors ($args: exit status $status," \
+                "$(wc -l < menus_test/errors.out) line(s) on stdout)"
+            echo "errors" >> menus_test/.failed
+        else
+            echo "PASS: errors ($args)"
+        fi
+    done
+fi
 
 if [ -f menus_test/.failed ]; then
     echo

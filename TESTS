@@ -23,6 +23,10 @@ results don't depend on the host system:
 * the locale is forced with LC_ALL. Cases whose locale (en_US, el_GR,
   de_DE, fr_FR) is not installed are reported as SKIP.
 
+Besides the menus, the "errors" checks run xdgmenumaker with bad
+arguments and check that it exits with an error, prints the error on
+stderr and writes nothing to stdout, where the menu goes.
+
 Run only some cases with:
 
     sh tests/run-tests.sh fluxbox jwm_icons

@@ -188,12 +188,13 @@ def main(argv):
                                                      "no-svg",
                                                      "size=",
                                                      "format="])
-    except getopt.GetoptError:
-        usage()
+    except getopt.GetoptError as e:
+        usage(sys.stderr)
+        print('ERROR: {}'.format(e), file=sys.stderr)
         sys.exit(2)
     for opt, arg in opts:
         if opt in ("-h", "--help"):
-            usage()
+            usage(sys.stdout)
             sys.exit(0)
         elif opt in ("-i", "--icons"):
             xopts['seticon'] = True
@@ -201,7 +202,7 @@ def main(argv):
             try:
                 xopts['iconsize'] = int(arg)
             except ValueError:
-                usage()
+                usage(sys.stderr)
                 sys.exit('ERROR: size must be a number')
         elif opt in ("-n", "--no-submenu"):
             xopts['submenu'] = False
@@ -221,14 +222,14 @@ def main(argv):
                 from PIL import Image
                 xopts['max_icon_size'] = True
             except ImportError:
-                usage()
+                usage(sys.stderr)
                 sys.exit('ERROR: --max-icon-size requires Pillow')
         elif opt == "--no-svg":
             xopts['nosvg'] = True
         elif opt in ("-f", "--format"):
             xopts['desktop'] = arg
     if not xopts['desktop']:
-        usage()
+        usage(sys.stderr)
         sys.exit('ERROR: You must specify the output format with -f')
     elif xopts['desktop'] == "blackbox":
         blackbox()
@@ -255,33 +256,37 @@ def main(argv):
     elif xopts['desktop'] == "openbox":
         openbox()
     else:
-        usage()
+        usage(sys.stderr)
+        print('ERROR: Unknown output format: {}'.format(xopts['desktop']),
+              file=sys.stderr)
         sys.exit(2)
 
 
-def usage():
-    print('USAGE:', os.path.basename(sys.argv[0]), '[OPTIONS]')
-    print()
-    print('OPTIONS:')
-    print('    -f, --format         the output format to use.')
-    print('                         Valid options are amiwm, blackbox, compizboxmenu,')
-    print('                         fluxbox, fvwm, twm, icewm, jwm, openbox,')
-    print('                         windowmaker and pekwm')
-    print('    -i, --icons          enable support for icons in the')
-    print('                         menus. Does not work with windowmaker or amiwm')
-    print('        --no-svg         Do not use SVG icons even for WMs that support it')
-    print('    -s, --size           preferred icon size in pixels (default: 16)')
-    print('    -n, --no-submenu     do not create a submenu. Does not work with')
-    print('                         openbox and windowmaker')
-    print('        --max-icon-size  restrict the icon sizes to the specified size')
-    print('        --pekwm-dynamic  generate dynamic menus for pekwm')
-    print('        --twm-titles     show menu titles in twm menus')
-    print('    -h, --help           show this help message')
-    print('  You have to specify the output format using the -f switch.')
-    print()
-    print('EXAMPLES:')
-    print('    xdgmenumaker -f windowmaker')
-    print('    xdgmenumaker -i -f fluxbox')
+def usage(out):
+    # the help text goes to stderr when it is shown because of an error, so
+    # that it doesn't end up in a menu file that the output is written to
+    print('USAGE:', os.path.basename(sys.argv[0]), '[OPTIONS]', file=out)
+    print(file=out)
+    print('OPTIONS:', file=out)
+    print('    -f, --format         the output format to use.', file=out)
+    print('                         Valid options are amiwm, blackbox, compizboxmenu,', file=out)
+    print('                         fluxbox, fvwm, twm, icewm, jwm, openbox,', file=out)
+    print('                         windowmaker and pekwm', file=out)
+    print('    -i, --icons          enable support for icons in the', file=out)
+    print('                         menus. Does not work with windowmaker or amiwm', file=out)
+    print('        --no-svg         Do not use SVG icons even for WMs that support it', file=out)
+    print('    -s, --size           preferred icon size in pixels (default: 16)', file=out)
+    print('    -n, --no-submenu     do not create a submenu. Does not work with', file=out)
+    print('                         openbox and windowmaker', file=out)
+    print('        --max-icon-size  restrict the icon sizes to the specified size', file=out)
+    print('        --pekwm-dynamic  generate dynamic menus for pekwm', file=out)
+    print('        --twm-titles     show menu titles in twm menus', file=out)
+    print('    -h, --help           show this help message', file=out)
+    print('  You have to specify the output format using the -f switch.', file=out)
+    print(file=out)
+    print('EXAMPLES:', file=out)
+    print('    xdgmenumaker -f windowmaker', file=out)
+    print('    xdgmenumaker -i -f fluxbox', file=out)
 
 
 def xml_escape(text):
